@@ -10,7 +10,8 @@ window.HUB = {
     { id: "p1b", name: "Paper 1 Section B" }
   ],
   topics: [
-    { sec: "p1a1", name: "Laws of indices" },
+    { sec: "p1a1", name: "Laws of indices", dir: "indices", key: "idx-trainer-v1", prefix: "idx-",
+      way: "Brackets, combine each letter, then positive" },
     { sec: "p1a1", name: "Change of subject", dir: "change-of-subject", key: "cos-trainer-v1", prefix: "cos-",
       way: "Clear fractions, expand, collect, divide" },
     { sec: "p1a1", name: "Algebraic fractions" },

@@ -1,7 +1,7 @@
 /* Offline copy of the whole site: the hub and every trainer. Built by tools/assemble.js from tools/sw.template.js;
    VERSION changes whenever one of the files changes. A new version waits until the hub's Reload button
    (message "skip") or until every page of the site is closed, so nothing changes in the middle of a question. */
-var VERSION = "13f6e9b8bf";
+var VERSION = "a5062669f5";
 var FILES = [
  "index.html",
  "hub/topics.js",
@@ -11,6 +11,12 @@ var FILES = [
  "icons/icon-192.png",
  "icons/icon-512.png",
  "icons/apple-touch-icon.png",
+ "indices/index.html",
+ "indices/Materials/site/css/fonts.css",
+ "indices/Materials/site/js/app.js",
+ "indices/Materials/site/js/core.js",
+ "indices/Materials/site/js/demo.js",
+ "indices/Materials/site/index.html",
  "change-of-subject/index.html",
  "change-of-subject/Materials/site/css/fonts.css",
  "change-of-subject/Materials/site/js/app.js",
