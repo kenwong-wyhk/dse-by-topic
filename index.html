@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>DSE by topic</title>
+<meta name="description" content="HKDSE Mathematics trainers, one per topic: pick the right first move, faster.">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#004898">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="DSE by topic">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="stylesheet" href="shared/fonts.css">
+<style>
+/* The hub: one 46rem column. Same look as the trainers (blue band, Oswald headings, Times text), light only. */
+:root {
+  --bg: #ffffff; --ink: #231f20; --muted: #6d6e71; --frame: #a7a9ac; --rule: #d9dadb; --wash: #f2f5fa;
+  --blue: #004898; --on-blue: #ffffff; --red: #d7000f;
+  --text: "DSE Times", "Times New Roman", Times, serif; --display: Oswald, "Arial Narrow", sans-serif;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { font-size: 18px; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--text); font-weight: 400; line-height: 1.55; }
+a { color: var(--blue); }
+button { font: inherit; }
+p { margin: 0; }
+:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
+.sr { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.wrap { max-width: 46rem; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+
+header.hero { background: var(--blue); color: var(--on-blue); border-bottom: 3px solid var(--red);
+  margin-top: calc(-1 * env(safe-area-inset-top, 0px)); padding-top: calc(env(safe-area-inset-top, 0px) + 1.6rem); padding-bottom: 1.3rem; }
+.kicker { font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; }
+h1 { font-family: var(--display); font-weight: 400; font-size: 2.8rem; margin: .1rem 0 .3rem; line-height: 1.1; }
+h2 { font-family: var(--display); font-weight: 400; color: var(--blue); font-size: 1.6rem; margin: 2.2rem 0 0; padding-bottom: .25rem; border-bottom: 2px solid var(--red); }
+main { padding-bottom: 3rem; }
+
+/* a new version is ready */
+.update { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-top: 1.2rem; padding: .5rem .5rem .5rem 1rem; border: 1px solid var(--blue); background: var(--wash); }
+
+/* Practise next */
+a.next { display: block; margin-top: 1.6rem; padding: .7rem 1rem .8rem; border: 1px solid var(--frame); border-left: 6px solid var(--blue); background: var(--wash); color: var(--ink); text-decoration: none; }
+.next .lab { font-family: var(--display); color: var(--blue); font-size: .9rem; letter-spacing: .06em; text-transform: uppercase; }
+.next .nm { font-family: var(--display); font-size: 1.6rem; line-height: 1.2; margin-top: .1rem; }
+.next .why { margin-top: .2rem; }
+
+/* one row per topic */
+ul.topics { list-style: none; margin: 0; padding: 0; }
+ul.topics li { border-bottom: 1px solid var(--rule); }
+.topic { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 1.2rem; align-items: center; min-height: 56px; padding: .6rem 0; color: var(--ink); text-decoration: none; }
+.topic .txt { display: block; min-width: 0; }
+.topic .nm { display: block; font-family: var(--display); font-size: 1.25rem; line-height: 1.25; color: var(--blue); }
+.topic .way { display: block; margin-top: .1rem; }
+.topic .prog { font-size: .88rem; color: var(--muted); text-align: right; white-space: nowrap; }
+.topic .prog.on { color: var(--ink); }
+.topic.soon { min-height: 48px; padding: .45rem 0; }
+.topic.soon .nm { color: var(--muted); }
+.empty { color: var(--muted); margin-top: .6rem; }
+
+/* save and load */
+.store { margin-top: 2.6rem; padding-top: 1.1rem; border-top: 1px solid var(--rule); }
+.btns { display: flex; flex-wrap: wrap; gap: .7rem; }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: .3rem 1.1rem; border: 1px solid var(--blue); background: #fff; color: var(--blue); font-family: var(--text); font-size: 1rem; cursor: pointer; }
+.btn:focus-within { outline: 2px solid var(--red); outline-offset: 2px; }
+.msg { margin-top: .7rem; }
+.tip { margin-top: 1rem; color: var(--muted); }
+
+@media (hover: hover) {
+  a.next:hover .nm, a.topic:hover .nm { text-decoration: underline; }
+  .btn:hover { background: var(--wash); }
+}
+@media (max-width: 640px) {
+  .topic { grid-template-columns: minmax(0, 1fr); }
+  .topic .prog { text-align: left; margin-top: .15rem; white-space: normal; }
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="kicker">DSE Mathematics</p>
+    <h1>Practise by topic</h1>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="update" id="update" role="status" hidden><p>A new version is ready.</p><button class="btn" id="reload" type="button">Reload</button></div>
+  <a class="next" id="next" href="#" hidden></a>
+  <div id="sections"></div>
+  <section class="store" aria-label="Your progress">
+    <div class="btns">
+      <button class="btn" id="save" type="button">Save progress to a file</button>
+      <label class="btn" for="loadfile">Load progress<input class="sr" id="loadfile" type="file" accept=".json,application/json"></label>
+    </div>
+    <p class="msg" id="msg" role="status" hidden></p>
+    <p class="tip" id="tip" hidden></p>
+  </section>
+</main>
+
+<script src="hub/topics.js"></script>
+<script src="hub/hub.js"></script>
+</body>
+</html>

@@ -1,0 +1,35 @@
+/* The hub's topic list, in the order the topics usually come in the paper (by question number).
+   A topic with "dir" is live: the hub links to it and reads its progress from localStorage "key"
+   (the trainer's own record), and "prefix" names every key the trainer saves, for the backup file.
+   A topic without "dir" shows as Coming soon. "way" is the way in, on one short line (45 characters or fewer).
+   To add a trainer once it is approved: give its row dir, key, prefix and way, then run node tools/assemble.js. */
+window.HUB = {
+  sections: [
+    { id: "p1a1", name: "Paper 1 Section A(1)" },
+    { id: "p1a2", name: "Paper 1 Section A(2)" },
+    { id: "p1b", name: "Paper 1 Section B" }
+  ],
+  topics: [
+    { sec: "p1a1", name: "Laws of indices" },
+    { sec: "p1a1", name: "Change of subject", dir: "change-of-subject", key: "cos-trainer-v1", prefix: "cos-",
+      way: "Clear fractions, expand, collect, divide" },
+    { sec: "p1a1", name: "Algebraic fractions" },
+    { sec: "p1a1", name: "Rounding and significant figures" },
+    { sec: "p1a1", name: "Probability" },
+    { sec: "p1a1", name: "Factorization", dir: "factorisation", key: "fact-trainer-v1", prefix: "fact-",
+      way: "Common factor first, then count the terms" },
+    { sec: "p1a1", name: "Word problems", dir: "word-problems", key: "wp-trainer-v1", prefix: "wp-",
+      way: "One equation per sentence, in word order" },
+    { sec: "p1a1", name: "Ratios" },
+    { sec: "p1a1", name: "Compound inequalities", dir: "inequalities", key: "ineq-trainer-v1", prefix: "ineq-",
+      way: "Solve each, then join on one number line" },
+    { sec: "p1a1", name: "Percentages", dir: "percentages", key: "pct-trainer-v2", prefix: "pct-",
+      way: "Let x be the cost, or the one after “than”" },
+    { sec: "p1a1", name: "Coordinates and transformations" },
+    { sec: "p1a1", name: "Polar coordinates" },
+    { sec: "p1a1", name: "Variation" },
+    { sec: "p1a1", name: "Angles and similar triangles" },
+    { sec: "p1a1", name: "Mensuration" },
+    { sec: "p1a1", name: "Statistics" }
+  ]
+};

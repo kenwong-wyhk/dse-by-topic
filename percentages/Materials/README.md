@@ -1,0 +1,94 @@
+# Materials
+
+## site/ (the students' page)
+
+- `index.html`: the page. The universal start for each family (with a worked example: the question in a white box, then
+  "Solution", with the what-to-do notes in blue italic so they stand apart from the written steps), the demo, then "Practise" (its own heading) with three stages
+  and a progress view, each with its own link:
+  - `#spot-the-base` (1 Spot the base): one sentence, pick the equation it gives (which amount is the 100%).
+    A wrong pick shows no tip, only the working: the formula from the universal start, the same formula with the
+    sentence's numbers, then the right equation (highlighted); `ofWhat().work` in `core.js` holds these three lines.
+  - `#step-by-step` (2 Step by step): a whole question. Each sentence is highlighted in turn and the student
+    picks the equation it gives; the equations build up underneath. A wrong pick shows no tip, only the formula the
+    equation comes from and the right equation (`formulaOf` in `core.js`; a plain value such as C = 390 has no formula). The parts
+    (a), (b), … are left out here unless one holds a sentence to convert (then it is shown without its label).
+  - `#fill-and-solve` (3 Fill and solve): a whole question. Every sentence to convert is highlighted in the question
+    in its own colour, and its equation row has the same background colour (the sentence is not copied, and there
+    are no numbers). For each sentence the student fills the boxes
+    (C, M, S, or the letters the question gives) and the +/− toggle, for example
+    [ ] × (1 [+/−] 25%) = [ ]; then types the final answer. The boxes and the sign are buttons, not dropdowns or a toggle:
+    the first blank starts highlighted (it pulses twice, unless reduced motion is on), a tap or click in the tray under
+    the rows fills it and highlights the next empty blank, and a tap on any blank highlights it. The tray shows the
+    letters for a letter box and + and − for a sign. On a keyboard, type the letter, or + or − (Backspace clears). After Check, the first
+    row to fix is highlighted. Dragging was ruled out: slower on a trackpad and it fights page scrolling on an iPad. Each row and the final answer are marked with a red
+    tick or cross, with no tip under it (the wrong move is still recorded for My progress). The worked solution and the optional faster route are behind buttons. There is no calculator
+    SOLVE check, because the students' calculators have no SOLVE.
+  - `#progress` (My progress): starts with "Practise next": the wrong moves made at least twice in the last 50
+    answers (with the tip) and the types scoring under 80% right first time in their last 10 questions, each with a
+    button that starts a practice set of 5 questions on it. A wrong move is practised in the stage where it was made
+    most, with questions that offer that wrong move; a type is practised in its stage. A bar above the question shows
+    "Practice: … Question n of 5" and Stop practice; the filters are hidden during a set, and leaving the stage ends it.
+    After 5 questions it shows how many were right first time, with "Practise 5 more" and "Back to My progress".
+    Below that: the totals per stage, and tables by type (each row has its own Practise button). Saved in the
+    browser's localStorage (`pct-trainer-v2`) on that device only.
+  - The clock for a question starts when the student first scrolls to it (`clockOnSight()` in `app.js`), so time spent on
+    the universal start and the demo is not counted as time on the first question.
+  - A link to a stage or to My progress opens the page at the Practise section (owner), except on a reload.
+  - The old links `#first-step` and `#solve` open stages 2 and 3.
+  - Filters (stages 2 and 3): New numbers (twins), Real DSE, or Both; and Price chain, Comparison or both families.
+  - Layout: one column on phones and iPad portrait. From 1100 px wide (MacBook, iPad landscape) the universal start
+    sits in a left column and the demo and the stages run on the right. The left column never has a scroll bar of
+    its own (owner): while it fits the window it stays in view; when it is taller (a worked example open) it scrolls
+    with the page and stops at whichever end comes into view (`topics()` at the end of `app.js`). Opening or closing
+    anything in it keeps the tapped heading still, and the page grows if the column needs room.
+  - Price chain and Comparison fold from their headings (Hide / Show, owner); the choice is remembered on the
+    device (`pct-topics` in localStorage).
+  - Instructions, tips, start lines and worked-solution lines put each sentence on its own line (`lines()` in
+    `app.js`); question text keeps the paper's wording and layout.
+- `js/core.js`: the 13 question forms. Each form builds a question from its numbers with exact
+  fractions, so the real papers are the forms fed the paper's own numbers, and twins are the same forms
+  fed random numbers that give whole-number answers. `STEPS` splits each form into its sentences: the exact
+  words to highlight, the equation each gives (as a small spec that is shown as text, turned into wrong
+  choices and into the fill-in boxes), and the true value of every quantity. Every comparison question
+  names its quantities with single capital letters in the question itself (`defLine`, for example
+  “Let M be the number of male applicants and F the number of female applicants.”), so its choices,
+  boxes and worked solution use those letters; I, O and Q are never used.
+- `js/app.js`: the page logic.
+- `js/demo.js`: the animated demo "From a sentence to an equation" above the stages: [A] [is] [r%] [more/less than] [B]
+  is read one part at a time (each part highlighted) and writes its piece below, in the order of the words: A, =, r%
+  (only r%, since it could still be "r% of B"), then "more/less than" turns it into (1 ± r%), then B, giving
+  A = (1 ± r%)B. Play, Next step, and a more/less switch; it plays once by itself when it comes into view, unless the
+  reader asked for reduced motion. "I understand now" folds it away and "Show demo again" brings it back; the choice
+  is kept in the browser (`pct-demo-hidden`).
+- `css/fonts.css`: Oswald, Tinos ("DSE Times", used when Times New Roman is missing) and the KaTeX maths fonts embedded as data URIs (built from `vendor/fonts/`), so the
+  same files also work as a claude.ai artifact.
+
+## tools/
+
+- `node tools/check_core.js`: every real question gives its paper's answer, and 2000 random twins per
+  form give clean questions (terminating answers, four different first lines, no NaN or undefined, wrong
+  answers that differ from the right one, and a calculator equation that X really satisfies; `CALC` is kept in `core.js` but not shown). For stages 2
+  and 3 it checks that every sentence is found once in the question, its equation is true for the question's
+  values, no wrong choice is also true, and the boxes have only one right filling. Comparison questions must
+  define every letter they use, with no two quantities sharing a letter and no bare x anywhere. Run it after any change to `core.js`.
+- `node tools/audit.js [screenshot-folder]`: readability and touch audit at MacBook and iPad sizes (contrast,
+  text under 15.5 px, tap targets under 44 px on touch screens, sideways scrolling, lines over ~85 characters).
+- `node tools/tap.js`: the whole trainer used by tapping only, at iPad size. Both need Playwright with Chromium.
+- `node tools/build.js [folder]`: rebuilds `site/css/fonts.css`; with a folder, also writes the artifact
+  copy there (the page without its `<html>`/`<head>`/`<body>` wrapper, plus `css/` and `js/`).
+
+| Form | Paper | Type |
+|---|---|---|
+| A_M | 2014 Q6 | Price chain: a price is given (marked price) |
+| A_C | 2015 Q6 | Price chain: a price is given (cost) |
+| A_S | 2019 Q5 | Price chain: a price is given (selling price) |
+| A_S2 | 2025 Q7 | Price chain: a price is given, gain or loss |
+| B | 2022 Q5 | Price chain: profit in $ and as a % |
+| CS | 2018 Q7, 2024 Q6, Mock 1 Q6 | Price chain: markup and discount, profit or loss in $ |
+| C_DIFF | 2021 Q6 | Price chain: marked price $ above cost |
+| C_PCT | 2026 Q7 | Price chain: marked price $ above cost, find the percentage profit |
+| D1 | 2012 Q4 | Comparison: a chain of comparisons |
+| D2T | 2016 Q5 | Comparison: a total |
+| D2D | 2020 Q5 | Comparison: a difference |
+| D3F | 2023 Q5 | Comparison: some leave, then compare |
+| D3T | 2026 Q5 | Comparison: some are taken out, then compare |
