@@ -102,6 +102,8 @@
   function isIOS() { return /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1); }
 
   function saveFile() {
+    // the private claude.ai preview cannot hand the viewer a file; the public site can
+    if (ARTIFACT) { msg("Saving a file works on the public site, not in this preview."); return; }
     var items = {};
     keys().forEach(function (k) { if (k && mine(k)) items[k] = get(k); });
     var n = live.filter(function (t) { return items[t.key]; }).length;

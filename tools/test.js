@@ -48,7 +48,8 @@ const server = http.createServer((req, res) => {
     await p.goto(BASE + "index.html"); await p.waitForTimeout(150);
     await p.click(`a.topic[href^="${t.dir}/"]`); await p.waitForLoadState("load");
     ok(await p.locator("a.hub-back").count() === 1, t.dir + ": opens, with an All topics link");
-    await p.goto(p.url().split("#")[0] + STAGE1[t.dir]); await p.waitForTimeout(400);
+    const firstTab = await p.evaluate(() => { const a = document.querySelector('a[href^="#"]:not([href="#"])'); return a ? a.getAttribute("href") : ""; });
+    await p.goto(p.url().split("#")[0] + (STAGE1[t.dir] || firstTab)); await p.waitForTimeout(400);
     await p.locator("#drill .opt").first().click(); await p.waitForTimeout(150);
     await p.click("a.hub-back"); await p.waitForLoadState("load"); await p.waitForTimeout(150);
     const line = await p.locator(`a.topic[href^="${t.dir}/"] .prog`).innerText();
@@ -73,7 +74,8 @@ const server = http.createServer((req, res) => {
   r = await seed({ "cos-trainer-v1": rec(1, [e(true, now - 9 * D)]), "wp-trainer-v1": rec(1, [e(true, now - D)]) });
   ok(/Change of subject Not practised for 9 days/.test(r.text), "then 7 days or more without practice: " + r.text);
   r = await seed({ "cos-trainer-v1": rec(1, [e(true, now - D)]) });
-  ok(/Factorization Not started yet/.test(r.text) && !/#/.test(r.href), "then the first topic not started: " + r.text);
+  const firstNew = live.find(t => t.key !== "cos-trainer-v1").name;
+  ok(new RegExp(firstNew + " Not started yet").test(r.text) && !/#/.test(r.href), "then the first topic not started: " + r.text);
 
   console.log("4 save and load");
   const full = {};
@@ -89,7 +91,7 @@ const server = http.createServer((req, res) => {
   await p.evaluate(() => { localStorage.clear(); localStorage.setItem("cos-trainer-v1", JSON.stringify({ v: 1, log: [{ d: "one", ok: true, t: 1, ms: 1 }], prefs: {} })); });
   await p.reload(); await p.waitForTimeout(150);
   await p.setInputFiles("#loadfile", file); await p.waitForTimeout(300);
-  ok(/Loaded 15 answers into 5 topics\./.test(await hubText("#msg")), "load merges: " + await hubText("#msg"));
+  ok(await hubText("#msg") === "Loaded " + 3 * live.length + " answers into " + live.length + " topics.", "load merges: " + await hubText("#msg"));
   const cos = await p.evaluate(() => JSON.parse(localStorage.getItem("cos-trainer-v1")).log.length);
   ok(cos === 4, "the answer already on this device is kept (change of subject has " + cos + " answers)");
   ok(await p.evaluate(() => localStorage.getItem("pct-topics")) === JSON.stringify({ price: false }), "settings come back too");
@@ -137,7 +139,7 @@ const server = http.createServer((req, res) => {
     await q.goto(BASE + "index.html");
     await q.evaluate(recs => { Object.keys(recs).forEach(k => localStorage.setItem(k, JSON.stringify(recs[k]))); }, long);
     await q.reload(); await q.waitForTimeout(250);
-    await q.evaluate(() => { const m = document.getElementById("msg"); m.textContent = "Loaded 2999 answers into 5 topics."; m.hidden = false; document.getElementById("update").hidden = false; const t = document.getElementById("tip"); t.innerHTML = "Safari can delete your progress after 7 days away.<br>To keep it, tap Share, then Add to Home Screen."; t.hidden = false; });
+    await q.evaluate(() => { const m = document.getElementById("msg"); m.textContent = "Loaded 2999 answers into 12 topics."; m.hidden = false; document.getElementById("update").hidden = false; const t = document.getElementById("tip"); t.innerHTML = "Safari can delete your progress after 7 days away.<br>To keep it, tap Share, then Add to Home Screen."; t.hidden = false; });
     const w = await q.evaluate(probe, 100);
     const small = await q.evaluate(() => [...document.querySelectorAll("a, button, label.btn")].filter(el => { const r = el.getBoundingClientRect(); return r.width && r.height < 44; }).map(el => el.textContent.trim().slice(0, 30)));
     ok(!w.wraps.length && !w.spill.length && !w.overflow, label + ": hub, no wrapped sentence or sideways scroll" + (w.wraps.length ? " (" + w.wraps.map(x => x.text).join(" | ") + ")" : ""));
