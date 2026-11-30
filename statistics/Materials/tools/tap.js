@@ -14,7 +14,7 @@ const URL = 'file://' + require('path').resolve(__dirname, '../site/index.html')
   ok('media: hover none, pointer coarse', await p.evaluate(() => matchMedia('(hover: none)').matches && matchMedia('(pointer: coarse)').matches));
   // demo: probability given
   await p.tap('[data-ex="2024"]'); await p.tap('[data-s2e=play]');   // a tap on a question plays it; pause it
-  ok('demo starts with the universal start', /Count the data in the event/.test(await p.textContent('.s2e-cap')));
+  ok('demo starts with the universal start', /Count the favourable outcomes/.test(await p.textContent('.s2e-cap')));
   await p.tap('[data-s2e=step]');
   ok('demo shades the data in the question', (await p.locator('.s2e-q .hp.on').count()) >= 1);
   ok('demo shows what the move found', (await p.locator('.s2e-lines .kv .new').count()) === 1);
