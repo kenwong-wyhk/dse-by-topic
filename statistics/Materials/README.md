@@ -44,7 +44,7 @@ range, standard deviation or a probability; or find one unknown from one conditi
 | All the data given | Write the data as a frequency table, with the total (a pie chart: the angles are the frequencies). Then the rule for each thing asked. | 2013, 2014, 2019, 2020 |
 | A probability is given | Count the data in the event, and the total with the unknown in it. Probability = number in the event ÷ total. Solve, then use the complete table. Faster (optional): the group without the unknown fixes the total. | 2017, 2021, 2024, Mock 1 |
 | A cumulative frequency table | Cumulative frequency = the one before + this frequency. The last one is the total. Class marks for the mean. | 2016, 2022, 2026 |
-| A range, IQR or median is given | Write the measure with the unknown in it. Median m: fewer than half below m, fewer than half above. | 2012, 2023, 2025 |
+| A range, IQR or median is given | Write the measure with the unknown in it. Median given: the number below it < the number of all the rest; the same for above. | 2012, 2023, 2025 |
 
 ## The 14 questions and the paper's answers
 

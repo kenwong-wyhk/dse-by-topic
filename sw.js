@@ -1,7 +1,7 @@
 /* Offline copy of the whole site: the hub and every trainer. Built by tools/assemble.js from tools/sw.template.js;
    VERSION changes whenever one of the files changes. A new version waits until the hub's Reload button
    (message "skip") or until every page of the site is closed, so nothing changes in the middle of a question. */
-var VERSION = "19d8f1d555";
+var VERSION = "3cf450e507";
 var FILES = [
  "index.html",
  "hub/topics.js",

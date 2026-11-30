@@ -167,7 +167,7 @@
     newvalue:   { name: "Giving the new value, not the change", tip: "The change is the difference between the new and the old value." },
     decide:     { name: "Drawing the wrong conclusion", tip: "At least 25% of the data are at or above Q₃. If the new longest time is below Q₃, all of them improved." },
     compare:    { name: "Comparing with the wrong value", tip: "Compare the new longest time with the upper quartile Q₃." },
-    medianrule: { name: "Using ≤ for the median condition", tip: "The median is m when fewer than half the data are below m and fewer than half are above m." },
+    medianrule: { name: "Using ≤ for the median condition", tip: "The data below the median must be fewer than all the rest, not equal to them." },
     greatests:  { name: "Not trying every possible value", tip: "Try each possible value on the calculator. The greatest standard deviation need not come from the greatest s." }
   };
 
@@ -179,7 +179,7 @@
     full: ["Write the data as a frequency table, with the total.", "Then use the rule for each thing asked."],
     pgiven: ["Count the data in the event, and the total with the unknown in it.", "Probability = number in the event ÷ total.", "Solve, then use the complete table."],
     cum: ["Cumulative frequency = the one before + this frequency.", "The last cumulative frequency is the total.", "For the mean, use the class marks."],
-    mgiven: ["Write the measure with the unknown in it.", "Range = largest − smallest; IQR = Q₃ − Q₁.", "Median m: fewer than half below m, fewer than half above."]
+    mgiven: ["Write the measure with the unknown in it.", "Range = largest − smallest; IQR = Q₃ − Q₁.", "Median given: the number below it < the number of all the rest. The same for above."]
   };
 
   /* ---------- More wrong moves ---------- */
@@ -191,7 +191,7 @@
     cfadd:       { name: "Adding where you should subtract", tip: "Frequency = this cumulative frequency − the one before. Cumulative frequency = the one before + this frequency." },
     cfone:       { name: "Using one cumulative frequency for a band", tip: "The number of data between two class boundaries is the larger cumulative frequency − the smaller one." },
     column:      { name: "Leaving out a column", tip: "Count every column. The frequencies add up to the total." },
-    medianbal:   { name: "Making the two sides equal", tip: "The two sides need not be equal. Each must be fewer than half of all the data." },
+    medianbal:   { name: "Making the two sides equal", tip: "The two sides need not be equal. Each side must be fewer than all the rest." },
     sector:      { name: "Leaving out a sector", tip: "A missing angle = 360° − every other angle." },
     inverse:     { name: "Turning a fraction upside down", tip: "The part goes on top: probability = number in the event ÷ total, and angle ÷ 360°." }
   };
@@ -865,7 +865,7 @@
       cands: [{ v: F(sLo - 1), trap: "medianrule" }, { v: F(Lb - G0), trap: "medianbal" }, { v: F(Lb - E + 1), trap: "column" }],
       move: below + "<br>Below `" + m + "` must be fewer than the rest: `" + Lb + " < " + E + " + s + " + G0 + "`.<br>So `s > " + (sLo - 1) + "`, and the least is `" + sLo + "`.",
       so: "Least `s`", row: "Least possible `s`", ans: "The least possible `s`" });
-    Q.sol.push({ part: "(a)" }); Q.sol.push({ how: "Median `" + m + "`. Fewer than half the data below `" + m + "`. Fewer than half above `" + m + "`." });
+    Q.sol.push({ part: "(a)" }); Q.sol.push({ how: "The median is `" + m + "`. The data below `" + m + "` are fewer than all the rest. So are the data above `" + m + "`." });
     Q.sol.push({ p: [below] });
     Q.sol.push({ eqs: [[mh(String(Lb)), "<", mh(E + " + s + " + G0)], [mh("s"), ">", mh(sLo - 1)]] });
     Q.sol.push({ p: ["The least possible value of `s` is `" + sLo + "`."] });
