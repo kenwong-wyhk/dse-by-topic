@@ -25,7 +25,7 @@ shows each topic's progress, and names one topic to practise next.
 | `sw.js` | The offline copy of every page (built by `tools/assemble.js`; its version changes when any file changes) |
 | `shared/fonts.css` | The hub's fonts (the same file the trainers use) |
 | `percentages/`, `factorisation/`, ... | One trainer each, the same layout as its own folder: `Materials/site` (the page) and `Materials/tools` (its checks). See each `Materials/README.md`. |
-| `tools/` | `assemble.js`, `test.js`, `icons.js`, `wrapprobe.js`, `sw.template.js` |
+| `tools/` | `assemble.js`, `test.js`, `fraction-highlights.js`, `icons.js`, `wrapprobe.js`, `sw.template.js` |
 
 Progress stays in the browser on that device (localStorage). Each trainer keeps its own record under its own key
 (`pct-trainer-v2`, `fact-trainer-v1`, ...); the hub reads those records and never changes them, except when a
@@ -41,7 +41,8 @@ The trainers are built and fine-tuned in their own folders, outside this repo. T
    key in `topics.js`. (Set `TOPICS_DIR` if the trainer folders are not next to the hub's own folder.)
 3. `node tools/test.js <folder>` (Playwright with Chromium) checks the hub, every trainer, the progress lines,
    Practise next, saving and loading a progress file, offline use and updates, wrapped sentences and tap sizes
-   at MacBook and iPad widths. Safari itself is not tested here: check a new version on one iPad and one Mac.
+   at MacBook and iPad widths, and that every highlight shades the whole of any fraction inside it
+   (`node tools/fraction-highlights.js <trainer folder>` runs that last check alone, also on a trainer not yet on the hub). Safari itself is not tested here: check a new version on one iPad and one Mac.
 
 ## Licences
 

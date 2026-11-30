@@ -4,7 +4,8 @@
 // 2 every trainer opens, has "All topics", and one real answer in it shows on the hub (same storage key and record);
 // 3 Practise next picks the right topic and reason; 4 save to a file, clear, load (merge, nothing lost, nothing twice);
 // 5 offline: after one visit every page opens with the network off; a new version shows "A new version is ready";
-// 6 no short sentence on two lines and no sideways scrolling at MacBook and iPad sizes; tap targets 44 px or more.
+// 6 no short sentence on two lines and no sideways scrolling at MacBook and iPad sizes; tap targets 44 px or more;
+// 7 every highlight over a stacked fraction covers the whole fraction (tools/fraction-highlights.js, owner rule 2026-11-30).
 const { chromium, webkit } = require("playwright");
 const http = require("http"), fs = require("fs"), path = require("path"), vm = require("vm");
 const args = process.argv.slice(2);
@@ -15,6 +16,7 @@ const RUN_WEBKIT = args.includes("--webkit");
 const BROWSERS = RUN_BOTH ? [["Chromium", chromium], ["WebKit", webkit]] : RUN_WEBKIT ? [["WebKit", webkit]] : [["Chromium", chromium]];
 if (!fs.existsSync(path.join(DIR, "sw.js"))) { console.error("usage: node tools/test.js [assembled site folder|.] [--webkit|--both]"); process.exit(2); }
 const probe = require("./wrapprobe.js");
+const fracHl = require("./fraction-highlights.js");
 const box = { window: {} };
 vm.runInNewContext(fs.readFileSync(path.join(DIR, "hub", "topics.js"), "utf8"), box);
 const HUB = box.window.HUB, live = HUB.topics.filter(t => t.dir);
@@ -178,6 +180,13 @@ async function runBrowser(name, browserType, BASE) {
 
   ok(!errs.length, "no page errors" + (errs.length ? ": " + errs.slice(0, 3).join(" | ") : ""));
   await b.close();
+
+  console.log("7 highlights over fractions");
+  for (const r of await fracHl.run(fracHl.targetsFrom([DIR]), { browserType: browserType, questions: 6 })) {
+    ok(!r.problems.length && !r.errors.length, r.name + ": every highlight covers its fractions (" + r.checked + " shaded fractions on " + r.looks + " screens)" +
+      (r.problems.length ? ": " + r.problems.slice(0, 3).map(x => x.kind + " \"" + x.text + "\" (" + x.where + ")").join(" | ") : "") +
+      (r.errors.length ? "; page error: " + r.errors[0] : ""));
+  }
 }
 
 (async () => {
