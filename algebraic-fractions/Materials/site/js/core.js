@@ -537,7 +537,7 @@
   }
   function stemOf(spec, qE) { return "Simplify <span class=\"qf\">" + mh(sumStr(qE)) + ".</span>"; }
   function shortStart() {
-    return "Factorise all denominators and take their LCM.<br>Multiply numerators correspondingly, expand and simplify.<br>Factorise the numerator at the end if needed.";
+    return "Take the LCM of the denominators.<br>Multiply numerators correspondingly, expand and simplify.<br>Cancel any common factor of the top and bottom.";
   }
   function rowsOf(it) {
     var rows = [], left = sumStr(it.qExpr);
@@ -823,7 +823,7 @@
       return arr.slice(1).map(function (r, i) { return [i ? "" : arr[0], "=", r, ""]; });
     }
     return [
-      { rows: ch([s0.hlFrom]), cap: "Both denominators are factorised: `" + H1 + d1Raw + HC + "` and `" + H2 + d2Raw + HC + "`.<br>Their LCM is `" + H1 + d1S + HC + H2 + d2S + HC + "`." },
+      { rows: ch([s0.hlFrom]), cap: "The denominators are `" + H1 + d1Raw + HC + "` and `" + H2 + d2Raw + HC + "`.<br>Their LCM is `" + H1 + d1S + HC + H2 + d2S + HC + "`." },
       { rows: ch([s0.hlFrom, s0.hlTo]), cap: s0.move },
       { rows: ch([qStr, s1.hlFrom, s1.hlTo]), cap: s1.move },
       { rows: ch([qStr, l1, s2.hlFrom, s2.hlTo]), cap: s2.move },

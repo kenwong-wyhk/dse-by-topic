@@ -18,7 +18,7 @@ All 10 linear-denominator HKDSE Compulsory Part algebraic fractions questions (5
 | 2016 Q3 | 2/(4x − 5) + 3/(1 − 6x) | Plus between | [2(1 − 6x) + 3(4x − 5)] / [(4x − 5)(1 − 6x)] | [2 − 12x + 12x − 15] / [(4x − 5)(1 − 6x)] | −13 / [(4x − 5)(1 − 6x)] |
 
 Solving routes:
-- **Universal start** (every question): factorise all denominators, take the LCM as the common denominator, multiply each numerator correspondingly, expand and simplify, and factorise the numerator at the end if needed.
+- **Universal start** (every question): take the LCM of the denominators as the common denominator, multiply each numerator correspondingly, expand and simplify, and cancel any common factor of the top and bottom at the end.
 - **Other forms (optional):** shown after a question only when Paper 2 uses `a²x² − b²` / `b² − a²x²` for conjugate denominators or flips every sign on the top and in one bottom bracket (`2016`, `2018`, `2020`, `2021`, `2023`).
 - **Calculator check:** substitute a small whole number `X = v` (never `SOLVE`) into both the question and the answer using exact `CALC` arithmetic.
 

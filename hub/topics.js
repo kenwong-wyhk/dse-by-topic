@@ -15,7 +15,7 @@ window.HUB = {
     { sec: "p1a1", name: "Change of subject", dir: "change-of-subject", key: "cos-trainer-v1", prefix: "cos-",
       way: "Clear fractions, expand, collect, divide" },
     { sec: "p1a1", name: "Algebraic fractions", dir: "algebraic-fractions", key: "af-trainer-v1", prefix: "af-",
-      way: "Factorise, take LCM, expand and simplify" },
+      way: "LCM as common denominator, expand, simplify" },
     { sec: "p1a1", name: "Rounding and errors", dir: "rounding", key: "rnd-trainer-v1", prefix: "rnd-",
       way: "Last digit kept; least total vs upper limit" },
     { sec: "p1a1", name: "Probability" },
