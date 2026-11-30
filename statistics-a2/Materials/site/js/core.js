@@ -191,7 +191,13 @@
     variance:   { name: "Giving the variance, not the standard deviation", tip: "σx² is the variance. The standard deviation is σx." },
     sdforvar:   { name: "Giving the standard deviation, not the variance", tip: "The variance is σx², the square of the standard deviation." },
     divrows:    { name: "Dividing by the number of rows", tip: "Divide the sum by the number of data (count the leaves), not by the number of stems." },
-    wholesum:   { name: "Using the whole sum", tip: "The data that leave have sum = old sum − new sum." }
+    wholesum:   { name: "Using the whole sum", tip: "The data that leave have sum = old sum − new sum." },
+    addpairs:   { name: "Adding instead of multiplying", tip: "One from each group: number of pairs = size of one group × size of the other." },
+    onegroup:   { name: "Putting the two groups together", tip: "One from each group: pair each member of one group with each member of the other." },
+    ordered:    { name: "Counting each pair twice", tip: "Two from one group of n: n × (n − 1) counts each pair twice, so divide by 2." },
+    samepick:   { name: "Choosing the same person twice", tip: "Two different people: n × (n − 1) ÷ 2 pairs, not n × n." },
+    onesided:   { name: "Counting one way round only", tip: "A difference can go either way: check the older one in each group." },
+    people:     { name: "Counting people, not pairs", tip: "Count every favourable pair: one person can be in several pairs." }
   };
 
   var KINDS = { rangeiqr: "A range or IQR is given", mean: "A mean is given", median: "A median or mode is given", change: "Data added or removed" };
@@ -442,6 +448,22 @@
     Q.sol.push({ eqs: [["The probability", "=", mh("{" + fav + "|" + N + "}")]].concat(p.d === N ? [] : [["", "=", mh(fp(p))]]) });
     return p;
   }
+  // two people chosen: count all the pairs, count the favourable pairs, then divide (owner, 2026-11-30)
+  function pairProb(Q, o) {
+    ask(Q, { kind: "prob", part: o.part, hl: o.hlT, prompt: "How many pairs are possible?", right: F(o.total), cands: o.totalCands, move: o.totalMove,
+      so: "All pairs", row: "Number of all possible pairs" });
+    ask(Q, { kind: "prob", part: o.part, hl: o.hlF, prompt: o.favPrompt, right: F(o.fav), cands: o.favCands, move: o.favMove,
+      so: "Favourable pairs", row: "Number of favourable pairs" });
+    var p = F(o.fav, o.total);
+    ask(Q, { kind: "prob", part: o.part, hl: o.hlF, prompt: "What is the probability?", acc: "prob", right: p,
+      cands: [{ v: F(o.total - o.fav, o.total), trap: "complement" }, { v: F(o.fav, o.total - o.fav), trap: "odds" }].concat(o.probCands),
+      move: "Probability = number of favourable outcomes ÷ number of all possible outcomes.<br>`{" + o.fav + "|" + o.total + "}" + (p.d === o.total ? "" : " = " + fp(p)) + "`",
+      so: "Probability", row: "Probability", ans: "The probability" });
+    Q.sol.push({ how: o.solHow });
+    Q.sol.push({ p: o.solLines });
+    Q.sol.push({ eqs: [["The probability", "=", mh("{" + o.fav + "|" + o.total + "}")]].concat(p.d === o.total ? [] : [["", "=", mh(fp(p))]]) });
+    return p;
+  }
   // the sum of all the data from the mean: o.M, o.N
   function sumStep(Q, o) {
     var S = o.M * o.N;
@@ -562,7 +584,7 @@
 
   // 2013 Q10: (a) a list of data; (b) a stem-and-leaf diagram with two unknown leaves, the range given
   function b2013(nm, real) {
-    var Q = Ctx(["(a) ", "(b) "]), A = nm.A, R = nm.R, rows = nm.rows, st = nm.stems, last = rows.length - 1;
+    var Q = Ctx(["(a) ", "(b)(i) ", "(b)(ii) "]), A = nm.A, R = nm.R, rows = nm.rows, st = nm.stems, last = rows.length - 1, G = nm.gap;
     var lo = st[0] * 10, hi = st[last] * 10, aHi = rows[0][1], bLo = rows[last][rows[last].length - 2], dd = R - (hi - lo), NB = 0;
     rows.forEach(function (r) { NB += r.length; });
     function pairsIn(aMax, bMin, bMax) { var o = []; for (var a = 0; a <= aMax; a++) { var b = a + dd; if (b >= bMin && b <= bMax) o.push([a, b]); } return o; }
@@ -570,10 +592,12 @@
     var stem = ql("The ages of the members of Committee " + mh("A") + " are shown as follows:") + listTable(A) +
       qpart(0, "(a) Write down the median and the mode of the ages of the members of Committee " + mh("A") + ".") +
       qpart(1, "(b) The stem-and-leaf diagram below shows the distribution of the ages of the members of Committee " + mh("B") + ". " + hp("g1", "It is given that the range of this distribution is " + mh(R)) + ".") +
-      stemLeaf(nm) + qpart(1, "Find " + mh("a") + " and " + mh("b") + ".");
+      stemLeaf(nm) + qpart(1, "(i) Find " + mh("a") + " and " + mh("b") + ".") +
+      qpart(2, "(ii) From each committee, a member is randomly selected as the representative of that committee. " + hp("g2", "The two representatives can join a competition when the difference of their ages exceeds " + mh(G)) +
+        ". Find the probability that these two representatives can join the competition.");
     Q.sol.push({ part: "(a)" });
     lMedian(Q, A, { part: 0, pfx: "e" }); lMode(Q, A, { part: 0, pfx: "e" });
-    Q.sol.push({ part: "(b)" });
+    Q.sol.push({ part: "(b)(i)" });
     var eqR = mh("(" + hi + " + b) − (" + lo + " + a) = " + R), second = lo + rows[0][1];
     choose(Q, { kind: "unknown", part: 1, hl: ["g1", "d1", "d" + NB], prompt: "Which equation does the range give?", right: eqR,
       cands: [{ html: mh("b − a = " + R), trap: "stem" }, { html: mh("(" + hi + " + b) − " + second + " = " + R), trap: "wrongend" }, { html: mh("(" + lo + " + a) − (" + hi + " + b) = " + R), trap: "backwards" }],
@@ -585,7 +609,29 @@
     Q.sol.push({ how: "Range = largest − smallest. A leaf is a whole number, in order: `0 ≤ a ≤ " + aHi + "` and `" + bLo + " ≤ b ≤ 9`." });
     Q.sol.push({ eqs: [[mh("(" + hi + " + b) − (" + lo + " + a)"), "=", mh(R)], [mh("b − a"), "=", mh(dd)]] });
     Q.sol.push({ p: ["Thus, `(a, b)` = " + pairText(pairs).replace(/ and /, " or ") + "."] });
-    return finish("2013", real, nm, Q, stem, { pairs: pairs });
+    // (b)(ii): one from each committee; count the pairs more than G apart (the same for every possible (a, b))
+    Q.sol.push({ part: "(b)(ii)" });
+    var NA = A.length, aMin = pairs[0][0], aMax = pairs[pairs.length - 1][0], bMin = pairs[0][1], bMax = pairs[pairs.length - 1][1];
+    function favOf(p, test) { var B = dataOf(st, fillRows(st, rows, { a: p[0], b: p[1] })), c = 0; B.forEach(function (y) { A.forEach(function (x) { if (test(x, y)) c++; }); }); return c; }
+    var far = function (x, y) { return Math.abs(x - y) > G; }, favs = pairs.map(function (p) { return favOf(p, far); }), fav = favs[0];
+    var B0 = dataOf(st, fillRows(st, rows, { a: pairs[0][0], b: pairs[0][1] })), lines = [], people = 0, pos = 0;
+    rows.forEach(function (r, i) { r.forEach(function (l) {
+      var y = B0[pos++], name = typeof l === "string" ? "`" + st[i] * 10 + " + " + l + "` (`" + (st[i] * 10 + (l === "a" ? aMin : bMin)) + "` to `" + (st[i] * 10 + (l === "a" ? aMax : bMax)) + "`)" : "`" + y + "`";
+      var ys = typeof l === "string" ? pairs.map(function (p) { return st[i] * 10 + (l === "a" ? p[0] : p[1]); }) : [y];
+      var hit = A.filter(function (x) { return far(x, ys[0]); });
+      if (hit.length) { people++; lines.push(name + " with " + listJoin(hit.map(bt)) + ": `" + hit.length + "`"); }
+    }); });
+    pairProb(Q, { part: 2, hlT: ["g2"], hlF: ["g2"], total: NA * NB, fav: fav,
+      totalCands: [{ v: F(NA + NB), trap: "addpairs" }, { v: F((NA + NB) * (NA + NB - 1) / 2), trap: "onegroup" }, { v: F(2 * NA * NB), trap: "ordered" }],
+      totalMove: "One member from each committee: pair each of the `" + NA + "` in `A` with each of the `" + NB + "` in `B`.<br>`" + NA + " × " + NB + " = " + NA * NB + "`",
+      favPrompt: "How many pairs have ages more than `" + G + "` apart?",
+      favCands: [{ v: F(favOf(pairs[0], function (x, y) { return Math.abs(x - y) >= G; })), trap: "boundary" }, { v: F(favOf(pairs[0], function (x, y) { return y - x > G; })), trap: "onesided" },
+        { v: F(favOf(pairs[0], function (x, y) { return x - y > G; })), trap: "onesided" }, { v: F(people), trap: "people" }],
+      favMove: "Go through the ages in `B`. For each, count the ages in `A` more than `" + G + "` away.<br>" + lines.join("<br>") + "<br>Every possible `(a, b)` gives `" + fav + "` pairs.",
+      probCands: [{ v: F(fav, NA + NB), trap: "addpairs" }, { v: F(people, NA * NB), trap: "people" }],
+      solHow: "Count the favourable pairs: one age from `A` and one from `B`, more than `" + G + "` apart.",
+      solLines: lines.map(function (l) { return l + "."; }).concat(["Number of favourable pairs `= " + fav + "`, for every possible `(a, b)`. Number of all possible pairs `= " + NA + " × " + NB + " = " + NA * NB + "`."]) });
+    return finish("2013", real, nm, Q, stem, { pairs: pairs, favs: favs });
   }
 
   // 2014 Q11: a box-and-whisker diagram and the mean; four data removed, the new mean and median
@@ -1149,11 +1195,12 @@
 
   // 2026 Q10: one unknown leaf w; the ratio of the range to the IQR is given; the mode
   function b2026(nm, real) {
-    var Q = Ctx(["(a) ", "(b) "]), st = nm.stems, rows = nm.rows, w = nm.w, data = dataOf(st, fillRows(st, rows, { w: w })), N = data.length, P = qpos(N);
+    var Q = Ctx(["(a) ", "(b)(i) ", "(b)(ii) "]), st = nm.stems, rows = nm.rows, w = nm.w, data = dataOf(st, fillRows(st, rows, { w: w })), N = data.length, P = qpos(N);
     var q1 = fnum(at(data, P.q1)), q3 = fnum(at(data, P.q3)), I = q3 - q1, hi = st[st.length - 1] * 10, mn = data[0], p = nm.p, q = nm.q;
     var stem = ql("The stem-and-leaf diagram below shows the distribution of the numbers of driving hours of a group of taxi drivers in a week.") + stemLeaf(nm) +
       ql(hp("g1", "The ratio of the range to the inter-quartile range of the distribution is " + mh(p + " : " + q)) + ".") +
-      qpart(0, "(a) Find " + mh("w") + ".") + qpart(1, "(b) Write down the mode of the distribution.");
+      qpart(0, "(a) Find " + mh("w") + ".") + qpart(1, "(b)(i) Write down the mode of the distribution.") +
+      qpart(2, "(ii) If two taxi drivers are randomly selected from the group, find the probability that " + hp("e", "the mean of their numbers of driving hours in the week exceeds the mode of the distribution") + ".");
     Q.sol.push({ part: "(a)" });
     lIQR(Q, data, { part: 0 });
     var eq = mh("{(" + hi + " + w) − " + mn + "|" + I + "} = {" + p + "|" + q + "}");
@@ -1164,9 +1211,27 @@
     Q.answers.push("(a) " + mh("w = " + w));
     Q.sol.push({ eqs: [[mh("{(" + hi + " + w) − " + mn + "|" + I + "}"), "=", mh("{" + p + "|" + q + "}")], [mh(hi - mn + " + w"), "=", mh(I * p / q)], [mh("w"), "=", mh(w)]] });
     Q.facts.push("`w = " + w + "`");
-    Q.sol.push({ part: "(b)" });
-    lMode(Q, data, { part: 1 });
-    return finish("2026", real, nm, Q, stem, { data: data });
+    Q.sol.push({ part: "(b)(i)" });
+    var mo = fnum(lMode(Q, data, { part: 1 })), T = 2 * mo;
+    // (b)(ii): two drivers from the 20; count the pairs whose sum exceeds twice the mode
+    Q.sol.push({ part: "(b)(ii)" });
+    choose(Q, { kind: "prob", part: 2, hl: ["e"], prompt: "Their mean exceeds `" + mo + "`. What does that say about their sum?", right: mt("Their sum is more than `" + T + "`."),
+      cands: [{ html: mt("Their sum is at least `" + T + "`."), trap: "boundary" }, { html: mt("Each one is more than `" + mo + "`."), trap: "pairmean" }, { html: mt("Their sum is more than `" + mo + "`."), trap: "meansum" }],
+      move: "Mean of the two = their sum ÷ `2`.<br>Mean more than `" + mo + "`: sum more than `2 × " + mo + " = " + T + "`.", so: { l: "Sum", r: mh("> " + T) } });
+    function count(test) { var c = 0; for (var i = 0; i < N; i++) for (var j = i + 1; j < N; j++) if (test(data[i] + data[j], data[i], data[j])) c++; return c; }
+    var fav = count(function (t) { return t > T; }), lines = [], used = {};
+    for (var i = N - 1; i >= 0; i--) { var with_ = []; for (var j = 0; j < i; j++) if (data[i] + data[j] > T) { with_.push(data[j]); used[j] = 1; } if (with_.length) { used[i] = 1; lines.push("`" + data[i] + "` with " + listJoin(with_.map(bt)) + ": `" + with_.length + "`"); } }
+    var people = Object.keys(used).length, total = N * (N - 1) / 2;
+    pairProb(Q, { part: 2, hlT: ["e"], hlF: ["e"], total: total, fav: fav,
+      totalCands: [{ v: F(N * (N - 1)), trap: "ordered" }, { v: F(N * N), trap: "samepick" }, { v: F(2 * N - 1), trap: "addpairs" }],
+      totalMove: "Choose `2` of the `" + N + "` drivers.<br>`" + N + " × " + (N - 1) + "` counts each pair twice.<br>`" + N + " × " + (N - 1) + " ÷ 2 = " + total + "`",
+      favPrompt: "How many pairs have a sum of more than `" + T + "`?",
+      favCands: [{ v: F(count(function (t) { return t >= T; })), trap: "boundary" }, { v: F(2 * fav), trap: "ordered" }, { v: F(count(function (t, x, y) { return x > mo && y > mo; })), trap: "pairmean" }, { v: F(people), trap: "people" }],
+      favMove: "Start from the largest. List each pair with a sum more than `" + T + "` once.<br>" + lines.join("<br>") + "<br>No other pair has a sum more than `" + T + "`: `" + fav + "` pairs.",
+      probCands: [{ v: F(fav, N * (N - 1)), trap: "ordered" }, { v: F(fav, N * N), trap: "samepick" }],
+      solHow: "The mean of the two exceeds `" + mo + "`: their sum is more than `" + T + "`. Count the favourable pairs.",
+      solLines: lines.map(function (l) { return l + "."; }).concat(["Number of favourable pairs `= " + fav + "`. Number of all possible pairs `= " + N + " × " + (N - 1) + " ÷ 2 = " + total + "`."]) });
+    return finish("2026", real, nm, Q, stem, { data: data, fav: fav });
   }
 
   // Mock 1 Q12: unknown leaves a and b; the range and the mean are given; two more data keep the mean and widen the range
@@ -1212,18 +1277,18 @@
     "2016": { paper: "2016 Q12", fam: "median", nums: { x0: 6, f: [11, null, 11, null, 4], aLo: 11, bLo: 4, bHi: 10 }, build: b2016 },
     "2015": { paper: "2015 Q12", fam: "change", nums: { stems: [4, 5, 6, 7], rows: [[0, 2, 3, 3, 3, 3, 9], [1, 1, 2, 2, 3, 7, 9], [3, 5, 8, 9], [8, 9]] }, build: b2015 },
     "2014": { paper: "2014 Q11", fam: "change", nums: { v: [18, 42, 55, 63, 91], M: 53, rem: [32, 34, 58, 59] }, build: b2014 },
-    "2013": { paper: "2013 Q10", fam: "rangeiqr", nums: { A: [17, 18, 21, 21, 22, 22, 23, 23, 23, 31, 31, 34, 35, 36, 47, 47, 58, 68, 69, 69], stems: [2, 3, 4, 5, 6], rows: [["a", 5, 6, 7], [3, 3, 8], [3], [1, 2, 9], [7, "b"]], R: 47 }, build: b2013 },
+    "2013": { paper: "2013 Q10", fam: "rangeiqr", nums: { A: [17, 18, 21, 21, 22, 22, 23, 23, 23, 31, 31, 34, 35, 36, 47, 47, 58, 68, 69, 69], stems: [2, 3, 4, 5, 6], rows: [["a", 5, 6, 7], [3, 3, 8], [3], [1, 2, 9], [7, "b"]], R: 47, gap: 40 }, build: b2013 },
     "2012": { paper: "2012 Q10", fam: "change", nums: { stems: [1, 2, 3], rows: [[0, 0, 1, 1, 2, 3, 4, 5, 5, 6, 6, 7, 7], [0, 0, 0, 5, 8], [4, 6]], m4: 18, k1: 19, k2: 20 }, build: b2012 },
     "Mock": { paper: "Mock 1 Q12", fam: "mean", nums: { stems: [4, 5, 6, 7, 8], rows: [[2, "a"], [1, 3, 5, 5, 8], [0, 2, 4, 4, 4, 6, 7, 9], [1, 3, 3, 8], ["b"]], val: { a: 8, b: 7 }, M: 63, inc: 3 }, build: bMock }
   };
   var REAL_ORDER = ["2026", "2025", "2024", "2023", "2022", "2021", "2020", "2019", "2018b", "2018a", "2017", "2016", "2015", "2014", "2013", "2012", "Mock"];
   // every stage 3 row's answer, from the paper's own solutions (checked by tools/check_core.js)
   var KEYS = {
-    "2026": ["12", "3", "47"], "2025": ["42", "2", "5", "17", "10", "yes"], "2024": ["16", "3", "5", "21", "11"],
+    "2026": ["12", "3", "47", "190", "7", "7/190"], "2025": ["42", "2", "5", "17", "10", "yes"], "2024": ["16", "3", "5", "21", "11"],
     "2023": ["6", "2", "2", "0.9", "4", "no"], "2022": ["2", "1", "no", "7.16"], "2021": ["3", "2", "1", "no", "42", "11", "10"],
     "2020": ["15", "6", "38", "3/10"], "2019": ["4", "7", "0", "1", "7.34"], "2018b": ["1", "8", "3", "19", "9"],
     "2018a": ["48", "62", "18", "44", "no"], "2017": ["3", "2", "69", "7.33", "2/5"], "2016": ["4", "12", "13", "8", "7.6"],
-    "2015": ["55", "52", "39", "132", "52", "80"], "2014": ["73", "21", "1749", "54", "55"], "2013": ["31", "23", "7", "0", "2"],
+    "2015": ["55", "52", "39", "132", "52", "80"], "2014": ["73", "21", "1749", "54", "55"], "2013": ["31", "23", "7", "0", "2", "260", "32", "8/65"],
     "2012": ["18", "16", "18", "33", "no"], "Mock": ["7", "8", "64", "15", "126", "39", "87"]
   };
 
@@ -1247,7 +1312,7 @@
       var s0 = ri(1, 3), r0 = ["a"].concat(sorted(3, 1, 9)), last = [ri(0, 7), "b"];
       var rows = [r0, sorted(ri(2, 3), 0, 9), sorted(ri(1, 2), 0, 9), sorted(ri(2, 3), 0, 9), last];
       var a = ri(0, r0[1]), b = ri(last[0], 9), R = (s0 + 4) * 10 + b - s0 * 10 - a;
-      return { A: A, stems: stems(5, s0), rows: rows, R: R };
+      return { A: A, stems: stems(5, s0), rows: rows, R: R, gap: pick([35, 40, 45]) };
     },
     "2014": function () {
       var v0 = ri(10, 30), v1 = v0 + ri(10, 25), v2 = v1 + ri(6, 15), v3 = v2 + ri(6, 15), v4 = v3 + ri(15, 35), M = ri(v1 + 3, v3 - 2);
@@ -1369,6 +1434,8 @@
       var bT = sumArr(nm.f.slice(0, it2)), aT = sumArr(nm.f.slice(it2 + 1));
       return it.nMean >= 1 && it.nMean % 1 === 0 && it.nMed < 500 && it.nMed === bT - nm.f[it2] - aT + 1 && it.nMode >= 1 && iv !== fnum(it.D.mode) - 1; }
     if (key === "2016") return it.pairs.length >= 2;
+    if (key === "2013") return it.favs.every(function (v) { return v === it.favs[0]; }) && it.favs[0] >= 3 && it.favs[0] <= 60;
+    if (key === "2026") return it.fav >= 1 && it.fav <= 25;
     if (key === "2018b") return it.lo >= 2;
     return true;
   }

@@ -7,7 +7,7 @@ questions (read a display, one unknown) are the separate "Statistics and probabi
 ## site/ (the students' page)
 
 - `index.html`: the page. The left column is kept short (owner, 2026-11-30): a "Key facts" card (count the data
-  first; mean and sum, median, quartiles, range, IQR, SD and variance, probability, what a leaf can be), a "What the
+  first; mean and sum, median, quartiles, range, IQR, SD and variance, probability, two people chosen, what a leaf can be), a "What the
   question gives" card (the start for each family, the median rule in words), and "Past-paper examples": 2022 Q11,
   2023 Q11 and 2012 Q10 (their short parts fit the left column on one line). Then the demo "Move by move", then "Practise":
   - `#one-step` (1 One step): one move and four plain choices. The Step filter: Mean, Median, Mode, Spread, Unknown,
@@ -42,7 +42,7 @@ questions (read a display, one unknown) are the separate "Statistics and probabi
 | Question | Display | Answers |
 |---|---|---|
 | 2012 Q10 | stem and leaf | (a) mean 18, median 16; (b)(i) 18; (b)(ii) a + b = 33 > 32: not possible |
-| 2013 Q10 | list; stem and leaf | (a) median 31, mode 23; (b)(i) (a, b) = (0, 7), (1, 8) or (2, 9) |
+| 2013 Q10 | list; stem and leaf | (a) median 31, mode 23; (b)(i) (a, b) = (0, 7), (1, 8) or (2, 9); (b)(ii) 260 pairs, 32 favourable, 8/65 |
 | 2014 Q11 | box plot | (a) range 73, IQR 21; (b) mean 54, median 55 |
 | 2015 Q12 | stem and leaf | (a) mean 55, median 52, range 39; (b) 52 kg and 80 kg |
 | 2016 Q12 | bar chart | (a) (a, b) = (12, 8) or (13, 9); (b)(i) 8; (b)(ii) 7.6 |
@@ -56,12 +56,12 @@ questions (read a display, one unknown) are the separate "Statistics and probabi
 | 2023 Q11 | table | (a) n = 6, median 2, IQR 2, variance 0.9; (b) no change in the range |
 | 2024 Q11 | stem and leaf | (a) (a, b) = (3, 7), (4, 4) or (5, 1); (b) 21; (c) 11 |
 | 2025 Q12 | stem and leaf; box plot | (a) range 42, w = 2; (b)(i) down 5; (b)(ii) yes, less dispersed |
-| 2026 Q10 | stem and leaf | (a) w = 3; (b)(i) mode 47 |
+| 2026 Q10 | stem and leaf | (a) w = 3; (b)(i) mode 47; (b)(ii) 190 pairs, 7 favourable, 7/190 |
 | Mock 1 Q12 | stem and leaf | (a) a = 8, b = 7; (b) median 64, IQR 15; (c) 39 and 87 |
 
-Taken out, because they choose two people at once and belong to the Section B probability trainer: 2013 Q10 (b)(ii)
-(one member from each committee, ages differing by more than 40: 8/65) and 2026 Q10 (b)(ii) (two drivers whose mean
-exceeds 47: 7/190). No Paper 2 questions are in this trainer.
+Two people chosen at once (2013 Q10 (b)(ii), 2026 Q10 (b)(ii)): the start is to count the favourable pairs (owner,
+2026-11-30). All pairs: one from each group gives m × n; two from one group of n gives n × (n − 1) ÷ 2. Then
+probability = number of favourable outcomes ÷ number of all possible outcomes. No Paper 2 questions are in this trainer.
 
 ## tools/
 

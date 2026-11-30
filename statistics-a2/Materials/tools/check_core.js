@@ -50,7 +50,11 @@ function second(key, nm) {
   if (key === "2013") {
     var A = nm.A; sols = search(st, rows, ["a", "b"], function (x) { return rng(x) === nm.R; });
     var dif = sols.map(function (s) { return s.b - s.a; }); if (dif.some(function (v) { return v !== dif[0]; })) throw new Error("b − a not fixed");
-    return [med(A), mode(A), dif[0], Math.min.apply(null, sols.map(function (s) { return s.a; })), Math.max.apply(null, sols.map(function (s) { return s.a; }))];
+    // (b)(ii): every pair of one member from each committee, for every possible (a, b)
+    var favs = sols.map(function (s) { var B = diagram(st, rows, s), c = 0; B.forEach(function (y) { A.forEach(function (x) { if (Math.abs(x - y) > nm.gap) c++; }); }); return c; });
+    if (favs.some(function (v) { return v !== favs[0]; })) throw new Error("the favourable pairs depend on (a, b)");
+    var NB = diagram(st, rows, sols[0]).length;
+    return [med(A), mode(A), dif[0], Math.min.apply(null, sols.map(function (s) { return s.a; })), Math.max.apply(null, sols.map(function (s) { return s.a; })), A.length * NB, favs[0], favs[0] / (A.length * NB)];
   }
   if (key === "2014") {
     var v = nm.v, r = nm.rem; if (!(r[0] < v[2] && r[1] < v[2] && r[2] > v[2] && r[3] > v[2])) throw new Error("two removed are not on each side");
@@ -106,7 +110,10 @@ function second(key, nm) {
   if (key === "2020" || key === "2026") {
     var test = key === "2020" ? function (x) { return rng(x) === 3 * iqr(x); } : function (x) { return close(rng(x) / iqr(x), nm.p / nm.q); };
     var s2 = one(search(st, rows, ["w"], test), "w"); d = diagram(st, rows, s2); var mo = mode(d);
-    return key === "2020" ? [iqr(d), s2.w, mo, d.filter(function (x) { return x >= mo; }).length / d.length] : [iqr(d), s2.w, mo];
+    if (key === "2020") return [iqr(d), s2.w, mo, d.filter(function (x) { return x >= mo; }).length / d.length];
+    // (b)(ii): every pair of two different drivers, the mean of the two more than the mode
+    var all = 0, good = 0; for (var i = 0; i < d.length; i++) for (var j = i + 1; j < d.length; j++) { all++; if ((d[i] + d[j]) / 2 > mo) good++; }
+    return [iqr(d), s2.w, mo, all, good, good / all];
   }
   if (key === "2021") {
     var xs1 = range(nm.x0, nm.x0 + nm.f.length - 1); d = expand(xs1, nm.f);
