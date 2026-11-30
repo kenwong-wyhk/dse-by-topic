@@ -1,8 +1,8 @@
-# More browser tests (percentages)
+# More browser tests (word problems)
 
-Playwright scripts used while building the percentages trainer. Each opens
-`file:///mnt/project-files/percentages/Materials/site/index.html`; change that URL for another topic.
-Run with `node <script> <folder-for-screenshots>`.
+Playwright scripts used while building the word problems trainer. Each opens
+`../../site/index.html` directly.
+Run with `node <script> [folder-for-screenshots]`.
 
 - `ovf.js`: no sideways scrolling on 80 screen and state combinations.
 - `stages.js`: every stage opens from its link, old links redirect.

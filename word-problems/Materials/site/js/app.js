@@ -668,7 +668,7 @@
       "<h3 style=\"margin-top:1.2rem\">Fill and solve, by type</h3>" + kindTable("fill") +
       "<p class=\"small\" style=\"margin-top:1rem\">Saved on this device only.</p>" +
       (state.confirmReset
-        ? "<div class=\"confirm\" role=\"alert\"><span>Clear every saved answer on this device? This cannot be undone.</span><button type=\"button\" class=\"btn primary\" data-act=\"reset-yes\">Clear progress</button><button type=\"button\" class=\"btn\" data-act=\"reset-no\">Keep it</button></div>"
+        ? "<div class=\"confirm\" role=\"alert\"><span>Clear every saved answer on this device?<br>This cannot be undone.</span><button type=\"button\" class=\"btn primary\" data-act=\"reset-yes\">Clear progress</button><button type=\"button\" class=\"btn\" data-act=\"reset-no\">Keep it</button></div>"
         : "<div class=\"actions\"><button type=\"button\" class=\"btn\" data-act=\"reset\">Clear my progress</button></div>");
   }
 
@@ -860,7 +860,10 @@
     if (!TABS[(location.hash || "").replace(/^#/, "")]) return;
     var nav = window.performance && performance.getEntriesByType ? performance.getEntriesByType("navigation")[0] : null;
     if (nav && nav.type === "reload") return;
-    var tr = document.querySelector(".trainer");
-    if (tr) tr.scrollIntoView({ block: "start" });
+    function go() {
+      var tr = document.querySelector(".trainer");
+      if (tr) tr.scrollIntoView({ block: "start" });
+    }
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", go); else go();
   })();
 })();

@@ -1,6 +1,6 @@
 // Find the right filling of every row by trying combinations through the UI, to prove a full right fill unlocks the answer box.
 const { chromium } = require('playwright');
-const URL = 'file:///mnt/project-files/percentages/Materials/site/index.html';
+const URL = 'file://' + require('path').resolve(__dirname, '../../site/index.html');
 (async () => {
   const b = await chromium.launch();
   const p = await b.newPage({ viewport: { width: 1280, height: 900 } }); p.setDefaultTimeout(4000);

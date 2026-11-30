@@ -1,6 +1,6 @@
 const { chromium } = require('playwright');
-const S = process.argv[2];
-const URL = 'file:///mnt/project-files/percentages/Materials/site/index.html';
+const S = process.argv[2] || require('os').tmpdir();
+const URL = 'file://' + require('path').resolve(__dirname, '../../site/index.html');
 (async () => {
   const b = await chromium.launch();
   for (const [w, name] of [[360, 'phone'], [1200, 'desk']]) {

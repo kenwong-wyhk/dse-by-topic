@@ -1,9 +1,9 @@
 // Rail continuity: while the page scrolls in small steps, the rail either moves with the page or stays put; it never jumps.
 const { chromium } = require('playwright');
-const URL = 'file:///mnt/project-files/percentages/Materials/site/index.html';
+const URL = 'file://' + require('path').resolve(__dirname, '../../site/index.html');
 (async () => {
   const b = await chromium.launch(); const bad = [], errs = [];
-  for (const [w, h] of [[1440, 790], [1180, 740]]) for (const hash of ['#spot-the-base', '#fill-and-solve', '#my-progress']) for (const setup of ['open', 'examples']) {
+  for (const [w, h] of [[1440, 790], [1180, 740]]) for (const hash of ['#spot-the-base', '#fill-and-solve', '#progress']) for (const setup of ['open', 'examples']) {
     const p = await b.newPage({ viewport: { width: w, height: h }, reducedMotion: 'reduce' });
     p.on('pageerror', e => errs.push(e.message));
     await p.goto(URL + hash); await p.waitForTimeout(300); await p.mouse.move(w / 2, h / 2);

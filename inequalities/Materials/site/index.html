@@ -141,6 +141,7 @@ details.more .body p { margin: .2rem 0; }
 /* worked examples: the question in a white box, then "Solution"; what-to-do notes in blue italic with a rule, so the
    question, the method and the written steps look different (owner) */
 details.demo .body .wq { background: var(--card); border: 1px solid var(--frame); padding: .35rem .7rem .45rem; margin: .1rem 0 .8rem; }
+details.demo .body .wq .stem { font-size: .94rem; max-width: 34rem; }
 details.demo .body p.wlab { font-size: .8rem; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin: 0 0 .15rem; }
 details.demo .body p.how { color: var(--blue); font-style: italic; border-left: 2px solid var(--blue); padding-left: .55rem; margin: .65rem 0 .25rem; }
 .sol { margin: 0; padding-left: 0; list-style: none; font-variant-numeric: tabular-nums; }
@@ -329,7 +330,7 @@ svg.rgn .rgk { fill: none; stroke: var(--blue); stroke-width: 3; }
 /* Wide screens (MacBook, iPad landscape): the universal start stays in view on the left while the demo and drills run on the right */
 @media (min-width: 1100px) {
   .wrap { max-width: 1320px; }
-  .layout { display: grid; grid-template-columns: clamp(21rem, 35%, 26rem) minmax(0, 1fr); column-gap: 2.6rem; align-items: start; }
+  .layout { display: grid; grid-template-columns: clamp(21rem, 35%, 27rem) minmax(0, 1fr); column-gap: 2.4rem; align-items: start; }
   .starts { padding-block: 1.4rem 1.4rem; }
   .starts.stick { position: sticky; top: 0; }   /* app.js moves it: in view while it fits, otherwise it scrolls with the page and stops at an end (no scroll bar of its own) */
   .starts .two { grid-template-columns: minmax(0, 1fr); gap: 1.3rem; }

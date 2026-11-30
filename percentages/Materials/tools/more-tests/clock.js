@@ -1,5 +1,5 @@
 const { chromium } = require('playwright');
-const URL = 'file:///mnt/project-files/percentages/Materials/site/index.html';
+const URL = 'file://' + require('path').resolve(__dirname, '../../site/index.html');
 (async () => {
   const b = await chromium.launch(); const errs = [];
   for (const hash of ['#spot-the-base', '#step-by-step', '#fill-and-solve']) {

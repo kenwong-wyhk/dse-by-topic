@@ -403,9 +403,9 @@
           addLine
         ],
         baseL: c,
-        solution: ["(a) " + a + " = (1 + " + p.r1 + "%)" + b + " = " + dec(up(p.r1)) + " × " + p.Bv + " = " + dec(Av) + ", so " + A + "’s daily wage is " + money(Av) + ".",
+        solution: ["(a) " + a + " = (1 + " + p.r1 + "%)" + b + " = " + dec(up(p.r1)) + " × " + p.Bv + " = " + dec(Av) + ". So " + A + "’s daily wage is " + money(Av) + ".",
           "(b) " + b + " = (1 − " + p.r2 + "%)" + c, p.Bv + " = " + dec(down(p.r2)) + c, c + " = " + p.Bv + " ÷ " + dec(down(p.r2)) + " = " + dec(Cv),
-          high + " has the highest daily wage (" + money(hv) + "); " + B + " earns less than both."],
+          high + " has the highest daily wage (" + money(hv) + "). " + B + " earns less than both."],
         faster: "Walk the chain without letting a variable: " + C + "’s wage = " + p.Bv + " ÷ " + dec(down(p.r2)) + " = " + dec(Cv) + ", one division.",
         traps: [{ v: mul(p.Bv, up(p.r2)), t: "undo" }, { v: Av, t: p.r1 === p.r2 ? "add" : "asked" }]
       };

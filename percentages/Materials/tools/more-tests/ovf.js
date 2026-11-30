@@ -1,12 +1,13 @@
 const { chromium } = require('playwright');
-const S = process.argv[2];
+const S = process.argv[2] || require('os').tmpdir();
+const BASE = 'file://' + require('path').resolve(__dirname, '../../site/index.html');
 (async () => {
   const b = await chromium.launch();
   const p = await b.newPage({ viewport: { width: 360, height: 800 } });
   const errs = []; p.on('pageerror', e => errs.push(e.message));
   let bad = 0, n = 0;
   for (const tab of ['spot-the-base', 'first-step']) {
-    await p.goto('file:///mnt/project-files/percentages/Materials/site/index.html#' + tab);
+    await p.goto(BASE + '#' + tab);
     await p.waitForTimeout(500);
     for (let i = 0; i < 40; i++) {
       const r = await p.evaluate(() => ({
@@ -21,7 +22,7 @@ const S = process.argv[2];
       await skip.click(); await p.waitForTimeout(60);
     }
   }
-  await p.goto('file:///mnt/project-files/percentages/Materials/site/index.html');
+  await p.goto(BASE);
   await p.waitForTimeout(500);
   await p.locator('.starts .card').nth(1).screenshot({ path: S + '/card-compare.png' });
   console.log('screens', n, 'bad', bad, 'errors', errs);

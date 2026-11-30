@@ -170,7 +170,7 @@ details.demo .body p.how { color: var(--blue); font-style: italic; border-left: 
 .fwork .wq .m { white-space: normal; }
 .fwork .wq.last .m { background: var(--hl); padding: 0 .2em; }
 /* stage 2: the sentence being converted, and the equations so far */
-mark.hl { background: var(--hl); color: inherit; padding: 0 .1em; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+mark.hl { background: var(--hl); color: inherit; box-shadow: .1em 0 0 var(--hl), -.1em 0 0 var(--hl); -webkit-box-decoration-break: clone; box-decoration-break: clone; }
 /* stage 3: each sentence in its own colour and number; the equation row carries the same colour and number */
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; }
 .setup { margin: .6rem 0 0; }
@@ -189,6 +189,9 @@ mark.hl { background: var(--hl); color: inherit; padding: 0 .1em; -webkit-box-de
 mark.hl.c1, .fillrow .frow.c1 { background: var(--hl1); }
 mark.hl.c2, .fillrow .frow.c2 { background: var(--hl2); }
 mark.hl.c3, .fillrow .frow.c3 { background: var(--hl3); }
+mark.hl.c1 { box-shadow: .1em 0 0 var(--hl1), -.1em 0 0 var(--hl1); }
+mark.hl.c2 { box-shadow: .1em 0 0 var(--hl2), -.1em 0 0 var(--hl2); }
+mark.hl.c3 { box-shadow: .1em 0 0 var(--hl3), -.1em 0 0 var(--hl3); }
 .tpl { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem; }
 .tpl .m { white-space: nowrap; }
 .tpl .side { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem; min-width: 0; }
@@ -236,6 +239,7 @@ table { border-collapse: collapse; width: 100%; font-size: .93rem; font-variant-
 th, td { text-align: left; padding: .4rem .6rem; border-bottom: 1px solid var(--frame); vertical-align: top; }
 th { color: var(--blue); font-weight: 400; font-size: .82rem; border-bottom: 2px solid var(--blue); white-space: nowrap; }
 td.n, th.n { text-align: right; white-space: nowrap; }
+tbody td:first-child { white-space: nowrap; }
 .traps { list-style: none; padding: 0; margin: .4rem 0; display: grid; gap: .5rem; }
 .traps li { border-left: 3px solid var(--red); padding: .1rem 0 .1rem .8rem; }
 .traps .cnt { font-family: var(--display); color: var(--red); margin-right: .4rem; }
@@ -255,13 +259,14 @@ td.act .btn { font-size: .88rem; padding: .1rem .7rem; white-space: nowrap; }
 /* Wide screens (MacBook, iPad landscape): the universal start stays in view on the left while the demo and drills run on the right */
 @media (min-width: 1100px) {
   .wrap { max-width: 1320px; }
-  .layout { display: grid; grid-template-columns: clamp(18rem, 30%, 22rem) minmax(0, 1fr); column-gap: 2.6rem; align-items: start; }
+  .layout { display: grid; grid-template-columns: clamp(21rem, 35%, 26rem) minmax(0, 1fr); column-gap: 2.6rem; align-items: start; }
   .starts { padding-block: 1.4rem 1.4rem; }
   .starts.stick { position: sticky; top: 0; }   /* app.js moves it: in view while it fits, otherwise it scrolls with the page and stops at an end (no scroll bar of its own) */
   .starts .two { grid-template-columns: minmax(0, 1fr); gap: 1.3rem; }
   .s2e { padding-top: 1.4rem; }
 }
 
+@media (max-width: 860px) { .starts .two { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 700px) {
   html { font-size: 17px; }
   h1 { font-size: 2.2rem; }

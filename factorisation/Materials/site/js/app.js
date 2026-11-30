@@ -771,7 +771,10 @@
     if (!TABS[(location.hash || "").replace(/^#/, "")]) return;
     var nav = window.performance && performance.getEntriesByType ? performance.getEntriesByType("navigation")[0] : null;
     if (nav && nav.type === "reload") return;
-    var tr = document.querySelector(".trainer");
-    if (tr) tr.scrollIntoView({ block: "start" });
+    function go() {
+      var tr = document.querySelector(".trainer");
+      if (tr) tr.scrollIntoView({ block: "start" });
+    }
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", go); else go();
   })();
 })();

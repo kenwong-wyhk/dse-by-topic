@@ -1,7 +1,7 @@
 // Practise next: seeded progress, buttons start 5-question sets, the bar, the done screen, back to progress.
 const { chromium } = require('playwright');
-const S = process.argv[2];
-const URL = 'file:///mnt/project-files/percentages/Materials/site/index.html';
+const S = process.argv[2] || require('os').tmpdir();
+const URL = 'file://' + require('path').resolve(__dirname, '../../site/index.html');
 const now = Date.now();
 const log = [];
 const add = (e, n) => { for (let i = 0; i < n; i++) log.push(Object.assign({ t: now - 1000 * (200 - log.length), ms: 30000 }, e)); };

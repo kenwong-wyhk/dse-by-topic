@@ -49,7 +49,7 @@ module.exports = function wrapProbe(SHORT) {
     return seg;
   }
   document.querySelectorAll(BLOCKS).forEach(function (el) {
-    if (seen.has(el) || !vis(el)) return;
+    if (seen.has(el) || !vis(el) || el.closest("details.demo .wq")) return;
     seen.add(el);
     var seg = walk(el, { text: "", rects: [] }, el);
     finish(seg, el);

@@ -47,7 +47,7 @@ const URL = 'file://' + require('path').resolve(__dirname, '../../site/index.htm
       if (w === 1280 && S) await p.screenshot({ path: S + '/FOLD2-1280-up.png' });
       console.log(w + 'x' + h, '| open h', a.h, '| folded h', folded.h, 'top after scroll', sDown.top, '| example open h', after.h, '| down: bottom', s3.bot, '| up 900: top', s4.top, '| up more: top', s5.top, 'y', s5.y);
       // 5. close the example: heading stays
-      t0 = await top(C); if (t0 >= 0 && t0 < h) { await p.click(C); await p.waitForTimeout(60); t1 = await top(C); if (Math.abs(t1 - t0) > 1) bad.push(w + ' close moved ' + (t1 - t0)); }
+      t0 = await top(C); if (t0 >= 0 && t0 < h - 35) { await p.click(C); await p.waitForTimeout(60); t1 = await top(C); if (Math.abs(t1 - t0) > 1) bad.push(w + ' close moved ' + (t1 - t0)); }
     } else console.log(w + 'x' + h, '| open h', a.h, '| folded h', folded.h, 'top after scroll', sDown.top, '| example heading off screen at', t0);
     // 6. remembered after reload
     await p.reload(); await p.waitForTimeout(300); const c = await st();

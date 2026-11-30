@@ -1,7 +1,7 @@
 /* Offline copy of the whole site: the hub and every trainer. Built by tools/assemble.js from tools/sw.template.js;
    VERSION changes whenever one of the files changes. A new version waits until the hub's Reload button
    (message "skip") or until every page of the site is closed, so nothing changes in the middle of a question. */
-var VERSION = "a5062669f5";
+var VERSION = "11f5c09f07";
 var FILES = [
  "index.html",
  "hub/topics.js",
@@ -23,6 +23,12 @@ var FILES = [
  "change-of-subject/Materials/site/js/core.js",
  "change-of-subject/Materials/site/js/demo.js",
  "change-of-subject/Materials/site/index.html",
+ "algebraic-fractions/index.html",
+ "algebraic-fractions/Materials/site/css/fonts.css",
+ "algebraic-fractions/Materials/site/js/app.js",
+ "algebraic-fractions/Materials/site/js/core.js",
+ "algebraic-fractions/Materials/site/js/demo.js",
+ "algebraic-fractions/Materials/site/index.html",
  "factorisation/index.html",
  "factorisation/Materials/site/css/fonts.css",
  "factorisation/Materials/site/js/app.js",

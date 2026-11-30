@@ -1,5 +1,6 @@
 const { chromium } = require('playwright');
-const URL = 'file:///mnt/project-files/percentages/Materials/site/index.html';
+const OUT = process.argv[2] || require('os').tmpdir();
+const URL = 'file://' + require('path').resolve(__dirname, '../../site/index.html');
 (async () => {
   const b = await chromium.launch(); const errs = [], bad = [];
   for (const [w, h, touch] of [[1470, 830, false], [1180, 820, true], [820, 1180, true], [390, 844, true]]) {
@@ -10,7 +11,7 @@ const URL = 'file:///mnt/project-files/percentages/Materials/site/index.html';
       const ok = hash ? (r.h2 >= 0 && (r.h2 < 80 || Math.abs(r.y - r.max) <= 1)) : r.y === 0;
       if (!ok) bad.push(`${w} ${hash} ${JSON.stringify(r)}`);
       if (hash === '#fill-and-solve') { await p.reload(); await p.waitForTimeout(400); }
-      if (w === 820 && hash === '#fill-and-solve') { await p.goto('about:blank'); await p.goto(URL + hash); await p.waitForTimeout(500); await p.screenshot({ path: 'aud/jump-ipadp.png' }); }
+      if (w === 820 && hash === '#fill-and-solve') { await p.goto('about:blank'); await p.goto(URL + hash); await p.waitForTimeout(500); await p.screenshot({ path: OUT + '/jump-ipadp.png' }); }
       await p.close();
     }
     console.log(w + 'x' + h, 'done');
