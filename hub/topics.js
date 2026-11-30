@@ -28,7 +28,7 @@ window.HUB = {
     { sec: "p1a1", name: "Compound inequalities", dir: "inequalities", key: "ineq-trainer-v1", prefix: "ineq-",
       way: "Solve each, then join on one number line" },
     { sec: "p1a1", name: "Percentages", dir: "percentages", key: "pct-trainer-v2", prefix: "pct-",
-      way: "Let x be the cost, or the one after “than”" },
+      way: "Let $C be the cost, or the one after “than”" },
     { sec: "p1a1", name: "Coordinates and transformations", dir: "coordinates", key: "coord-trainer-v1", prefix: "coord-",
       way: "Transform step by step, then use slopes" },
     { sec: "p1a1", name: "Polar coordinates" },

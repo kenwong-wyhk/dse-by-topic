@@ -25,6 +25,10 @@ Shared conventions for HKDSE Mathematics (Compulsory Part) topic trainers and th
 - **Calculator checks**:
   - Only use standard HKEAA-approved scientific calculator substitution (`CALC` with values like `X = 2, Y = 3`, avoiding `0` and `1` and avoiding division by zero).
   - **Never recommend or depend on `SOLVE`** (students' calculators do not have `SOLVE`).
+  - Bracket the whole top and the whole bottom of every division in a `CALC` line, e.g. `(X + 3) ÷ ((2X − 1)(X + 4))`. Two-line calculators work left to right, so `1 ÷ (2X − 1)(X + 4)` multiplies by `(X + 4)` instead of dividing.
+- **Paper 1 and Paper 2 stay separate (owner rule, 2026-11-30)**:
+  - A Paper 1 Section A(1) trainer holds Paper 1 questions only. Paper 2 multiple-choice questions on the same topic belong to the Paper 2 trainers.
+  - List any Paper 2 questions taken out of a trainer in its `README.md`, so the Paper 2 step can pick them up.
 - **Animated demo (`js/demo.js`)**:
   - Visual step-by-step bridge placed above Practise, using real question examples.
   - Auto-plays once on sight unless `prefers-reduced-motion: reduce`; `"I understand now"` folds it and persists `<prefix>demo-hidden` in `localStorage`.
@@ -41,6 +45,7 @@ Shared conventions for HKDSE Mathematics (Compulsory Part) topic trainers and th
   - Every HKDSE Paper 1 A(1) past-paper question (`2012`–`2026` + `Mock 1`) must be generated from `FORMS` and verified against `KEYS`.
   - Twins must preserve the form's family, step structure, signs, and clean answers/bounds.
   - Every multiple-choice step has distinct options with **exactly one** mathematically valid/right option; every distractor and typed Stage 3 error maps cleanly to `TRAPS`.
+  - Multiple-choice options are four plain boxes with **no `A`–`D` or `1`–`4` labels** (owner rule, 2026-11-29). Every distractor is a real common wrong move, never an equal-value form of the right answer.
   - Comparison/word problems define single capital letter unknowns explicitly in the stem and **never use `I`, `O`, or `Q`** as variables.
 
 ## 3. Visual, Typography & Layout Rules
