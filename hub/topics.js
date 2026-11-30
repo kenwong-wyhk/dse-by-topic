@@ -34,7 +34,8 @@ window.HUB = {
     { sec: "p1a1", name: "Statistics and probability", dir: "statistics", key: "stat-trainer-v1", prefix: "stat-",
       way: "Frequency table first, then the rule asked" },
     { sec: "p1a2", name: "Variation" },
-    { sec: "p1a2", name: "Statistics" },
+    { sec: "p1a2", name: "Statistics", dir: "statistics-a2", key: "stat2-trainer-v1", prefix: "stat2-",
+      way: "Count N, then write each condition as maths" },
     { sec: "p1a2", name: "Mensuration" },
     { sec: "p1b", name: "Probability" }
   ]
