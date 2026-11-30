@@ -282,6 +282,9 @@ svg.chart .dot { stroke: var(--muted); stroke-width: 1; stroke-dasharray: 3 3; }
 .starts details.more .body { padding: .6rem .5rem; }
 .starts details.demo .body .wq { padding: .35rem .5rem .45rem; }
 .rules { margin: .35rem 0 0; }
+.facts { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: .35rem .8rem; align-items: baseline; margin: .45rem 0 .2rem; }
+.facts .fk { font-weight: 700; white-space: nowrap; }
+.starts details.more { margin-top: .5rem; }
 .starts p, .starts li { max-width: 36rem; }   /* a comfortable line on the one-column layout of an iPad in portrait */
 .rules p { margin: .3rem 0 0; }
 p.fm { margin: .2rem 0 .4rem 1rem; }
@@ -298,7 +301,8 @@ p.wpart { font-weight: 700; margin: .8rem 0 .1rem; }
 .kv { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: .15rem .9rem; align-items: center; border-left: 3px solid var(--frame); padding: .1rem 0 .1rem .8rem; margin-top: .2rem; }
 .kv .kl { color: var(--muted); font-size: .92rem; white-space: nowrap; }
 p.rightline { margin: .3rem 0 0 .9rem; font-size: 1.05rem; }
-.hlv { background: var(--hl); padding: 0 .25em; }
+.hlv { background: var(--hl); padding: .12em .3em; display: inline-block; line-height: 1.3; }   /* a box, so a fraction's top and bottom are shaded too (owner) */
+.hp.on .fr, .s2e-lines .kv .new .fr { background: var(--hl); box-shadow: 0 0 0 .14em var(--hl); }   /* a fraction inside shaded words: shade its whole height */
 /* stage 3: each row is a line of the working */
 .fillrow { margin: .7rem 0 0; }
 .fillrow .frow { background: var(--wash); border-left: 3px solid var(--frame); padding: .4rem .6rem .5rem; display: flex; align-items: center; gap: .3rem .6rem; flex-wrap: wrap; }
@@ -368,103 +372,47 @@ p.rightline { margin: .3rem 0 0 .9rem; font-size: 1.05rem; }
   <div>
     <h2 id="starts-h">The universal start</h2>
     <div class="two">
-      <details class="card topic" open data-topic="table">
-        <summary><h3>All the data given</h3><span class="fold" aria-hidden="true"><span class="fh">Hide</span><span class="fs">Show</span></span></summary>
+      <details class="card topic" open data-topic="facts">
+        <summary><h3>Key facts</h3><span class="fold" aria-hidden="true"><span class="fh">Hide</span><span class="fs">Show</span></span></summary>
         <div class="tbody">
-        <ol class="steps">
-          <li><strong>Write the data as a frequency table.</strong><br>Each value with its frequency, then the total.<br>A pie chart: the angles are the frequencies.<br>The total is then `360°`.</li>
-          <li><strong>Then use the rule for each thing asked.</strong></li>
-        </ol>
-        <details class="more demo">
-          <summary>Worked example (DSE 2019 Q8)</summary>
-          <div class="body" data-wx="2019"></div>
-        </details>
+        <p class="lead"><strong>First write a frequency table, with the total.</strong><br>A pie chart: the angles are the frequencies.</p>
+        <div class="facts">
+          <span class="fk">Mean</span><span>sum of (value × frequency) ÷ total</span>
+          <span class="fk">Median</span><span>the middle datum, the `{N + 1|2}` th<br>`N` even: the mean of the two middle data</span>
+          <span class="fk">Mode</span><span>the value with the greatest frequency</span>
+          <span class="fk">Range</span><span>largest − smallest</span>
+          <span class="fk">IQR</span><span>Q₃ − Q₁ (the medians of the two halves)</span>
+          <span class="fk">SD</span><span>calculator, SD mode: read σx</span>
+          <span class="fk">Probability</span><span>number in the event ÷ total</span>
+        </div>
         </div>
       </details>
-      <details class="card topic" open data-topic="centre">
-        <summary><h3>Mean, median and mode</h3><span class="fold" aria-hidden="true"><span class="fh">Hide</span><span class="fs">Show</span></span></summary>
+      <details class="card topic" open data-topic="unknown">
+        <summary><h3>An unknown in the data</h3><span class="fold" aria-hidden="true"><span class="fh">Hide</span><span class="fs">Show</span></span></summary>
         <div class="tbody">
-        <div class="rules">
-          <p><strong>Mean</strong> = sum of (value × frequency) ÷ total.</p>
-          <p><strong>Median</strong>: the middle datum, in order.<br>`N` data: the `{N + 1|2}` th datum.<br>`N` even: the mean of the two middle data.</p>
-          <p><strong>Mode</strong>: the value with the greatest frequency.</p>
+        <p><strong>Write the given fact with the unknown in it.</strong><br>Then solve.</p>
+        <div class="facts">
+          <span class="fk">Probability</span><span>number in the event ÷ total<br>(the total has the unknown in it)</span>
+          <span class="fk">Cumulative</span><span>the one before + this frequency<br>the last one is the total</span>
+          <span class="fk">Range, IQR</span><span>largest − smallest, Q₃ − Q₁</span>
+          <span class="fk">Median `m`</span><span>fewer than half below `m`<br>fewer than half above `m`</span>
         </div>
-        <details class="more demo">
-          <summary>Worked example (DSE 2014 Q4)</summary>
-          <div class="body" data-wx="2014"></div>
-        </details>
         </div>
       </details>
-      <details class="card topic" open data-topic="spread">
-        <summary><h3>Range, IQR and standard deviation</h3><span class="fold" aria-hidden="true"><span class="fh">Hide</span><span class="fs">Show</span></span></summary>
+      <details class="card topic" open data-topic="examples">
+        <summary><h3>Past-paper examples</h3><span class="fold" aria-hidden="true"><span class="fh">Hide</span><span class="fs">Show</span></span></summary>
         <div class="tbody">
-        <div class="rules">
-          <p><strong>Range</strong> = largest − smallest.</p>
-          <p><strong>Inter-quartile range</strong> = Q₃ − Q₁.<br>Q₁: the median of the lower half of the data.<br>Q₃: the median of the upper half.</p>
-          <p><strong>Standard deviation</strong>: calculator, SD mode.<br>Enter each value with its frequency.<br>Read σx, not sx.</p>
-        </div>
         <details class="more demo">
-          <summary>Worked example (DSE 2013 Q9)</summary>
-          <div class="body" data-wx="2013"></div>
-        </details>
-        </div>
-      </details>
-      <details class="card topic" open data-topic="pgiven">
-        <summary><h3>A probability is given</h3><span class="fold" aria-hidden="true"><span class="fh">Hide</span><span class="fs">Show</span></span></summary>
-        <div class="tbody">
-        <ol class="steps">
-          <li><strong>Count the data in the event.</strong><br>Count the total, with the unknown in it.</li>
-          <li><strong>Probability = number in the event ÷ total.</strong></li>
-          <li><strong>Solve, then use the complete table.</strong></li>
-        </ol>
-        <details class="more demo">
-          <summary>Worked example (DSE 2021 Q9)</summary>
+          <summary>DSE 2021 Q9: probability given, spread</summary>
           <div class="body" data-wx="2021"></div>
         </details>
-        </div>
-      </details>
-      <details class="card topic" open data-topic="cum">
-        <summary><h3>A cumulative frequency table</h3><span class="fold" aria-hidden="true"><span class="fh">Hide</span><span class="fs">Show</span></span></summary>
-        <div class="tbody">
-        <ol class="steps">
-          <li><strong>Cumulative frequency</strong><br>= the one before + this frequency.</li>
-          <li><strong>The last cumulative frequency is the total.</strong></li>
-          <li><strong>For the mean, use the class marks.</strong><br>Class mark = (lower limit + upper limit) ÷ 2.</li>
-        </ol>
         <details class="more demo">
-          <summary>Worked example (DSE 2016 Q9)</summary>
-          <div class="body" data-wx="2016"></div>
-        </details>
-        </div>
-      </details>
-      <details class="card topic" open data-topic="mgiven">
-        <summary><h3>A range, IQR or median is given</h3><span class="fold" aria-hidden="true"><span class="fh">Hide</span><span class="fs">Show</span></span></summary>
-        <div class="tbody">
-        <ol class="steps">
-          <li><strong>Write the measure with the unknown in it.</strong></li>
-          <li><strong>Range</strong> = largest − smallest.<br><strong>IQR</strong> = Q₃ − Q₁.</li>
-          <li><strong>Median `m`</strong><br>Fewer than half of the data below `m`.<br>Fewer than half above `m`.</li>
-        </ol>
-        <details class="more demo">
-          <summary>Worked example (DSE 2023 Q9)</summary>
+          <summary>DSE 2023 Q9: range given, mean, mode</summary>
           <div class="body" data-wx="2023"></div>
         </details>
         <details class="more demo">
-          <summary>Median given (DSE 2025 Q9 (a), (b))</summary>
-          <div class="body" data-wx="2025" data-upto="2"></div>
-        </details>
-        </div>
-      </details>
-      <details class="card topic" open data-topic="prob">
-        <summary><h3>Two draws</h3><span class="fold" aria-hidden="true"><span class="fh">Hide</span><span class="fs">Show</span></span></summary>
-        <div class="tbody">
-        <ol class="steps">
-          <li><strong>Make a table of all the outcomes.</strong><br>One draw down the side, one across the top.</li>
-          <li><strong>Probability</strong><br>= outcomes in the event ÷ all outcomes.</li>
-        </ol>
-        <details class="more demo">
-          <summary>Worked example (DSE 2015 Q3)</summary>
-          <div class="body" data-wx="2015"></div>
+          <summary>DSE 2016 Q9: cumulative frequency table</summary>
+          <div class="body" data-wx="2016"></div>
         </details>
         </div>
       </details>

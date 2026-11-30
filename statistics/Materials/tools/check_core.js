@@ -69,17 +69,10 @@ function second(key, it, tag) {
     if (A.reduce(function (s, v) { return s + v; }, 0) !== 360) fail(tag + ": angles do not add to 360");
     expect(it, tag, /Angle for/, nm.ang[2]); exp2(it, tag, /Mode$/, mode(a3)); exp2(it, tag, /Mean$/, mean(a3));
     expect(it, tag, /Probability$/, a3.filter(function (x) { return x > nm.xs[1]; }).length / 360);
-  } else if (key === "2015") {
-    var all = 0, good = 0; nm.A.forEach(function (x) { nm.B.forEach(function (y) { all++; if (x + y < nm.t) good++; }); });
-    expect(it, tag, /Number of outcomes/, all); expect(it, tag, /sum less than/, good); expect(it, tag, /Probability$/, good / all);
   } else if (key === "2017") {
     var w = 360 - 90 - nm.x - nm.s; expect(it, tag, /^\(a\) x$/, nm.x); expect(it, tag, /winter/, w); expect(it, tag, /Number of students/, nm.c * 360 / w);
     if (Math.abs(nm.x / 360 - C.fnum(it.p)) > 1e-12) fail(tag + ": p");
     if ((nm.c * 360 / w) % 1) fail(tag + ": the total is not whole");
-  } else if (key === "2018") {
-    var ns = range(0, 300).filter(function (n) { return nm.r * it.p.d === it.p.n * (n + nm.b + nm.r); });
-    if (ns.length !== 1 || ns[0] !== nm.n) fail(tag + ": n is " + ns.join(","));
-    expect(it, tag, /^n$/, nm.n);
   } else if (key === "2016") {
     var c = [], s = 0; nm.f.forEach(function (v) { s += v; c.push(s); });
     expect(it, tag, /^\(a\) x$/, c[1]); expect(it, tag, /^\(a\) y$/, c[3]); expect(it, tag, /^\(a\) z$/, c[5]);

@@ -1,7 +1,7 @@
-/* Statistics and probability trainer (HKDSE Paper 1 Section A(1)): the 16 question forms, their twins, the steps of
+/* Statistics and probability trainer (HKDSE Paper 1 Section A(1)): the 14 question forms, their twins, the steps of
    the universal start and their wrong moves.
    Four families, named by what the question gives:
-     full   all the data are given (a table, a bar chart, a pie chart, two bags of cards);
+     full   all the data are given (a table, a bar chart, a pie chart);
      pgiven a probability is given, with one unknown in the data;
      cum    a frequency table with a cumulative frequency table, with unknowns in them;
      mgiven a range, an inter-quartile range or a median is given, with one unknown in the data.
@@ -167,7 +167,6 @@
     newvalue:   { name: "Giving the new value, not the change", tip: "The change is the difference between the new and the old value." },
     decide:     { name: "Drawing the wrong conclusion", tip: "At least 25% of the data are at or above Q₃. If the new longest time is below Q₃, all of them improved." },
     compare:    { name: "Comparing with the wrong value", tip: "Compare the new longest time with the upper quartile Q₃." },
-    addoutcomes:{ name: "Adding the numbers of outcomes", tip: "One card from each bag: 4 × 5 = 20 equally likely outcomes. List them in a table." },
     medianrule: { name: "Using ≤ for the median condition", tip: "The median is m when fewer than half the data are below m and fewer than half are above m." },
     greatests:  { name: "Not trying every possible value", tip: "Try each possible value on the calculator. The greatest standard deviation need not come from the greatest s." }
   };
@@ -186,11 +185,8 @@
   /* ---------- More wrong moves ---------- */
   var MORE = {
     rangeend:    { name: "Giving one end, not the range", tip: "Range = largest value − smallest value." },
-    ntotal:      { name: "Taking the unknown as the total", tip: "The unknown is one group only. The total is every group added together." },
     addangles:   { name: "Adding the other angles", tip: "A missing angle = 360° − the other angles." },
     wrongsector: { name: "Using the wrong sector", tip: "Use the angle of the group whose number you know." },
-    onebag:      { name: "Counting one bag only", tip: "Each card from bag A goes with each card from bag B, so multiply the numbers of cards." },
-    distinctsums:{ name: "Counting the sums, not the outcomes", tip: "The same sum can come from different pairs. Count every pair in the table." },
     countvalues: { name: "Counting the values listed, not the data", tip: "Each value has many data. Use the frequencies, or the angles of a pie chart." },
     cfadd:       { name: "Adding where you should subtract", tip: "Frequency = this cumulative frequency − the one before. Cumulative frequency = the one before + this frequency." },
     cfone:       { name: "Using one cumulative frequency for a band", tip: "The number of data between two class boundaries is the larger cumulative frequency − the smaller one." },
@@ -500,7 +496,7 @@
   }
   function plainEq(html) { return "<span class=\"hlv\">" + html + "</span>"; }
 
-  /* ---------- The 16 question forms ---------- */
+  /* ---------- The 14 question forms ---------- */
   function finish(key, real, nm, Q, stem, extra) {
     var f = FORMS[key];
     var it = { form: key, paper: f.paper, label: real ? f.paper : "Twin of " + f.paper, real: !!real, family: f.fam, nums: nm,
@@ -608,35 +604,6 @@
     Q.sol.push({ eqs: [["The probability", "=", mh("{" + A[2] + " + 90|360}")], ["", "=", mh(fp(pr))]] });
     return finish("2019", real, nm, Q, stem, { D: D });
   }
-  // 2015 Q3: one card from each of two bags; the probability of a sum less than t
-  function b2015(nm, real) {
-    var A = nm.A, B = nm.B, t = nm.t, Q = Ctx([""]), tot = A.length * B.length;
-    var cnt = 0, le = 0, ge = 0, sums = {};
-    A.forEach(function (a) { B.forEach(function (b) { if (a + b < t) { cnt++; sums[a + b] = 1; } if (a + b <= t) le++; if (a + b >= t) ge++; }); });
-    var stem = ql(hp("a", "Bag " + mh("A") + " contains " + A.length + " cards numbered " + mh(A.slice(0, -1).join(", ")) + " and " + mh(A[A.length - 1])) + " respectively while " +
-      hp("b", "bag " + mh("B") + " contains " + B.length + " cards numbered " + mh(B.slice(0, -1).join(", ")) + " and " + mh(B[B.length - 1])) + " respectively.") +
-      qpart(0, "If one card is randomly drawn from each bag, find the probability that " + hp("e", "the sum of the two numbers drawn is less than " + mh(t)) + ".");
-    var words = { 4: "four", 5: "five", 6: "six", 3: "three" };
-    stem = stem.replace(A.length + " cards", words[A.length] + " cards").replace(B.length + " cards", words[B.length] + " cards");
-    ask(Q, { kind: "read", part: 0, hl: ["a", "b"], prompt: "How many equally likely outcomes are there?", right: F(tot),
-      cands: [{ v: F(A.length + B.length), trap: "addoutcomes" }, { v: F(A.length), trap: "onebag" }, { v: F(B.length), trap: "onebag" }],
-      move: "Make a table: each card of bag `A` with each card of bag `B`.<br>`" + A.length + " × " + B.length + " = " + tot + "` outcomes", so: "Outcomes", row: "Number of outcomes" });
-    ask(Q, { kind: "prob", part: 0, hl: ["e"], prompt: "How many outcomes have a sum less than " + t + "?", right: F(cnt),
-      cands: [{ v: F(le), trap: "boundary" }, { v: F(ge), trap: "complement" }, { v: F(Object.keys(sums).length), trap: "distinctsums" }],
-      move: "Count the sums less than `" + t + "` in the table.<br>There are `" + cnt + "`.", so: "Sum less than " + t, row: "Outcomes with a sum less than " + t });
-    var pr = F(cnt, tot);
-    ask(Q, { kind: "prob", part: 0, hl: ["e"], prompt: "What is the probability?", acc: "prob", right: pr,
-      cands: [{ v: F(cnt, A.length + B.length), trap: "addoutcomes" }, { v: F(le, tot), trap: "boundary" }, { v: F(ge, tot), trap: "complement" }],
-      move: "Probability = favourable outcomes ÷ all outcomes.<br>`{" + cnt + "|" + tot + "} = " + fp(pr) + "`", so: "Probability", row: "Probability", ans: "The probability" });
-    var tb = "<table class=\"dt v ot\"><tr><th>+</th>" + B.map(function (b) { return "<th>" + mh(b) + "</th>"; }).join("") + "</tr>" + A.map(function (a) {
-      return "<tr><th>" + mh(a) + "</th>" + B.map(function (b) { return "<td" + (a + b < t ? " class=\"in\"" : "") + ">" + mh(a + b) + "</td>"; }).join("") + "</tr>"; }).join("") + "</table>";
-    Q.sol.push({ how: "Two draws: make a table of all the outcomes (sums)." });
-    Q.sol.push({ html: tb });
-    Q.sol.push({ p: ["`" + cnt + "` of the `" + tot + "` sums are less than `" + t + "` (boxed)."] });
-    Q.sol.push({ eqs: [["The probability", "=", mh("{" + cnt + "|" + tot + "}")], ["", "=", mh(fp(pr))]] });
-    Q.check.push("Count the other way: `" + (tot - cnt) + "` sums are `" + t + "` or more, and `" + cnt + " + " + (tot - cnt) + " = " + tot + "`.");
-    return finish("2015", real, nm, Q, stem, {});
-  }
 
   // a probability is given in a table or a labelled bar chart (2021 Q9, 2024 Q9, Mock 1 Q9)
   var PGCFG = {
@@ -671,29 +638,6 @@
       else if (w === "range") pRange(Q, D, { part: 1 }); else if (w === "iqr") pIQR(Q, D, { part: 1 }); else pSD(Q, D, { part: 1 });
     });
     return finish(key, real, nm, Q, stem, { D: D, p: p });
-  }
-  // 2018 Q4: balls of three colours, one number unknown; the probability of one colour is given
-  function b2018(nm, real) {
-    var Q = Ctx([""]), T = nm.n + nm.b + nm.r, p = F(nm.r, T), P = p.n, Qd = p.d;
-    var stem = ql("A box contains " + hp("c", mh("n") + " white balls, " + mh(nm.b) + " black balls and " + mh(nm.r) + " red balls") + ". If a ball is randomly drawn from the box, then " +
-      hp("p", "the probability of drawing a red ball is " + mh(fp(p))) + ".") + qpart(0, "Find the value of " + mh("n") + ".");
-    function eq(t, b) { return mh("{" + t + "|" + b + "} = " + fp(p)); }
-    var right = eq(nm.r, "n + " + nm.b + " + " + nm.r);
-    var opts = topts(right, [{ html: eq(nm.r, "n + " + nm.b), trap: "lefttotal" }, { html: eq(nm.r, "n"), trap: "ntotal" }, { html: eq("n + " + nm.b, "n + " + nm.b + " + " + nm.r), trap: "complement" }]);
-    var s = nm.b + nm.r;
-    addStep(Q, { kind: "unknown", part: 0, hl: ["c", "p"], prompt: "Which equation gives `n`?", opts: opts,
-      move: "Probability = number in the event ÷ total.<br>The total has `n` in it.<br>" + plainEq(right) + "<br>Solve: `n = " + nm.n + "`.", right: right, so: { l: "`n`", r: mh(String(nm.n)) } });
-    function co(c, t) { return c === 1 ? t : c + t; }
-    Q.sol.push({ how: "Probability = number in the event ÷ total.<br>The total has `n` in it." });
-    Q.sol.push({ eqs: [[mh("{" + nm.r + "|n + " + nm.b + " + " + nm.r + "}"), "=", mh(fp(p))], [mh(co(Qd, "(" + nm.r + ")")), "=", mh(co(P, "(n + " + s + ")"))],
-      [mh(String(Qd * nm.r)), "=", mh(co(P, "n") + " + " + P * s)], [mh(co(P, "n")), "=", mh(String(Qd * nm.r - P * s))], [mh("n"), "=", mh(String(nm.n))]] });
-    var w = [{ v: F(T), trap: "gavetotal" }], lt = F(Qd * nm.r - P * nm.b, P); if (lt.d === 1 && lt.n > 0) w.push({ v: lt, trap: "lefttotal" });
-    var nt = F(Qd * nm.r, P); if (nt.d === 1) w.push({ v: nt, trap: "ntotal" });
-    addRow(Q, { t: "num", part: 0, label: "`n`", acc: "val", ans: F(nm.n), wrong: w });
-    Q.answers.push(mh("n = " + nm.n));
-    Q.faster.push("The red balls have no `n`: they are `" + fp(p) + "` of the total. So the total is `" + nm.r + " ÷ " + fp(p) + " = " + T + "`, and `n = " + T + " − " + s + " = " + nm.n + "`.");
-    Q.check.push("Type `" + nm.r + " ÷ (X + " + nm.b + " + " + nm.r + ")`, press CALC and enter `X = " + nm.n + "`.<br>It shows `" + fp(p) + "`, the probability given.");
-    return finish("2018", real, nm, Q, stem, { p: p });
   }
   // 2017 Q7: a pie chart of seasons; the probability of spring gives x; the number born in winter gives the total
   function b2017(nm, real) {
@@ -953,10 +897,8 @@
     "2021": { paper: "2021 Q9", fam: "pgiven", nums: { x0: 23, f: [12, 28, 16, 9, 11, 4], ku: 1, cut: 26 }, build: function (nm, r) { return bPG("2021", nm, r); } },
     "2020": { paper: "2020 Q9", fam: "full", nums: { x0: 4, f: [8, 12, 16, 4], add: 5 }, build: b2020 },
     "2019": { paper: "2019 Q8", fam: "full", nums: { xs: [2, 3, 5, 7], ang: [144, 54, 72] }, build: b2019 },
-    "2018": { paper: "2018 Q4", fam: "pgiven", nums: { n: 7, b: 5, r: 8 }, build: b2018 },
     "2017": { paper: "2017 Q7", fam: "pgiven", nums: { x: 40, s: 158, c: 180 }, build: b2017 },
     "2016": { paper: "2016 Q9", fam: "cum", nums: { f: [2, 4, 7, 9, 15, 3] }, build: b2016 },
-    "2015": { paper: "2015 Q3", fam: "full", nums: { A: [1, 3, 5, 7], B: [2, 4, 6, 8, 10], t: 9 }, build: b2015 },
     "2014": { paper: "2014 Q4", fam: "full", nums: { x0: 0, f: [7, 14, 15, 4] }, build: b2014 },
     "2013": { paper: "2013 Q9", fam: "full", nums: { f: [4, 16, 20, 16, 8, 4, 4], step: 4 }, build: b2013 },
     "2012": { paper: "2012 Q7", fam: "mgiven", nums: { mn: "11.3", q1: "12.1", md: "13.2", q3: "15.3", mx: "18.1", d: "2.9" }, build: b2012 },
@@ -966,11 +908,11 @@
   var KEYS = {
     "2026": ["4", "19", "1", "116"], "2025": ["10", "12", "1.51"], "2024": ["6", "5", "3", "4"], "2023": ["2", "36", "33", "7/12"],
     "2022": ["12", "5", "19", "3/5"], "2021": ["28", "5", "2", "1.43"], "2020": ["40", "5.4", "5.5", "0.917", "5", "0.5"],
-    "2019": ["72", "2", "4", "9/20"], "2018": ["7"], "2017": ["40", "72", "900"], "2016": ["6", "22", "40", "2/5"],
-    "2015": ["20", "6", "3/10"], "2014": ["40", "1", "2", "0.889"], "2013": ["72", "3.5", "2", "1.5", "1.45", "0.0485"],
+    "2019": ["72", "2", "4", "9/20"], "2017": ["40", "72", "900"], "2016": ["6", "22", "40", "2/5"],
+    "2014": ["40", "1", "2", "0.889"], "2013": ["72", "3.5", "2", "1.5", "1.45", "0.0485"],
     "2012": ["11.3", "15.3", "15.2", "yes"], "Mock": ["11", "2", "1", "1.21"]
   };
-  var REAL_ORDER = ["2026", "2025", "2024", "2023", "2022", "2021", "2020", "2019", "2018", "2017", "2016", "2015", "2014", "2013", "2012", "Mock"];
+  var REAL_ORDER = ["2026", "2025", "2024", "2023", "2022", "2021", "2020", "2019", "2017", "2016", "2014", "2013", "2012", "Mock"];
 
   /* ---------- Twins: the same forms with new numbers ---------- */
   function dp2(fr) { var d = fdec(fr); return d !== null && (d.split(".")[1] || "").length <= 2; }
@@ -991,18 +933,12 @@
       if (A2 < 36 || A2 >= A0 || A2 === 90 || A1 === A2 || A1 === 90) return null;
       return { xs: xs, ang: [A0, A1, A2] };
     },
-    "2015": function () {
-      var a0 = ri(1, 3), b0 = ri(1, 4), A = range(0, 3).map(function (i) { return a0 + 2 * i; }), B = range(0, 4).map(function (i) { return b0 + 2 * i; });
-      var t = ri(a0 + b0 + 3, a0 + b0 + 12);
-      return { A: A, B: B, t: t };
-    },
     "2017": function () {
       var x = pick([45, 60, 72]), w = 9 * ri(4, 14), s = 270 - x - w;
       if (s < 100 || s > 200 || w === 90 || w === x) return null;
       var n0 = 20 * ri(15, 75); if ((n0 * w) % 360 || (n0 * x) % 360) return null;
       return { x: x, s: s, c: n0 * w / 360 };
     },
-    "2018": function () { return { n: ri(3, 20), b: ri(2, 12), r: ri(3, 15) }; },
     "2024": function () { var f = [ri(4, 12), ri(3, 11), ri(2, 8), ri(2, 7), ri(2, 7), ri(2, 9)]; return { x0: ri(1, 4), f: f, ku: 5, cut: 0 }; },
     "Mock": function () { var f = [ri(2, 8), ri(5, 15), ri(4, 12), ri(2, 9), ri(2, 7)]; return { x0: pick([0, 1]), f: f, ku: 1, cut: 0 }; },
     "2021": function () { var f = [ri(5, 16), ri(8, 30), ri(6, 18), ri(3, 12), ri(3, 12), ri(2, 7)]; return { x0: ri(12, 30), f: f, ku: 1, cut: 0 }; },
@@ -1035,9 +971,7 @@
     if (key === "2020") return D.N >= 24 && D.N <= 60 && !!D.mode;
     if (key === "2013") return D.N <= 100 && dp2(D.mean) && D.iqr.n > 0 && it.D2.sd < D.sd && !!D.mode;
     if (key === "2019") return dp2(D.mean) && D.mode !== null;
-    if (key === "2015") { var c = it.rows[1].ans.n; return c >= 3 && c <= 12; }
     if (key === "2017") return true;
-    if (key === "2018") return it.p.d <= 12 && it.p.n < it.p.d && it.p.d < nm.n + nm.b + nm.r;
     if (key === "2024" || key === "Mock" || key === "2021") {
       if (it.p.d > 20 || it.p.d < 3) return false;
       if (key === "2024" && (!dp2(D.mean) || !D.mode)) return false;

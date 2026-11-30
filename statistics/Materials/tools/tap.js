@@ -30,9 +30,9 @@ const URL = 'file://' + require('path').resolve(__dirname, '../site/index.html')
   await p.tap('[data-s2e=show]');
   ok('demo comes back', await p.evaluate(() => !document.querySelector('.s2e-body').hidden));
   // cards fold, worked example opens
-  await p.tap('details.topic[data-topic=centre] > summary');
-  ok('card folds by tap', await p.evaluate(() => !document.querySelector('details.topic[data-topic=centre]').open));
-  await p.tap('details.topic[data-topic=centre] > summary');
+  await p.tap('details.topic[data-topic=facts] > summary');
+  ok('card folds by tap', await p.evaluate(() => !document.querySelector('details.topic[data-topic=facts]').open));
+  await p.tap('details.topic[data-topic=facts] > summary');
   await p.tap('details.demo summary >> nth=0');
   ok('worked example opens by tap', await p.evaluate(() => document.querySelector('details.demo').open));
   ok('worked example has its chart', (await p.locator('details.demo[open] svg.chart').count()) === 1);
@@ -96,6 +96,23 @@ const URL = 'file://' + require('path').resolve(__dirname, '../site/index.html')
   ok('2012 has the conclusion row', (await p.locator('.vb').count()) === 2);
   await p.tap('.vb[data-v=yes]');
   ok('conclusion button by tap', (await p.getAttribute('.vb[data-v=yes]', 'aria-pressed')) === 'true');
+  // a fraction in a shaded condition or a shaded right line is shaded over its whole height (owner, 2026-11-30)
+  await p.tap('nav.tabs a[data-tab=step]'); await p.waitForTimeout(100);
+  await p.tap('[data-fam=pgiven]'); await p.tap('[data-src=real]'); await p.waitForTimeout(100);
+  for (let i = 0; i < 12 && !/2024/.test(await p.textContent('#drill .tag')); i++) await p.tap('[data-act=next]');
+  await p.tap('#drill .opt[data-i="1"]');
+  const unshaded = await p.evaluate(() => {
+    const yellow = el => { for (let e = el; e && e.id !== 'drill'; e = e.parentElement) { const bg = getComputedStyle(e).backgroundColor; if (bg === 'rgb(255, 230, 128)') return e; } return null; };
+    const bad = [];
+    document.querySelectorAll('#drill .hp.on .fr, #drill .hlv .fr').forEach(fr => {
+      const box = getComputedStyle(fr).backgroundColor === 'rgb(255, 230, 128)' ? fr : yellow(fr);
+      const a = fr.getBoundingClientRect(), b = box ? box.getBoundingClientRect() : null;
+      if (!b || a.top < b.top - 0.5 || a.bottom > b.bottom + 0.5) bad.push(fr.textContent);
+    });
+    return { n: document.querySelectorAll('#drill .hp.on .fr, #drill .hlv .fr').length, bad };
+  });
+  ok('fractions in highlights are shaded top to bottom (' + unshaded.n + ' checked' + (unshaded.bad.length ? ', not: ' + unshaded.bad.join(' | ') : '') + ')', unshaded.n >= 2 && !unshaded.bad.length);
+  await p.tap('[data-fam=all]'); await p.tap('[data-src=both]');
   // progress
   await p.tap('nav.tabs a[data-tab=progress]'); await p.waitForTimeout(300);
   ok('progress shows tiles (' + await p.locator('.tile').count() + ')', (await p.locator('.tile').count()) === 3);
