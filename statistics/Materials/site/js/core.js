@@ -132,14 +132,14 @@
   var TRAPS = {
     sumvalues:  { name: "Adding the values, not the frequencies", tip: "The total number of data is the sum of the frequencies." },
     columns:    { name: "Counting the columns as the total", tip: "Each column holds many data. Add the frequencies to get the total." },
-    sumfx:      { name: "Taking Σ(value × frequency) as the total", tip: "Σ(value × frequency) is the sum of the data. The number of data is the sum of the frequencies." },
-    nofreq:     { name: "Leaving out the frequencies", tip: "Each value counts as many times as its frequency. Mean = Σ(value × frequency) ÷ total frequency." },
-    divcols:    { name: "Dividing by the number of columns", tip: "Divide Σ(value × frequency) by the total frequency, not by the number of values." },
+    sumfx:      { name: "Taking the sum of (value × frequency) as the total", tip: "The sum of (value × frequency) adds up all the data. The number of data is the sum of the frequencies." },
+    nofreq:     { name: "Leaving out the frequencies", tip: "Each value counts as many times as its frequency. Mean = sum of (value × frequency) ÷ total frequency." },
+    divcols:    { name: "Dividing by the number of columns", tip: "Divide the sum of (value × frequency) by the total frequency, not by the number of values." },
     meanfreq:   { name: "Averaging the frequencies", tip: "The mean is a value of the data, such as a number of books. It is not an average of the frequencies." },
     midvalue:   { name: "Taking the middle of the values listed", tip: "The median is the middle datum. Count along the frequencies to reach it." },
     midfreq:    { name: "Taking a middle frequency", tip: "The median is a value of the data. Count along the frequencies to the middle position." },
     halfonly:   { name: "Using only one middle datum", tip: "With an even total N, the median is the mean of the (N/2)th and (N/2 + 1)th data." },
-    mixmeasure: { name: "Mixing up the mean, median and mode", tip: "Mode: the most frequent value. Median: the middle datum. Mean: Σ(value × frequency) ÷ total." },
+    mixmeasure: { name: "Mixing up the mean, median and mode", tip: "Mode: the most frequent value. Median: the middle datum. Mean: sum of (value × frequency) ÷ total." },
     modefreq:   { name: "Giving the highest frequency as the mode", tip: "The mode is the value with the highest frequency, not the frequency itself." },
     modelarge:  { name: "Giving the largest value as the mode", tip: "The mode is the value that occurs most often." },
     rangefreq:  { name: "Using the frequencies for the range", tip: "Range = largest value − smallest value, using the values of the data." },
@@ -383,12 +383,12 @@
     var cands = (o.extra || []).concat([{ v: fdiv(fsum(D.xsF), F(D.xs.length)), trap: "nofreq" }, { v: fdiv(D.sum, F(D.xs.length)), trap: "divcols" },
       { v: F(D.N, D.xs.length), trap: "meanfreq" }, { v: D.median, trap: "mixmeasure" }, D.mode ? { v: D.mode, trap: "mixmeasure" } : null]);
     ask(Q, { kind: "mean", part: o.part, hl: o.hl || allCols(D), prompt: "What is the mean?", right: D.mean, cands: cands,
-      move: (o.pre ? o.pre + "<br>" : "") + "Mean = Σ(value × " + (o.angles ? "angle" : "frequency") + ") ÷ " + (o.angles ? "360°" : "total") + ".<br>" +
+      move: (o.pre ? o.pre + "<br>" : "") + "Mean = sum of (value × " + (o.angles ? "angle" : "frequency") + ") ÷ " + (o.angles ? "360°" : "total") + ".<br>" +
         lines.map(function (l, i) { return "`" + l + (i === lines.length - 1 ? " = " + fs(D.sum) : "") + "`"; }).join("<br>") + "<br>`{" + fs(D.sum) + "|" + den + "} = " + fs(D.mean) + "`",
       so: "Mean", row: "Mean", ans: o.unitAns ? "The mean" : "The mean" });
     if (o.pre) Q.sol.push({ how: o.pre });
-    Q.sol.push({ how: "Mean = Σ(value × " + (o.angles ? "angle" : "frequency") + ") ÷ " + (o.angles ? "360°" : "total") + "." });
-    Q.sol.push({ eqs: sumEqs("Σ", lines, fs(D.sum)) });
+    Q.sol.push({ how: "Mean = sum of (value × " + (o.angles ? "angle" : "frequency") + ") ÷ " + (o.angles ? "360°" : "total") + "." });
+    Q.sol.push({ eqs: sumEqs("Sum", lines, fs(D.sum)) });
     Q.sol.push({ eqs: [["The mean", "=", mh("{" + fs(D.sum) + "|" + (o.angles ? "360" : den) + "}")], ["", "=", mh(fs(D.mean) + (o.unit ? " " : ""))]] });
     if (!o.angles) Q.check.push("On the calculator, SD mode: enter each value with its frequency.<br>`x̄` shows `" + fs(D.mean) + "`.");
   }
