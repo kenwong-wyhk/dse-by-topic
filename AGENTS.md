@@ -29,6 +29,7 @@ Shared conventions for HKDSE Mathematics (Compulsory Part) topic trainers and th
 - **Paper 1 and Paper 2 stay separate (owner rule, 2026-11-30)**:
   - A Paper 1 Section A(1) trainer holds Paper 1 questions only. Paper 2 multiple-choice questions on the same topic belong to the Paper 2 trainers.
   - List any Paper 2 questions taken out of a trainer in its `README.md`, so the Paper 2 step can pick them up.
+- **Polar coordinates are out of the syllabus (owner rule, 2026-11-30)**: no trainer, hub row or practice question uses polar coordinates, even where an old past paper has them.
 - **Animated demo (`js/demo.js`)**:
   - Visual step-by-step bridge placed above Practise, using real question examples.
   - Auto-plays once on sight unless `prefers-reduced-motion: reduce`; `"I understand now"` folds it and persists `<prefix>demo-hidden` in `localStorage`.
