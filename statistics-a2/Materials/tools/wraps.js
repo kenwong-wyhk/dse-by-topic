@@ -35,7 +35,7 @@ const SIZES = [
     await p.evaluate(() => document.querySelectorAll(".starts details").forEach(d => d.open = true));
     await take("cards");
     // every frame of each demo question
-    for (const ex of ["2020", "2024", "2015"]) {
+    for (const ex of ["2018a", "2024", "2016", "2021"]) {
       await p.click(`[data-ex="${ex}"]`); await p.click("[data-s2e=play]").catch(() => {});
       await p.click("[data-s2e=play]").catch(() => {});   // pause, then walk it by hand
       for (let i = 0; i < 20; i++) { await take("demo " + ex); if (await p.locator("[data-s2e=step]").isDisabled()) break; await p.click("[data-s2e=step]"); }

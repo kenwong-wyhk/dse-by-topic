@@ -523,7 +523,7 @@
     c.push({ html: mt(pairText([o.pairs[o.pairs.length - 1]]) + " only"), trap: "onecase" });
     if (o.pairs.length > 2) c.push({ html: mt(pairText(o.pairs.slice(0, 2))), trap: "onecase" });
     choose(Q, { kind: "cases", part: o.part, hl: o.hl, prompt: o.prompt, right: right, cands: c, move: o.move + "<br>So `(" + o.L[0] + ", " + o.L[1] + ")` is " + pairText(o.pairs).replace(/ and /, " or ") + ".",
-      so: { l: "`(" + o.L[0] + ", " + o.L[1] + ")`", r: right } });
+      so: { l: "`(" + o.L[0] + ", " + o.L[1] + ")`", r: mt(pairText(o.pairs).replace(/ and /, " or ")) } });
     addRow(Q, { t: "num", part: o.part, label: "Smallest possible `" + o.L[0] + "`", acc: "val", ans: F(o.pairs[0][0]), wrong: [{ v: F(o.pairs[o.pairs.length - 1][0]), trap: "swap" }] });
     addRow(Q, { t: "num", part: o.part, label: "Greatest possible `" + o.L[0] + "`", acc: "val", ans: F(o.pairs[o.pairs.length - 1][0]), wrong: [{ v: F(o.pairs[0][0]), trap: "swap" }] });
     Q.answers.push(PL(Q, o.part) + mt("`(" + o.L[0] + ", " + o.L[1] + ")` = " + pairText(o.pairs).replace(/ and /, " or ")));

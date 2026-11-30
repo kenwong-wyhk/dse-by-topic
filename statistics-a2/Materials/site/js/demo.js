@@ -12,7 +12,7 @@
   var qEl = root.querySelector(".s2e-q"), linesEl = root.querySelector(".s2e-lines"), cap = root.querySelector(".s2e-cap");
   var playBtn = root.querySelector("[data-s2e=play]"), stepBtn = root.querySelector("[data-s2e=step]");
   var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var ex = "2020", it = null, frames = [], k = 0, timer = null;
+  var ex = "2018a", it = null, frames = [], k = 0, timer = null;
   var mt = C.mt;
 
   // a caption line: maths between backticks, or HTML as it is (the shaded right line of a move)

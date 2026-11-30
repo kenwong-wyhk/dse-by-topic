@@ -20,12 +20,12 @@ const URL = 'file://' + require('path').resolve(__dirname, '../site/index.html')
   ok('demo shows what the move found', (await p.locator('.s2e-lines .kv .new').count()) === 1);
   const bg = await p.evaluate(() => getComputedStyle(document.querySelector('[data-s2e=step]')).backgroundColor);
   ok('tapped button does not stay blue (' + bg + ')', bg === 'rgb(255, 255, 255)');
-  // demo: two more data join, to the end
-  await p.tap('[data-ex="2015"]'); await p.tap('[data-s2e=play]');
-  for (let i = 0; i < 12 && !(await p.locator('[data-s2e=step]').isDisabled()); i++) await p.tap('[data-s2e=step]');
-  const nSo = await p.evaluate(() => window.StatCore.real('2015').steps.filter(s => s.so).length);
-  ok('the 2015 demo ends with every step under So far', (await p.locator('.s2e-lines .kv .kl').count()) === nSo);
-  ok('the 2015 demo shades the question', (await p.locator('.s2e-q .hp.on').count()) >= 1);
+  // demo: data added (a table), to the end
+  await p.tap('[data-ex="2021"]'); await p.tap('[data-s2e=play]');
+  for (let i = 0; i < 16 && !(await p.locator('[data-s2e=step]').isDisabled()); i++) await p.tap('[data-s2e=step]');
+  const nSo = await p.evaluate(() => window.StatCore.real('2021').steps.filter(s => s.so).length);
+  ok('the 2021 demo ends with every step under So far', (await p.locator('.s2e-lines .kv .kl').count()) === nSo);
+  ok('the 2021 demo shades the question', (await p.locator('.s2e-q .hp.on').count()) >= 1);
   await p.tap('[data-s2e=hide]');
   ok('demo folds', await p.evaluate(() => document.querySelector('.s2e-body').hidden));
   await p.tap('[data-s2e=show]');

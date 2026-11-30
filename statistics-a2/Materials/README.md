@@ -24,8 +24,8 @@ questions (read a display, one unknown) are the separate "Statistics and probabi
   ratio turned upside down, the mean used as the sum, the old number of data, one case only, `≤` in the median rule,
   the frequency given as the mode, `sx` for `σx`, the variance for the SD, and more). Exact fractions throughout;
   the standard deviation is `σx` to 3 significant figures.
-- `js/app.js`: the stages, the tray, the clock and My progress. `js/demo.js`: the demo (2020 range and IQR, 2024 mean
-  given, 2015 two join); `stat2-demo-hidden` keeps it folded.
+- `js/app.js`: the stages, the tray, the clock and My progress. `js/demo.js`: the demo, one per family and display
+  (2018 Q10 box plot, 2024 stem and leaf, 2016 bar chart, 2021 table); `stat2-demo-hidden` keeps it folded.
 - `css/fonts.css` and `vendor/`: the house fonts and KaTeX fonts, embedded by `tools/build.js`.
 
 ## The four families (what the question gives)
