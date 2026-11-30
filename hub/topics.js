@@ -18,7 +18,6 @@ window.HUB = {
       way: "LCM as common denominator, expand, simplify" },
     { sec: "p1a1", name: "Rounding and errors", dir: "rounding", key: "rnd-trainer-v1", prefix: "rnd-",
       way: "Last digit kept; least total vs upper limit" },
-    { sec: "p1a1", name: "Probability" },
     { sec: "p1a1", name: "Factorization", dir: "factorisation", key: "fact-trainer-v1", prefix: "fact-",
       way: "Common factor first, then count the terms" },
     { sec: "p1a1", name: "Word problems", dir: "word-problems", key: "wp-trainer-v1", prefix: "wp-",
@@ -32,8 +31,10 @@ window.HUB = {
     { sec: "p1a1", name: "Coordinates and transformations", dir: "coordinates", key: "coord-trainer-v1", prefix: "coord-",
       way: "Transform step by step, then use slopes" },
     { sec: "p1a1", name: "Angles and similar triangles" },
-    { sec: "p1a1", name: "Statistics" },
+    { sec: "p1a1", name: "Statistics and probability" },
     { sec: "p1a2", name: "Variation" },
-    { sec: "p1a2", name: "Mensuration" }
+    { sec: "p1a2", name: "Statistics" },
+    { sec: "p1a2", name: "Mensuration" },
+    { sec: "p1b", name: "Probability" }
   ]
 };
