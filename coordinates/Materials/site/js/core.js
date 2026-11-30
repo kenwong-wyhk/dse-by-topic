@@ -593,6 +593,54 @@
       g += wrapGrp(m.s, h);
     });
 
+    // Origin dot & label (choose quadrant around O clear of axis legs and nearby points)
+    var oCands = [
+      { dx: -7, dy: 16, qx: -1, qy: -1 },
+      { dx: 7, dy: 16, qx: 1, qy: -1 },
+      { dx: -7, dy: -7, qx: -1, qy: 1 },
+      { dx: 7, dy: -7, qx: 1, qy: 1 }
+    ];
+    function hasAxisLeg(dirX, dirY) {
+      return (cfg.legs || []).some(function (lg) {
+        if (dirY && lg.x1 === 0 && lg.x2 === 0 && (dirY < 0 ? Math.min(lg.y1, lg.y2) < 0 : Math.max(lg.y1, lg.y2) > 0)) return true;
+        if (dirX && lg.y1 === 0 && lg.y2 === 0 && (dirX < 0 ? Math.min(lg.x1, lg.x2) < 0 : Math.max(lg.x1, lg.x2) > 0)) return true;
+        return false;
+      });
+    }
+    var oPick = oCands.filter(function (c) {
+      return !hasAxisLeg(0, c.qy) && !hasAxisLeg(c.qx, 0) &&
+        !cfg.pts.some(function (p) { return Math.sign(p.x) === c.qx && Math.sign(p.y) === c.qy && Math.hypot(p.x, p.y) < 4; });
+    })[0] || oCands.filter(function (c) { return !hasAxisLeg(0, c.qy); })[0] || oCands[0];
+    var oDx = oPick.dx, oDy = oPick.dy;
+
+    // Points and collision-free labels (exact text-box bounds check)
+    var boxes = [{ x0: axX + oDx - (oDx < 0 ? 16 : 0), x1: axX + oDx + (oDx < 0 ? 0 : 16), y0: axY + oDy - 13, y1: axY + oDy + 3 }];
+    function boxFor(cx, cy, dx, dy, anchor, txt) {
+      var w = txt.length * 7.5 + 4, lx = cx + dx, ly = cy + dy;
+      var xA = anchor === "start" ? lx : anchor === "end" ? lx - w : lx - w / 2;
+      return { lx: lx, ly: ly, anchor: anchor, x0: xA, x1: xA + w, y0: ly - 13, y1: ly + 3 };
+    }
+    function clash(b, own) {   // how much of b is covered by labels already placed (for a least-bad spot)
+      return boxes.reduce(function (t, q0) {
+        if (q0.own === own) return t;
+        var w = Math.min(b.x1, q0.x1 + 3) - Math.max(b.x0, q0.x0 - 3), h = Math.min(b.y1, q0.y1 + 2) - Math.max(b.y0, q0.y0 - 2);
+        return t + (w > 0 && h > 0 ? w * h : 0);
+      }, 0) + (b.x0 < 6 || b.x1 > W - 6 || b.y0 < 10 || b.y1 > H - 4 ? 1e6 : 0);
+    }
+    function fits(b, own) {
+      if (b.x0 < 6 || b.x1 > W - 6 || b.y0 < 10 || b.y1 > H - 4) return false;
+      return !boxes.some(function (q0) { return q0.own !== own && b.x0 < q0.x1 + 3 && b.x1 + 3 > q0.x0 && b.y0 < q0.y1 + 2 && b.y1 + 2 > q0.y0; });
+    }
+    // the axis letters, mirror labels, dots and rotation arcs are things a label must not cover either
+    boxes.push({ x0: rx - 12, x1: rx, y0: axY + 3, y1: axY + 19 }, { x0: axX + 7, x1: axX + 19, y0: ty, y1: ty + 14 });
+    (cfg.mirrors || []).forEach(function (m) { if (m.axis !== "x" && m.axis !== "y") { var mx = sx(m.k); boxes.push({ x0: mx + 2, x1: mx + 4 + 8 * ("x = " + ns(m.k)).length, y0: ty + 8, y1: ty + 26 }); } });
+    cfg.pts.forEach(function (p, i) { var cx = sx(p.x), cy = sy(p.y); boxes.push({ x0: cx - 4, x1: cx + 4, y0: cy - 4, y1: cy + 4, own: "pt" + i }); });
+    (cfg.arcs || []).forEach(function (a) {
+      var r = Math.min(26, Math.max(14, Math.hypot(sx(a.x1) - axX, sy(a.y1) - axY) * 0.32));
+      var a1 = Math.atan2(-(sy(a.y1) - axY), sx(a.x1) - axX), a2 = Math.atan2(-(sy(a.y2) - axY), sx(a.x2) - axX);
+      var d = a2 - a1; if (a.cw) { while (d > 0) d -= 2 * Math.PI; } else { while (d < 0) d += 2 * Math.PI; }
+      for (var k = 0; k <= 6; k++) { var t = a1 + d * k / 6, px = axX + r * Math.cos(t), py = axY - r * Math.sin(t); boxes.push({ x0: px - 2, x1: px + 2, y0: py - 2, y1: py + 2 }); }
+    });
     // Radii / guide segments
     (cfg.segs || []).forEach(function (sg) {
       var h = "<line class=\"" + (sg.cls || "seg") + "\" x1=\"" + sx(sg.x1) + "\" y1=\"" + sy(sg.y1) + "\" x2=\"" + sx(sg.x2) + "\" y2=\"" + sy(sg.y2) + "\"/>";
@@ -610,10 +658,26 @@
         h += "<polyline class=\"ra\" points=\"" + (rcx + sxDir) + "," + rcy + " " + (rcx + sxDir) + "," + (rcy + syDir) + " " + rcx + "," + (rcy + syDir) + "\"/>";
       }
       if (lg.lbl) {
+        // try the given side (middle, then a quarter along the leg), then the other side; keep the first spot that is clear
         var mx = (px1 + px2) / 2, my = (py1 + py2) / 2;
         var ldx = lg.ldx || 0, ldy = lg.ldy || 0;
-        var anchor = ldx < 0 ? "end" : ldx > 0 ? "start" : "middle";
-        h += "<text class=\"" + (lg.lcls || "") + "\" x=\"" + (mx + ldx).toFixed(1) + "\" y=\"" + (my + ldy).toFixed(1) + "\" text-anchor=\"" + anchor + "\">" + esc(lg.lbl) + "</text>";
+        var horiz = Math.abs(py1 - py2) < 0.5, len = horiz ? Math.abs(px2 - px1) : Math.abs(py2 - py1);
+        var other = horiz ? [ldx, ldy > 0 ? -6 : 15] : [ldx ? -ldx : 8, ldy];
+        var lc = [[ldx, ldy, 0], [ldx, ldy, -len / 4], [ldx, ldy, len / 4], other.concat(0), other.concat(-len / 4), other.concat(len / 4)];
+        var lp = null;
+        for (var li = 0; li < lc.length && !lp; li++) {
+          var ax = lc[li][0] < 0 ? "end" : lc[li][0] > 0 ? "start" : "middle";
+          var lb = boxFor(horiz ? mx + lc[li][2] : mx, horiz ? my : my + lc[li][2], lc[li][0], lc[li][1], ax, lg.lbl);
+          if (fits(lb)) lp = lb;
+        }
+        if (!lp) {
+          lc.forEach(function (c) {
+            var b = boxFor(horiz ? mx + c[2] : mx, horiz ? my : my + c[2], c[0], c[1], c[0] < 0 ? "end" : c[0] > 0 ? "start" : "middle", lg.lbl);
+            if (!lp || clash(b) < clash(lp)) lp = b;
+          });
+        }
+        boxes.push(lp);
+        h += "<text class=\"" + (lg.lcls || "") + "\" x=\"" + lp.lx.toFixed(1) + "\" y=\"" + lp.ly.toFixed(1) + "\" text-anchor=\"" + lp.anchor + "\">" + esc(lg.lbl) + "</text>";
       }
       g += wrapGrp(lg.s, h);
     });
@@ -637,40 +701,9 @@
       g += wrapGrp(a.s, h);
     });
 
-    // Origin dot & label (choose quadrant around O clear of axis legs and nearby points)
     g += "<circle class=\"dot-org\" cx=\"" + axX + "\" cy=\"" + axY + "\" r=\"3\"/>";
-    var oCands = [
-      { dx: -7, dy: 16, qx: -1, qy: -1 },
-      { dx: 7, dy: 16, qx: 1, qy: -1 },
-      { dx: -7, dy: -7, qx: -1, qy: 1 },
-      { dx: 7, dy: -7, qx: 1, qy: 1 }
-    ];
-    function hasAxisLeg(dirX, dirY) {
-      return (cfg.legs || []).some(function (lg) {
-        if (dirY && lg.x1 === 0 && lg.x2 === 0 && (dirY < 0 ? Math.min(lg.y1, lg.y2) < 0 : Math.max(lg.y1, lg.y2) > 0)) return true;
-        if (dirX && lg.y1 === 0 && lg.y2 === 0 && (dirX < 0 ? Math.min(lg.x1, lg.x2) < 0 : Math.max(lg.x1, lg.x2) > 0)) return true;
-        return false;
-      });
-    }
-    var oPick = oCands.filter(function (c) {
-      return !hasAxisLeg(0, c.qy) && !hasAxisLeg(c.qx, 0) &&
-        !cfg.pts.some(function (p) { return Math.sign(p.x) === c.qx && Math.sign(p.y) === c.qy && Math.hypot(p.x, p.y) < 4; });
-    })[0] || oCands.filter(function (c) { return !hasAxisLeg(0, c.qy); })[0] || oCands[0];
-    var oDx = oPick.dx, oDy = oPick.dy;
     g += "<text class=\"ax\" x=\"" + (axX + oDx) + "\" y=\"" + (axY + oDy) + "\" text-anchor=\"" + (oDx < 0 ? "end" : "start") + "\">O</text>";
-
-    // Points and collision-free labels (exact text-box bounds check)
-    var boxes = [{ x0: axX + oDx - (oDx < 0 ? 16 : 0), x1: axX + oDx + (oDx < 0 ? 0 : 16), y0: axY + oDy - 13, y1: axY + oDy + 3 }];
-    function boxFor(cx, cy, dx, dy, anchor, txt) {
-      var w = txt.length * 7.5 + 4, lx = cx + dx, ly = cy + dy;
-      var xA = anchor === "start" ? lx : anchor === "end" ? lx - w : lx - w / 2;
-      return { lx: lx, ly: ly, anchor: anchor, x0: xA, x1: xA + w, y0: ly - 13, y1: ly + 3 };
-    }
-    function fits(b) {
-      if (b.x0 < 6 || b.x1 > W - 6 || b.y0 < 10 || b.y1 > H - 4) return false;
-      return !boxes.some(function (q0) { return b.x0 < q0.x1 + 3 && b.x1 + 3 > q0.x0 && b.y0 < q0.y1 + 2 && b.y1 + 2 > q0.y0; });
-    }
-    cfg.pts.forEach(function (p) {
+    cfg.pts.forEach(function (p, pi) {
       var cx = sx(p.x), cy = sy(p.y);
       var hLeg = (cfg.legs || []).filter(function (lg) {
         return lg.y1 === p.y && lg.y2 === p.y && lg.x1 !== lg.x2 && (lg.x1 === p.x || lg.x2 === p.x) && lg.x1 !== 0 && lg.x2 !== 0;
@@ -687,12 +720,18 @@
         var dy0 = p.y >= 0 ? -7 : 16, dyOpp = p.y >= 0 ? 16 : -7;
         cands.push([dx0, dy0, a0], [dx0, dyOpp, a0], [-dx0, dy0, a0 === "start" ? "end" : "start"], [-dx0, dyOpp, a0 === "start" ? "end" : "start"], [dx0, dy0 + (dy0 < 0 ? -16 : 16), a0], [-dx0, dyOpp + (dyOpp < 0 ? -16 : 16), a0 === "start" ? "end" : "start"]);
       }
+      // if every usual spot is taken, try a wider ring round the dot before giving up
+      cands.push([8, -8, "start"], [-8, -8, "end"], [8, 17, "start"], [-8, 17, "end"], [0, -10, "middle"], [0, 21, "middle"],
+        [8, -22, "start"], [-8, -22, "end"], [8, 31, "start"], [-8, 31, "end"]);
       var picked = null;
       for (var ci = 0; ci < cands.length; ci++) {
         var cand = boxFor(cx, cy, cands[ci][0], cands[ci][1], cands[ci][2], p.lbl);
-        if (fits(cand)) { picked = cand; break; }
+        if (fits(cand, "pt" + pi)) { picked = cand; break; }
       }
-      if (!picked) picked = boxFor(cx, cy, cands[0][0], cands[0][1], cands[0][2], p.lbl);
+      if (!picked) cands.forEach(function (c) {
+        var b = boxFor(cx, cy, c[0], c[1], c[2], p.lbl);
+        if (!picked || clash(b, "pt" + pi) < clash(picked, "pt" + pi)) picked = b;
+      });
       picked.lx = Math.max(6, Math.min(W - 6, picked.lx));
       picked.ly = Math.max(16, Math.min(H - 6, picked.ly));
       boxes.push(picked);
