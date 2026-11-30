@@ -148,9 +148,9 @@
     halfiqr:    { name: "Using the median for a quartile", tip: "Inter-quartile range = Q₃ − Q₁. The median is Q₂." },
     sample:     { name: "Reading sx, not σx", tip: "The DSE uses σx on the calculator, the population standard deviation." },
     variance:   { name: "Giving the variance", tip: "σx² is the variance. The standard deviation is σx." },
-    lefttotal:  { name: "Leaving the unknown out of the total", tip: "The total includes the unknown frequency. Probability = number in the event ÷ the total with the unknown in it." },
+    lefttotal:  { name: "Leaving the unknown out of the total", tip: "The number of all possible outcomes has the unknown in it." },
     boundary:   { name: "Reading “more than”, “fewer than” or “at least” wrongly", tip: "“More than 6” and “fewer than 26” leave out 6 and 26. “At least 3” and “not less than” keep 3." },
-    complement: { name: "Counting the other event", tip: "Count only the data in the event the question asks about." },
+    complement: { name: "Counting the other event", tip: "Count only the favourable outcomes: the data the question asks about." },
     gavetotal:  { name: "Giving the total, not the unknown", tip: "Solve for the unknown itself, then check it in the probability." },
     percent:    { name: "Taking the angle out of 100", tip: "A pie chart has 360°. Probability = angle ÷ 360°." },
     rightangle: { name: "Forgetting the right angle", tip: "A right-angle mark means 90°. The angles of a pie chart add up to 360°." },
@@ -177,7 +177,7 @@
   var STEP_ORDER = ["read", "mean", "median", "mode", "spread", "unknown", "cum", "prob", "change"];
   var START = {
     full: ["Write the data as a frequency table, with the total.", "Then use the rule for each thing asked."],
-    pgiven: ["Count the data in the event, and the total with the unknown in it.", "Probability = number in the event ÷ total.", "Solve, then use the complete table."],
+    pgiven: ["Count the favourable outcomes, and all possible outcomes with the unknown.", "Probability = number of favourable outcomes ÷ number of all possible outcomes.", "Solve, then use the complete table."],
     cum: ["Cumulative frequency = the one before + this frequency.", "The last cumulative frequency is the total.", "For the mean, use the class marks."],
     mgiven: ["Write the measure with the unknown in it.", "Range = largest − smallest; IQR = Q₃ − Q₁.", "Median given: the number below it < the number of all the rest. The same for above."]
   };
@@ -193,7 +193,7 @@
     column:      { name: "Leaving out a column", tip: "Count every column. The frequencies add up to the total." },
     medianbal:   { name: "Making the two sides equal", tip: "The two sides need not be equal. Each side must be fewer than all the rest." },
     sector:      { name: "Leaving out a sector", tip: "A missing angle = 360° − every other angle." },
-    inverse:     { name: "Turning a fraction upside down", tip: "The part goes on top: probability = number in the event ÷ total, and angle ÷ 360°." }
+    inverse:     { name: "Turning a fraction upside down", tip: "The part goes on top: probability = favourable ÷ all possible, and angle ÷ 360°." }
   };
   for (var mk in MORE) TRAPS[mk] = MORE[mk];
 
@@ -475,7 +475,7 @@
     lines.push([mh(L), "=", mh(String(kv))]);
     var hlAll = o.hlE.concat(o.hlP), solveText = "Solve: `" + L + " = " + kv + "`.";
     addStep(Q, { kind: "unknown", part: o.part, hl: hlAll, prompt: "Which equation gives `" + L + "`?", opts: topts(right, cands),
-      move: "Probability = number in the event ÷ total.<br>The total has `" + L + "` in it.<br>" + plainEq(right) + "<br>" + solveText, right: right, so: { l: "`" + L + "`", r: mh(String(kv)) } });
+      move: "Probability = number of favourable outcomes ÷ number of all possible outcomes.<br>The number of all possible outcomes has `" + L + "` in it.<br>" + plainEq(right) + "<br>" + solveText, right: right, so: { l: "`" + L + "`", r: mh(String(kv)) } });
     // stage 3: the values the wrong equations give
     var wrong = [{ v: F(b + kv), trap: "gavetotal" }];
     var bc = cols[o.b], s2 = bc.k ? solveFor(a, 1 - ia, b) : solveFor(a + (bc.inE ? -bc.v : bc.v), ia, b);
@@ -484,13 +484,13 @@
     if (ia) { var lt = F(P * b - Qd * a, Qd); if (lt.d === 1 && lt.n > 0) wrong.push({ v: lt, trap: "lefttotal" }); }
     addRow(Q, { t: "num", part: o.part, label: "`" + L + "`", acc: "val", ans: F(kv), wrong: wrong });
     Q.answers.push(PL(Q, o.part) + mh(L + " = " + kv));
-    Q.sol.push({ how: "Probability = number in the event ÷ total.<br>The total has `" + L + "` in it." });
+    Q.sol.push({ how: "Probability = number of favourable outcomes ÷ number of all possible outcomes.<br>The number of all possible outcomes has `" + L + "` in it." });
     Q.sol.push({ eqs: lines });
     // faster (optional): the group without the unknown fixes the total
     var gk = ia ? cols.filter(notE) : cols.filter(inE), gsum = sumArr(gk.map(function (c) { return c.v; })), gp = ia ? fsub(F(1), p) : p;
-    Q.faster.push("The " + (ia ? "data not in the event" : "data in the event") + " have no `" + L + "`: `" + gk.map(function (c) { return c.v; }).join(" + ") + " = " + gsum + "`." +
-      (ia ? " They are `1 − " + fp(p) + " = " + fp(gp) + "` of the total." : " They are `" + fp(p) + "` of the total.") +
-      " So the total is `" + gsum + " ÷ " + fp(gp) + " = " + (b + kv) + "`, and `" + L + " = " + (b + kv) + " − " + b + " = " + kv + "`.");
+    Q.faster.push("The " + (ia ? "outcomes that are not favourable" : "favourable outcomes") + " have no `" + L + "`: `" + gk.map(function (c) { return c.v; }).join(" + ") + " = " + gsum + "`." +
+      (ia ? " They are `1 − " + fp(p) + " = " + fp(gp) + "` of all outcomes." : " They are `" + fp(p) + "` of all outcomes.") +
+      " So the number of all possible outcomes is `" + gsum + " ÷ " + fp(gp) + " = " + (b + kv) + "`, and `" + L + " = " + (b + kv) + " − " + b + " = " + kv + "`.");
     Q.check.push("Type `(" + (ia ? (a ? a + " + X" : "X") : String(a)) + ") ÷ (" + b + " + X)`, press CALC and enter `X = " + kv + "`.<br>It shows `" + fp(p) + "`, the probability given.");
     Q.facts.push("`" + L + " = " + kv + "`");
   }
