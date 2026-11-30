@@ -1,5 +1,5 @@
 const { chromium } = require('playwright');
-const S = process.argv[2];
+const S = process.argv[2] || require('os').tmpdir();
 (async () => {
   const b = await chromium.launch();
   const p = await b.newPage({ viewport: { width: 360, height: 800 } });

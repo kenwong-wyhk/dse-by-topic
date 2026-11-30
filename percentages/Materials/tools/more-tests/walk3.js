@@ -1,5 +1,5 @@
 const { chromium } = require('playwright');
-const OUT = process.argv[2]; const URL = 'file:///mnt/project-files/percentages/Materials/site/index.html';
+const OUT = process.argv[2] || require('os').tmpdir(); const URL = 'file://' + require('path').resolve(__dirname, '../../site/index.html');
 (async () => {
   const b = await chromium.launch(); const errs = [];
   for (const [name, opt] of [['mac', { viewport: { width: 1470, height: 830 } }], ['ipadp', { viewport: { width: 820, height: 1180 }, hasTouch: true, isMobile: true }]]) {

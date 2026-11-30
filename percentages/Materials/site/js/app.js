@@ -52,7 +52,7 @@
   function median(a) { if (!a.length) return null; var b = a.slice().sort(function (x, y) { return x - y; }), m = b.length >> 1; return b.length % 2 ? b[m] : (b[m - 1] + b[m]) / 2; }
   function fmtAns(item, v) { var d = C.dec(v); return item.unit === "$" ? "$" + d : item.unit === "%" ? d + "%" : d; }
   // one sentence per line (owner): a line break after each full stop that ends a sentence
-  function lines(html) { return html.replace(/([.?!]”?(?:<\/(?:strong|b)>)?)\s+(?=(?:<[^>]+>)*[A-Z“(])/g, "$1<br>"); }
+  function lines(html) { return html.replace(/([.?!]”?(?:<\/(?:strong|b)>)?)\s+(?=(?:<[^>]+>)*[A-Z“(\d])/g, "$1<br>"); }
   function trapHtml(t) { var tr = C.TRAPS[t]; return tr ? lines("<strong>" + mx(tr.name) + ".</strong> " + mx(tr.tip)) : ""; }
 
   /* ---------- Maths font: variables and equations ---------- */
@@ -650,9 +650,9 @@
     var o = log.filter(function (e) { return e.d === "ofwhat"; }), st = log.filter(function (e) { return e.d === "step"; }), fl = log.filter(function (e) { return e.d === "fill"; });
     var oOk = o.filter(function (e) { return e.ok; }).length;
     var tiles =
-      (o.length ? tile(DRILL_NAME.ofwhat, pct(oOk, o.length), ["right first time, " + oOk + " of " + o.length, "median " + secs(median(o.map(function (e) { return e.ms; }))) + " s"]) : tile(DRILL_NAME.ofwhat, "–", ["no answers yet"])) +
-      (st.length ? tile(DRILL_NAME.step, pct(sum(st, "nok"), sum(st, "n")), ["of sentences right first time, " + sum(st, "nok") + " of " + sum(st, "n"), "median " + secs(median(st.map(function (e) { return e.ms; }))) + " s a question"]) : tile(DRILL_NAME.step, "–", ["no answers yet"])) +
-      (fl.length ? tile(DRILL_NAME.fill, pct(fl.filter(function (e) { return e.ok; }).length, fl.length), ["answers right first time", pct(fl.filter(function (e) { return e.so; }).length, fl.length) + " with every equation right first time", "median " + secs(median(fl.map(function (e) { return e.ms; }))) + " s a question"]) : tile(DRILL_NAME.fill, "–", ["no answers yet"]));
+      (o.length ? tile(DRILL_NAME.ofwhat, pct(oOk, o.length), ["right first time", oOk + " of " + o.length, "median " + secs(median(o.map(function (e) { return e.ms; }))) + " s"]) : tile(DRILL_NAME.ofwhat, "–", ["no answers yet"])) +
+      (st.length ? tile(DRILL_NAME.step, pct(sum(st, "nok"), sum(st, "n")), ["sentences right first time", sum(st, "nok") + " of " + sum(st, "n"), "median " + secs(median(st.map(function (e) { return e.ms; }))) + " s a question"]) : tile(DRILL_NAME.step, "–", ["no answers yet"])) +
+      (fl.length ? tile(DRILL_NAME.fill, pct(fl.filter(function (e) { return e.ok; }).length, fl.length), ["answers right first time", pct(fl.filter(function (e) { return e.so; }).length, fl.length) + " all equations right", "median " + secs(median(fl.map(function (e) { return e.ms; }))) + " s a question"]) : tile(DRILL_NAME.fill, "–", ["no answers yet"]));
     drill.innerHTML = "<h2>My progress</h2>" +
       "<h3>Practise next</h3>" + practiseNext() +
       "<h3 style=\"margin-top:1.4rem\">All your answers</h3><div class=\"tiles\">" + tiles + "</div>" +
@@ -660,7 +660,7 @@
       "<h3 style=\"margin-top:1.2rem\">Fill and solve, by type</h3>" + kindTable("fill") +
       "<p class=\"small\" style=\"margin-top:1rem\">Saved on this device only.</p>" +
       (state.confirmReset
-        ? "<div class=\"confirm\" role=\"alert\"><span>Clear every saved answer on this device? This cannot be undone.</span><button type=\"button\" class=\"btn primary\" data-act=\"reset-yes\">Clear progress</button><button type=\"button\" class=\"btn\" data-act=\"reset-no\">Keep it</button></div>"
+        ? "<div class=\"confirm\" role=\"alert\"><span>Clear every saved answer on this device?<br>This cannot be undone.</span><button type=\"button\" class=\"btn primary\" data-act=\"reset-yes\">Clear progress</button><button type=\"button\" class=\"btn\" data-act=\"reset-no\">Keep it</button></div>"
         : "<div class=\"actions\"><button type=\"button\" class=\"btn\" data-act=\"reset\">Clear my progress</button></div>");
   }
 
@@ -851,7 +851,10 @@
     if (!TABS[(location.hash || "").replace(/^#/, "")]) return;
     var nav = window.performance && performance.getEntriesByType ? performance.getEntriesByType("navigation")[0] : null;
     if (nav && nav.type === "reload") return;
-    var tr = document.querySelector(".trainer");
-    if (tr) tr.scrollIntoView({ block: "start" });
+    function go() {
+      var tr = document.querySelector(".trainer");
+      if (tr) tr.scrollIntoView({ block: "start" });
+    }
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", go); else go();
   })();
 })();

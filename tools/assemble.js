@@ -2,7 +2,7 @@
 // The trainers are built and fine-tuned in their own folders next to this one (../percentages, ../factorisation, ...);
 // this script copies them in, so their own folders never change.
 //
-//   node tools/assemble.js <folder>             the GitHub Pages site (the repo's working tree; .git is kept)
+//   node tools/assemble.js <folder|.>         the GitHub Pages site (in-place or copy; .git is kept)
 //   node tools/assemble.js <folder> --artifact  the private claude.ai artifact: page.html + the files it needs
 //
 // What it adds to each trainer page on the way (not in the trainer's own folder):
@@ -14,13 +14,22 @@ var fs = require("fs"), path = require("path"), vm = require("vm"), crypto = req
 var ROOT = path.join(__dirname, "..");
 var TOPICS = process.env.TOPICS_DIR || path.join(ROOT, "..");
 var out = process.argv[2], ART = process.argv.indexOf("--artifact") > 0;
-if (!out) { console.error("usage: node tools/assemble.js <folder> [--artifact]"); process.exit(2); }
+if (!out) { console.error("usage: node tools/assemble.js <folder|.> [--artifact]"); process.exit(2); }
 out = path.resolve(out);
-if (out === ROOT || out === path.resolve(TOPICS) || ROOT.indexOf(out + path.sep) === 0) { console.error("refusing to write into " + out); process.exit(2); }
+if (ART && out === ROOT) { console.error("refusing to write --artifact into repo root"); process.exit(2); }
+if ((process.env.TOPICS_DIR && out === path.resolve(process.env.TOPICS_DIR)) || ROOT.indexOf(out + path.sep) === 0) { console.error("refusing to write into " + out); process.exit(2); }
 
 var box = { window: {} };
 vm.runInNewContext(fs.readFileSync(path.join(ROOT, "hub", "topics.js"), "utf8"), box);
 var HUB = box.window.HUB, live = HUB.topics.filter(function (t) { return t.dir; });
+var IN_PLACE = !ART && out === ROOT;
+
+function srcOf(t) {
+  if (process.env.TOPICS_DIR) return path.join(path.resolve(process.env.TOPICS_DIR), t.dir);
+  var ext = path.join(ROOT, "..", t.dir);
+  if (fs.existsSync(path.join(ext, "Materials", "site", "index.html"))) return ext;
+  return path.join(ROOT, t.dir);
+}
 
 function rm(p) { fs.rmSync(p, { recursive: true, force: true }); }
 function copy(src, dst, skip) {
@@ -32,9 +41,11 @@ function copy(src, dst, skip) {
 }
 function write(p, text) { fs.mkdirSync(path.dirname(p), { recursive: true }); fs.writeFileSync(p, text); }
 
-// clear the folder, keeping .git
-fs.mkdirSync(out, { recursive: true });
-fs.readdirSync(out).forEach(function (n) { if (n !== ".git") rm(path.join(out, n)); });
+// clear the folder, keeping .git (never wipe ROOT in in-place mode)
+if (!IN_PLACE) {
+  fs.mkdirSync(out, { recursive: true });
+  fs.readdirSync(out).forEach(function (n) { if (n !== ".git") rm(path.join(out, n)); });
+}
 
 function appHead(p) {
   return '<link rel="manifest" href="' + p + 'manifest.webmanifest">\n' +
@@ -53,7 +64,24 @@ var BACK_STYLE = "<style>/* added by the hub (tools/assemble.js) */\n" +
 var SW_REG = '<script>if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) ' +
   'navigator.serviceWorker.register("../../../sw.js", { scope: "../../../" }).catch(function () { });</script>';
 
+function cleanTrainerPage(html) {
+  html = html.replace("\n" + appHead("../../../"), "");
+  html = html.replace("\n" + BACK_STYLE, "");
+  html = html.replace('\n    <a class="hub-back" href="../../../index.html">All topics</a>', "");
+  html = html.replace(SW_REG + "\n", "");
+  return html;
+}
+
+function cleanHubPage(hub) {
+  if (hub.indexOf("<!-- app -->") >= 0) return hub;
+  if (hub.indexOf(appHead("")) >= 0) return hub.replace(appHead(""), "<!-- app -->");
+  var artTag = "<script>window.HUB_ARTIFACT = true;</script>";
+  if (hub.indexOf(artTag) >= 0) return hub.replace(artTag, "<!-- app -->");
+  throw new Error("index.html: no <!-- app --> marker or appHead block found");
+}
+
 function trainerPage(html, t) {
+  html = cleanTrainerPage(html);
   var css = '<link rel="stylesheet" href="css/fonts.css">';
   if (html.indexOf(css) < 0) throw new Error(t.dir + ": no fonts.css link in the page head");
   html = html.replace(css, css + "\n" + (ART ? "" : appHead("../../../") + "\n") + BACK_STYLE);
@@ -66,28 +94,34 @@ function trainerPage(html, t) {
 
 var cached = [];   // files the offline copy keeps (Pages only)
 live.forEach(function (t) {
-  var src = path.join(TOPICS, t.dir), site = path.join(src, "Materials", "site");
+  var src = srcOf(t), site = path.join(src, "Materials", "site");
   var app = fs.readFileSync(path.join(site, "js", "app.js"), "utf8");
   if (app.indexOf('KEY = "' + t.key + '"') < 0) throw new Error(t.dir + ": app.js does not save under " + t.key + " (update hub/topics.js)");
+  var rawHtml = fs.readFileSync(path.join(site, "index.html"), "utf8");
   var dst = path.join(out, t.dir), page = path.join(dst, "Materials", "site", "index.html");
   if (ART) {
     copy(path.join(site, "index.html"), page);
     copy(path.join(site, "css"), path.join(dst, "Materials", "site", "css"));
     copy(path.join(site, "js"), path.join(dst, "Materials", "site", "js"));
   } else {
-    copy(src, dst, [".nojekyll", ".gitignore", ".git", "node_modules"]);
+    if (path.resolve(src) !== path.resolve(dst)) {
+      rm(dst);
+      copy(src, dst, [".nojekyll", ".gitignore", ".git", "node_modules"]);
+    }
     cached.push(t.dir + "/index.html", t.dir + "/Materials/site/css/fonts.css");
-    fs.readdirSync(path.join(site, "js")).forEach(function (f) { if (/\.js$/.test(f)) cached.push(t.dir + "/Materials/site/js/" + f); });
+    fs.readdirSync(path.join(dst, "Materials", "site", "js")).sort().forEach(function (f) { if (/\.js$/.test(f)) cached.push(t.dir + "/Materials/site/js/" + f); });
     cached.push(t.dir + "/Materials/site/index.html");
   }
-  fs.writeFileSync(page, trainerPage(fs.readFileSync(path.join(site, "index.html"), "utf8"), t));
+  fs.writeFileSync(page, trainerPage(rawHtml, t));
   console.log("trainer: " + t.dir);
 });
 
 // the hub itself
-var hub = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
-copy(path.join(ROOT, "hub"), path.join(out, "hub"));
-copy(path.join(ROOT, "shared"), path.join(out, "shared"));
+var hub = cleanHubPage(fs.readFileSync(path.join(ROOT, "index.html"), "utf8"));
+if (!IN_PLACE) {
+  copy(path.join(ROOT, "hub"), path.join(out, "hub"));
+  copy(path.join(ROOT, "shared"), path.join(out, "shared"));
+}
 if (ART) {
   hub = hub.replace("<!-- app -->", "<script>window.HUB_ARTIFACT = true;</script>");
   var page = hub.replace(/<!doctype html>\s*/i, "").replace(/<html[^>]*>\s*/i, "").replace(/<\/html>\s*/i, "")
@@ -97,9 +131,12 @@ if (ART) {
   write(path.join(out, "index.html"), hub);   // a full copy, for testing the folder in a browser
 } else {
   write(path.join(out, "index.html"), hub.replace("<!-- app -->", appHead("")));
-  ["manifest.webmanifest", "README.md", ".nojekyll", ".gitignore"].forEach(function (f) { copy(path.join(ROOT, f), path.join(out, f)); });
-  copy(path.join(ROOT, "icons"), path.join(out, "icons"));
-  copy(path.join(ROOT, "tools"), path.join(out, "tools"), ["node_modules"]);
+  if (!IN_PLACE) {
+    ["manifest.webmanifest", "README.md", ".nojekyll", ".gitignore"].forEach(function (f) { copy(path.join(ROOT, f), path.join(out, f)); });
+    if (fs.existsSync(path.join(ROOT, "AGENTS.md"))) copy(path.join(ROOT, "AGENTS.md"), path.join(out, "AGENTS.md"));
+    copy(path.join(ROOT, "icons"), path.join(out, "icons"));
+    copy(path.join(ROOT, "tools"), path.join(out, "tools"), ["node_modules"]);
+  }
   cached.unshift("index.html", "hub/topics.js", "hub/hub.js", "shared/fonts.css", "manifest.webmanifest",
     "icons/icon-192.png", "icons/icon-512.png", "icons/apple-touch-icon.png");
   var h = crypto.createHash("sha1");

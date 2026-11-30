@@ -1,19 +1,24 @@
-// Tests the assembled site in Chromium (no WebKit in this container, so Safari itself is untested).
-//   node tools/assemble.js <folder> && node tools/test.js <folder>
+// Tests the assembled site in Chromium and/or WebKit (Safari engine).
+//   node tools/test.js [folder|.] [--webkit|--both]
 // 1 hub: no errors, live rows link to trainers, Coming soon rows have no link;
 // 2 every trainer opens, has "All topics", and one real answer in it shows on the hub (same storage key and record);
 // 3 Practise next picks the right topic and reason; 4 save to a file, clear, load (merge, nothing lost, nothing twice);
 // 5 offline: after one visit every page opens with the network off; a new version shows "A new version is ready";
 // 6 no short sentence on two lines and no sideways scrolling at MacBook and iPad sizes; tap targets 44 px or more.
-const { chromium } = require("playwright");
+const { chromium, webkit } = require("playwright");
 const http = require("http"), fs = require("fs"), path = require("path"), vm = require("vm");
-const DIR = path.resolve(process.argv[2] || "");
-if (!fs.existsSync(path.join(DIR, "sw.js"))) { console.error("usage: node tools/test.js <assembled site folder>"); process.exit(2); }
+const args = process.argv.slice(2);
+const pos = args.filter(a => !a.startsWith("--"));
+const DIR = path.resolve(pos[0] || ".");
+const RUN_BOTH = args.includes("--both");
+const RUN_WEBKIT = args.includes("--webkit");
+const BROWSERS = RUN_BOTH ? [["Chromium", chromium], ["WebKit", webkit]] : RUN_WEBKIT ? [["WebKit", webkit]] : [["Chromium", chromium]];
+if (!fs.existsSync(path.join(DIR, "sw.js"))) { console.error("usage: node tools/test.js [assembled site folder|.] [--webkit|--both]"); process.exit(2); }
 const probe = require("./wrapprobe.js");
 const box = { window: {} };
 vm.runInNewContext(fs.readFileSync(path.join(DIR, "hub", "topics.js"), "utf8"), box);
 const HUB = box.window.HUB, live = HUB.topics.filter(t => t.dir);
-const STAGE1 = { percentages: "#spot-the-base", "word-problems": "#spot-the-equation", inequalities: "#one-step", "change-of-subject": "#one-step", factorisation: "#first-move" };
+const STAGE1 = { indices: "#one-step", "change-of-subject": "#one-step", "algebraic-fractions": "#one-step", factorisation: "#first-move", "word-problems": "#spot-the-equation", inequalities: "#one-step", percentages: "#spot-the-base" };
 const TYPES = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".json": "application/json", ".webmanifest": "application/manifest+json", ".png": "image/png", ".woff2": "font/woff2" };
 
 let fails = 0;
@@ -28,13 +33,34 @@ const server = http.createServer((req, res) => {
   fs.createReadStream(f).pipe(res);
 });
 
-(async () => {
-  await new Promise(r => server.listen(0, "127.0.0.1", r));
-  const BASE = "http://127.0.0.1:" + server.address().port + "/";
-  const b = await chromium.launch();
+async function runBrowser(name, browserType, BASE) {
+  if (BROWSERS.length > 1) console.log("\n=== Browser: " + name + " ===");
+  const b = await browserType.launch();
   const ctx = await b.newContext({ viewport: { width: 1280, height: 800 }, acceptDownloads: true });
   const p = await ctx.newPage();
   const errs = []; p.on("pageerror", e => errs.push(e.message));
+  let mouseBroken = false;
+  if (name === "WebKit") {
+    await p.setContent("<script>window._mc=null;addEventListener('click',e=>window._mc=[e.clientX,e.clientY],true)</script>");
+    await p.mouse.click(50, 50);
+    const mc = await p.evaluate(() => window._mc);
+    mouseBroken = !mc || Math.hypot(mc[0] - 50, mc[1] - 50) > 20;
+    if (mouseBroken) console.log("  note WebKit macOS display is asleep (mouse offset " + JSON.stringify(mc) + "); using hit-verified click");
+  }
+  async function clickEl(target) {
+    const loc = typeof target === "string" ? p.locator(target) : target;
+    if (!mouseBroken) return loc.click();
+    await loc.waitFor({ state: "visible" });
+    await loc.evaluate(el => {
+      el.scrollIntoView({ block: "center", inline: "nearest" });
+      const r = el.getBoundingClientRect();
+      if (!r.width || !r.height) throw new Error("zero-size element");
+      const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+      const hit = document.elementFromPoint(cx, cy);
+      if (!hit || (!el.contains(hit) && !hit.contains(el))) throw new Error((hit ? hit.tagName : "null") + " intercepts pointer events");
+      el.click();
+    });
+  }
   const hubText = sel => p.locator(sel).innerText();
 
   console.log("1 hub");
@@ -46,12 +72,12 @@ const server = http.createServer((req, res) => {
   console.log("2 trainers");
   for (const t of live) {
     await p.goto(BASE + "index.html"); await p.waitForTimeout(150);
-    await p.click(`a.topic[href^="${t.dir}/"]`); await p.waitForLoadState("load");
+    await Promise.all([p.waitForURL(new RegExp(t.dir + "/")), clickEl(`a.topic[href^="${t.dir}/"]`)]); await p.waitForLoadState("load");
     ok(await p.locator("a.hub-back").count() === 1, t.dir + ": opens, with an All topics link");
     const firstTab = await p.evaluate(() => { const a = document.querySelector('a[href^="#"]:not([href="#"])'); return a ? a.getAttribute("href") : ""; });
     await p.goto(p.url().split("#")[0] + (STAGE1[t.dir] || firstTab)); await p.waitForTimeout(400);
-    await p.locator("#drill .opt").first().click(); await p.waitForTimeout(150);
-    await p.click("a.hub-back"); await p.waitForLoadState("load"); await p.waitForTimeout(150);
+    await clickEl(p.locator("#drill .opt").first()); await p.waitForTimeout(150);
+    await Promise.all([p.waitForURL(/\/index\.html$/), clickEl("a.hub-back")]); await p.waitForLoadState("load"); await p.waitForTimeout(150);
     const line = await p.locator(`a.topic[href^="${t.dir}/"] .prog`).innerText();
     ok(/^1 answered · (0|100)% right first time · today$/.test(line), t.dir + ": one answer shows on the hub (" + line + ")");
   }
@@ -82,7 +108,7 @@ const server = http.createServer((req, res) => {
   live.forEach((t, i) => { full[t.key] = rec(t.key === "pct-trainer-v2" ? 2 : 1, [0, 1, 2].map(j => e(j > 0, now - (i * 10 + j) * 6e4))); });
   full["pct-topics"] = { price: false };
   await seed(full);
-  const [dl] = await Promise.all([p.waitForEvent("download"), p.click("#save")]);
+  const [dl] = await Promise.all([p.waitForEvent("download"), clickEl("#save")]);
   const file = path.join(require("os").tmpdir(), "dse-progress-test.json");
   await dl.saveAs(file);
   const saved = JSON.parse(fs.readFileSync(file, "utf8"));
@@ -120,7 +146,7 @@ const server = http.createServer((req, res) => {
     await p.goto(BASE + "index.html"); await p.waitForTimeout(300);
     await p.evaluate(() => navigator.serviceWorker.getRegistration().then(r => r.update())); await p.waitForTimeout(1500);
     ok(await p.locator("#update").isVisible(), "a new version shows the Reload line");
-    await Promise.all([p.waitForNavigation({ timeout: 5000 }).catch(() => null), p.click("#reload")]); await p.waitForTimeout(500);
+    await Promise.all([p.waitForNavigation({ timeout: 5000 }).catch(() => null), clickEl("#reload")]); await p.waitForTimeout(500);
     const ver = await p.evaluate(() => caches.keys());
     ok(ver.length === 1 && /-test$/.test(ver[0]), "Reload moves to the new version and drops the old copy (" + ver.join(", ") + ")");
   } finally { fs.writeFileSync(swPath, swText); }
@@ -151,7 +177,16 @@ const server = http.createServer((req, res) => {
   }
 
   ok(!errs.length, "no page errors" + (errs.length ? ": " + errs.slice(0, 3).join(" | ") : ""));
-  await b.close(); server.close();
+  await b.close();
+}
+
+(async () => {
+  await new Promise(r => server.listen(0, "127.0.0.1", r));
+  const BASE = "http://127.0.0.1:" + server.address().port + "/";
+  for (const [name, browserType] of BROWSERS) {
+    await runBrowser(name, browserType, BASE);
+  }
+  server.close();
   console.log(fails ? "\n" + fails + " FAILED" : "\nall passed");
   process.exit(fails ? 1 : 0);
 })().catch(e => { console.error(e); process.exit(1); });

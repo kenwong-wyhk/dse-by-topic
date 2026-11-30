@@ -1,6 +1,6 @@
 // A student's walk through the trainer: first visit, demo, stage 1-3 right and wrong, progress.
 const { chromium, devices } = require('playwright');
-const OUT = process.argv[2]; const URL = 'file://' + require('path').resolve(__dirname, '../../site/index.html') + '';
+const OUT = process.argv[2] || require('os').tmpdir(); const URL = 'file://' + require('path').resolve(__dirname, '../../site/index.html') + '';
 (async () => {
   const b = await chromium.launch(); const errs = [];
   const cfgs = [['mac', { viewport: { width: 1470, height: 830 } }], ['ipad', { viewport: { width: 1180, height: 820 }, hasTouch: true, isMobile: true }], ['ipadp', { viewport: { width: 820, height: 1180 }, hasTouch: true, isMobile: true }]];

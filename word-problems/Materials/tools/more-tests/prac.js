@@ -1,6 +1,6 @@
 // Practise next: seeded progress, buttons start 5-question sets, the bar, the done screen, back to progress.
 const { chromium } = require('playwright');
-const S = process.argv[2];
+const S = process.argv[2] || require('os').tmpdir();
 const URL = 'file://' + require('path').resolve(__dirname, '../../site/index.html') + '';
 const now = Date.now();
 const log = [];

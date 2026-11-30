@@ -1,5 +1,5 @@
 const { chromium } = require('playwright');
-const S = process.argv[2];
+const S = process.argv[2] || require('os').tmpdir();
 const URL = 'file://' + require('path').resolve(__dirname, '../../site/index.html') + '';
 (async () => {
   const b = await chromium.launch();
