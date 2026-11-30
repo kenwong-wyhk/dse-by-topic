@@ -31,10 +31,9 @@ window.HUB = {
       way: "Let $C be the cost, or the one after “than”" },
     { sec: "p1a1", name: "Coordinates and transformations", dir: "coordinates", key: "coord-trainer-v1", prefix: "coord-",
       way: "Transform step by step, then use slopes" },
-    { sec: "p1a1", name: "Polar coordinates" },
-    { sec: "p1a1", name: "Variation" },
     { sec: "p1a1", name: "Angles and similar triangles" },
-    { sec: "p1a1", name: "Mensuration" },
-    { sec: "p1a1", name: "Statistics" }
+    { sec: "p1a1", name: "Statistics" },
+    { sec: "p1a2", name: "Variation" },
+    { sec: "p1a2", name: "Mensuration" }
   ]
 };
