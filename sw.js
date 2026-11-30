@@ -1,7 +1,7 @@
 /* Offline copy of the whole site: the hub and every trainer. Built by tools/assemble.js from tools/sw.template.js;
    VERSION changes whenever one of the files changes. A new version waits until the hub's Reload button
    (message "skip") or until every page of the site is closed, so nothing changes in the middle of a question. */
-var VERSION = "bb43fe9ced";
+var VERSION = "2a4eedd67e";
 var FILES = [
  "index.html",
  "hub/topics.js",
@@ -47,6 +47,12 @@ var FILES = [
  "word-problems/Materials/site/js/core.js",
  "word-problems/Materials/site/js/demo.js",
  "word-problems/Materials/site/index.html",
+ "ratios/index.html",
+ "ratios/Materials/site/css/fonts.css",
+ "ratios/Materials/site/js/app.js",
+ "ratios/Materials/site/js/core.js",
+ "ratios/Materials/site/js/demo.js",
+ "ratios/Materials/site/index.html",
  "inequalities/index.html",
  "inequalities/Materials/site/css/fonts.css",
  "inequalities/Materials/site/js/app.js",
@@ -58,7 +64,13 @@ var FILES = [
  "percentages/Materials/site/js/app.js",
  "percentages/Materials/site/js/core.js",
  "percentages/Materials/site/js/demo.js",
- "percentages/Materials/site/index.html"
+ "percentages/Materials/site/index.html",
+ "coordinates/index.html",
+ "coordinates/Materials/site/css/fonts.css",
+ "coordinates/Materials/site/js/app.js",
+ "coordinates/Materials/site/js/core.js",
+ "coordinates/Materials/site/js/demo.js",
+ "coordinates/Materials/site/index.html"
 ];
 var CACHE = "dse-by-topic-" + VERSION;
 

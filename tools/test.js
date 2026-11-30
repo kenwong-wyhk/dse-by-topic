@@ -18,7 +18,7 @@ const probe = require("./wrapprobe.js");
 const box = { window: {} };
 vm.runInNewContext(fs.readFileSync(path.join(DIR, "hub", "topics.js"), "utf8"), box);
 const HUB = box.window.HUB, live = HUB.topics.filter(t => t.dir);
-const STAGE1 = { indices: "#one-step", "change-of-subject": "#one-step", "algebraic-fractions": "#one-step", factorisation: "#first-move", "word-problems": "#spot-the-equation", inequalities: "#one-step", percentages: "#spot-the-base" };
+const STAGE1 = { indices: "#one-step", "change-of-subject": "#one-step", "algebraic-fractions": "#one-step", factorisation: "#first-move", "word-problems": "#spot-the-equation", ratios: "#one-step", inequalities: "#one-step", percentages: "#spot-the-base", coordinates: "#one-step" };
 const TYPES = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".json": "application/json", ".webmanifest": "application/manifest+json", ".png": "image/png", ".woff2": "font/woff2" };
 
 let fails = 0;
