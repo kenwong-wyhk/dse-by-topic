@@ -1,5 +1,5 @@
-// Stage 3 with keyboard only on DSE 2020 Q4 and DSE 2016 P2 Q11:
-// tests digits, : and = advancing within a row, / and . in value boxes, Backspace, Enter/Tab advancing and checking.
+// Stage 3 with keyboard only on DSE 2020 Q4 and DSE 2023 Q6:
+// tests digits, : advancing within a row, / and . in value boxes, Backspace, Enter/Tab advancing and checking.
 const { chromium } = require("playwright");
 const URL = "file://" + require("path").resolve(__dirname, "../../site/index.html");
 (async () => {
@@ -25,16 +25,18 @@ const URL = "file://" + require("path").resolve(__dirname, "../../site/index.htm
   await p.keyboard.press("Enter");
   ok("last Enter checks: all right", /All right/.test(await p.textContent("#fillmsg")));
 
-  // Next find DSE 2016 P2 Q11 to test = advancing and . on 2023 if desired
+  // Next find DSE 2023 Q6 to test . in a value box (43/50 as 0.86)
   await p.click("[data-act=next]");
-  for (let i = 0; i < 15 && !/2016/.test(await p.textContent("#drill .tag")); i++) await p.click("[data-act=next]");
-  ok("found DSE 2016", /2016/.test(await p.textContent("#drill .tag")));
-  await p.keyboard.type("34=13");
-  ok("eq row typed with = advancing", (await p.$$eval(".fillrow >> nth=0 >> .box", bs => bs.map(x => x.textContent.replace(/\s/g, "")))).join("|") === "34|13");
+  for (let i = 0; i < 15 && !/2023/.test(await p.textContent("#drill .tag")); i++) await p.click("[data-act=next]");
+  ok("found DSE 2023", /2023/.test(await p.textContent("#drill .tag")));
+  await p.keyboard.type("6:7");
   await p.keyboard.press("Enter");
-  await p.keyboard.type("13:34");
+  await p.keyboard.type("6:7:17");
   await p.keyboard.press("Enter");
-  ok("2016 Enter checks: all right", /All right/.test(await p.textContent("#fillmsg")));
+  await p.keyboard.type("0.86");
+  ok("value row typed with .", (await p.textContent(".fillrow >> nth=2 >> .box")).replace(/\s/g, "") === "0.86");
+  await p.keyboard.press("Enter");
+  ok("2023 Enter checks: all right", /All right/.test(await p.textContent("#fillmsg")));
 
   console.log(log.join("\n")); console.log("errors", errs);
   await b.close();

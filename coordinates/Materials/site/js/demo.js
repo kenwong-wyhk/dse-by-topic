@@ -1,5 +1,5 @@
 // From point to image: the animated demo above the three stages.
-// Plays the universal start one move at a time on real questions: 2022 Q7, 2025 Q4 and 2024 P2 Q24.
+// Plays the universal start one move at a time on real questions: 2022 Q7, 2025 Q4 and 2014 Q8.
 (function () {
   "use strict";
   var C = window.CoordCore, root = document.getElementById("s2e");

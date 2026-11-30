@@ -1,4 +1,4 @@
-// Checks js/core.js: all 10 real HKDSE questions match HKEAA answers and steps, and N twins per form (default 2000) are exact.
+// Checks js/core.js: all 3 real HKDSE Paper 1 questions match HKEAA answers and steps, and N twins per form (default 2000) are exact.
 // Run: node tools/check_core.js [N]
 var C = require("../site/js/core.js");
 var fails = 0, checks = 0;
@@ -17,7 +17,7 @@ function checkItem(it, tag) {
       ok(!seen[o.key], tag + " step " + (i + 1) + " distinct choices: " + o.key);
       seen[o.key] = 1;
       if (!o.ok) {
-        ok(o.trap === "unsimp" || o.canon !== st.opts[0].canon, tag + " step " + (i + 1) + " wrong choice differs canonically: " + o.key);
+        ok(o.canon !== st.opts[0].canon, tag + " step " + (i + 1) + " wrong choice differs in value: " + o.key);
         ok(!!C.TRAPS[o.trap], tag + " known trap " + o.trap);
       }
     });
@@ -54,6 +54,25 @@ function checkItem(it, tag) {
   ok(!/undefined|NaN|null\b|Infinity|\[object/.test(all.replace(/"trap":null/g, "")), tag + " no undefined/NaN");
   ok(!/\bSOLVE\b/.test(all), tag + " never mentions SOLVE");
   ok(it.check && it.check.length === 3, tag + " has 3-line CALC check");
+  // Work each "Type … press CALC. It gives …" line out independently with the values entered for A, B, C
+  var ent = /enter `A = (\d+)`, `B = (\d+)`, `C = (\d+)`/.exec(it.check[0]);
+  ok(!!ent, tag + " CALC check says what to enter");
+  if (ent) {
+    var V = { A: +ent[1], B: +ent[2], C: +ent[3] }, typed = 0;
+    it.check.join("<br>").replace(/CALC\.<br>It gives/g, "CALC. It gives").split("<br>").forEach(function (line) {
+      var m = /Type `([^`]+)` and press CALC\. It gives `([^`]+)`/.exec(line);
+      if (!m) return;
+      typed++;
+      var js = m[1].replace(/−/g, "-").replace(/÷/g, "/").replace(/(\d)([ABC(])/g, "$1*$2").replace(/\)\(/g, ")*(").replace(/[ABC]/g, function (L) { return "(" + V[L] + ")"; });
+      var got = Function("return " + js)(), want = m[2].split("/");
+      var wantV = want.length === 2 ? +want[0] / +want[1] : +want[0];
+      ok(Math.abs(got - wantV) < 1e-9, tag + " CALC line works out: " + m[1] + " gives " + m[2] + " (got " + got + ")");
+    });
+    ok(typed === 3, tag + " CALC check types both given relations and the question");
+  }
+  var tgtLine = it.check[2].replace("CALC.<br>", "CALC. ");
+  var tm = /It gives `([^`]+)`, the same as the answer/.exec(tgtLine);
+  ok(!!tm && tm[1] === C.plainFrac(it.ansCheck.q || C.Q(1)), tag + " CALC check ends on the answer");
   var frs = C.demoFrames(it);
   ok(frs.length >= 4 && frs.length <= 6 && frs.every(function (f) { return f.rows.length >= 1 && !!f.cap; }), tag + " demo frames valid");
 }
@@ -91,7 +110,7 @@ C.REAL_ORDER.forEach(function (k) {
 });
 
 for (var i = 0; i < 600; i++) {
-  var s = C.oneStep(i % 4 ? C.STEP_ORDER[i % 3] : null);
+  var s = C.oneStep(i % 5 ? C.STEP_ORDER[i % C.STEP_ORDER.length] : null);
   ok(s.opts.length === 4 && s.opts.filter(function (o) { return o.ok; }).length === 1, "one step 4 choices");
 }
 

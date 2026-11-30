@@ -35,8 +35,8 @@
   var state = {
     tab: "one",
     src: ["twin", "real", "both"].indexOf(store.prefs.src) >= 0 ? store.prefs.src : "both",
-    fam: ["all", "two", "join", "solve"].indexOf(store.prefs.fam) >= 0 ? store.prefs.fam : "all",
-    sk: ["all", "pair", "lcm", "sub"].indexOf(store.prefs.sk) >= 0 ? store.prefs.sk : "all",
+    fam: ["all"].concat(C.KIND_ORDER).indexOf(store.prefs.fam) >= 0 ? store.prefs.fam : "all",
+    sk: ["all"].concat(C.STEP_ORDER).indexOf(store.prefs.sk) >= 0 ? store.prefs.sk : "all",
     cur: { one: null, step: null, fill: null },
     lastForm: null, lastReal: null, realQueue: [], queueFam: null,
     t0: 0, timer: null, confirmReset: false,

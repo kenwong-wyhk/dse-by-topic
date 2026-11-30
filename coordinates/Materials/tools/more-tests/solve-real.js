@@ -1,10 +1,11 @@
-// Fill and solve with the tray only for all 10 real HKDSE questions (plus Mock Yes & No twins),
+// Fill and solve with the tray only for all 6 real Paper 1 questions (plus Mock Yes & No twins),
 // alternating right runs and first-row wrong runs.
 const { chromium } = require("playwright");
 const fs = require("fs");
 const URL = "file://" + require("path").resolve(__dirname, "../../site/index.html");
 const D = process.argv[2] || require("os").tmpdir();
 fs.mkdirSync(D, { recursive: true });
+const C_N = require("../../site/js/core.js").REAL_ORDER.length;
 (async () => {
   const b = await chromium.launch();
   const p = await b.newPage({ viewport: { width: 1280, height: 900 } });
@@ -12,7 +13,7 @@ fs.mkdirSync(D, { recursive: true });
   await p.goto(URL + "#fill-and-solve"); await p.waitForTimeout(300);
   await p.click("[data-src=real]");
   const seen = new Set(); let runs = 0, bad = 0;
-  while (seen.size < 10 && runs < 60) {
+  while (seen.size < C_N && runs < 60) {
     runs++;
     const tag = (await p.textContent("#drill .tag")).trim();
     const key = await p.evaluate(() => {
@@ -118,5 +119,5 @@ fs.mkdirSync(D, { recursive: true });
   console.log(seen.size + " real questions + Mock-No twin, " + bad + " not as expected");
   console.log(errs.join("\n") || "no errors");
   await b.close();
-  process.exit(bad || errs.length || seen.size < 10 ? 1 : 0);
+  process.exit(bad || errs.length || seen.size < C_N ? 1 : 0);
 })();
