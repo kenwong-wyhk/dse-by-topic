@@ -1,4 +1,4 @@
-// Checks js/core.js: all 10 real HKDSE questions match HKEAA answers and steps, and N twins per form (default 2000) are exact.
+// Checks js/core.js: all 6 real Paper 1 questions match HKEAA answers and steps, and N twins per form (default 2000) are exact.
 // Run: node tools/check_core.js [N]
 var C = require("../site/js/core.js");
 var fails = 0, checks = 0;
@@ -48,11 +48,25 @@ function checkItem(it, tag) {
   // Check SVG & no undefined/NaN
   var svg = it.solution[0] && it.solution[0].svg;
   ok(svg && svg.indexOf("<svg ") === 0 && svg.indexOf("</svg>") > 0, tag + " has valid inline SVG");
+  // Work the calculator check out independently: the typed keys, with X as entered, give the value it says
+  ok(it.check && it.check.length >= 2, tag + " has a calculator check");
+  var chk = (it.check || []).join(" "), keys = (chk.match(/`([^`]*÷[^`]*)`/) || [])[1];
+  ok(!!keys, tag + " calculator check has keys to type");
+  if (keys) {
+    var xv = /enter `X = (−?\d+)`|Enter `X = (−?\d+)`/.exec(chk), X = xv ? +(xv[1] || xv[2]).replace("−", "-") : null;
+    ok(/X/.test(keys) === (X !== null), tag + " CALC check enters X when the keys use it");
+    var js = keys.replace(/−/g, "-").replace(/÷/g, "/").replace(/×/g, "*").replace(/X/g, "(" + X + ")");
+    var got = Function("return " + js)();
+    var gv = /It gives `([^`]+)`/.exec(chk)[1].replace(/−/g, "-").replace(/\[\[(\d+)\/(\d+)\]\]/, "($1/$2)");
+    var want = Function("return " + gv)();
+    ok(Math.abs(got - want) < 1e-9, tag + " calculator keys give " + gv + " (got " + got + ")");
+    ok(!/÷\s*\([^()]*\)\s*\(/.test(chk), tag + " calculator lines bracket the whole bottom");
+  }
   var all = JSON.stringify([it.stem, it.solution, it.check, it.faster, it.steps.map(function (s) { return s.opts.map(function (o) { return o.html; }); })]);
   ok(!/undefined|NaN|null\b|Infinity|\[object/.test(all.replace(/"trap":null/g, "")), tag + " no undefined/NaN");
 }
 
-// Verify all 10 real HKDSE questions against KEYS
+// Verify all 6 real Paper 1 questions against KEYS
 C.REAL_ORDER.forEach(function (k) {
   var it = C.real(k), K = C.KEYS[k];
   checkItem(it, k);
@@ -91,14 +105,11 @@ C.REAL_ORDER.forEach(function (k) {
     ok(C.checkRow(it, "m2", { v: "-7/3" }).st === "right", "Mock m_P'Q' = -7/3");
     ok(C.checkRow(it, "prod", { v: "-1" }).st === "right", "Mock prod = -1");
     ok(C.checkRow(it, "yn", { yn: "Yes" }).st === "right", "Mock yn = Yes");
-  } else {
-    var ansRow = it.rows[it.rows.length - 1];
-    ok(C.eq(ansRow.ans.q, C.Q(K.ans)), k + " answer = " + K.ans);
   }
 });
 
 // Verify demo questions
-["2022", "2025", "2024P2"].forEach(function (ex) {
+["2022", "2025", "2014"].forEach(function (ex) {
   var it = C.real(ex), frs = C.demoFrames(it), svg = C.demoSvg(it);
   ok(frs.length >= 4 && frs.every(function (f) { return !!f.cap; }), "demo " + ex + " frames valid");
   ok(svg && svg.indexOf("data-s=") > 0, "demo " + ex + " SVG has step groups");
@@ -134,7 +145,6 @@ if (N >= 100) {
 for (var i = 0; i < 600; i++) {
   var s = C.oneStep(i % 4 ? C.STEP_ORDER[i % 3] : null);
   ok(s.opts.length === 4 && s.opts.filter(function (o) { return o.ok; }).length === 1, "one step 4 choices");
-  ok(s.kind !== "coord", "one step only picks shift/rot/slope");
 }
 
 console.log((fails ? fails + " FAILED of " : "all ") + checks + " checks" + (fails ? "" : " passed"));

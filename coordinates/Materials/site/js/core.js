@@ -114,7 +114,7 @@
     for (var i = 0; i < s.length; i++) {
       var c = s[i];
       if (/[A-Za-z]/.test(c)) out += "<i>" + c + "</i>";
-      else if (c === "'" && i > 0 && /[A-Za-z]/.test(s[i - 1])) out += "<span class=\"pr\">'</span>";
+      else if (c === "'" && i > 0 && /[A-Za-z]/.test(s[i - 1])) out += "<span class=\"pr\">′</span>";
       else if (HL_CLS[c]) out += "<span class=\"" + HL_CLS[c] + "\">";
       else if (c === HC) out += "</span>";
       else out += esc(c);
@@ -221,18 +221,20 @@
     return { left: "leftwards", right: "rightwards", up: "upwards", down: "downwards" }[dir];
   }
   function rotWord(dir) { return dir === "acw" ? "anticlockwise" : "clockwise"; }
+  function nm(s) { return /^[A-Za-z]'?$/.test(s) ? "`" + s + "`" : s; }   // point names as maths
   function tfSentence(fromName, toName, tf, withO) {
+    var f = nm(fromName), t = nm(toName);
     if (tf.type === "shift") {
       var dTxt = typeof tf.d === "object" ? tf.d.v : tf.d;
-      return fromName + " is translated " + dirWord(tf.dir) + " by " + dTxt + " units to " + toName + ".";
+      return f + " is translated " + dirWord(tf.dir) + " by `" + dTxt + "` units to " + t + ".";
     }
     if (tf.type === "reflect") {
-      if (tf.axis === "x") return toName + " is the reflection image of " + fromName + " with respect to the x-axis.";
-      if (tf.axis === "y") return toName + " is the reflection image of " + fromName + " with respect to the y-axis.";
-      return fromName + " is reflected with respect to the line x = " + tf.k + " to " + toName + ".";
+      if (tf.axis === "x") return t + " is the reflection image of " + f + " with respect to the `x`-axis.";
+      if (tf.axis === "y") return t + " is the reflection image of " + f + " with respect to the `y`-axis.";
+      return f + " is reflected with respect to the line `x = " + ns(tf.k) + "` to " + t + ".";
     }
-    var orig = withO ? "the origin O" : "O";
-    return fromName + " is rotated " + rotWord(tf.dir) + " about " + orig + " through " + tf.deg + "° to " + toName + ".";
+    var orig = withO ? "the origin `O`" : "`O`";
+    return f + " is rotated " + rotWord(tf.dir) + " about " + orig + " through `" + tf.deg + "°` to " + t + ".";
   }
 
   /* ---------- Wrong moves (names used on My progress; tips shown only there) ---------- */
@@ -244,21 +246,18 @@
     lineflip:   { name: "Wrong reflection across x = k", tip: "Keep equal distance on both sides of x = k. Use x' = 2k − x, not k − x or −x." },
     slopeinv:   { name: "Swapping run and rise in slope", tip: "Slope is vertical rise over horizontal run. Put y₂ − y₁ on top and x₂ − x₁ below." },
     slopesign:  { name: "Sign slip in slope or solving", tip: "Keep the same point order on top and bottom. Watch double negatives like 5 − (−3)." },
-    perpcond:   { name: "Mixing up perpendicular and collinear", tip: "Perpendicular lines satisfy m₁ × m₂ = −1. Collinear points have equal slopes m₁ = m₂." },
-    whichcoord: { name: "Reading x instead of y (or vice versa)", tip: "Check the final question carefully. The first number is x; the second is y." }
+    perpcond:   { name: "Mixing up perpendicular and collinear", tip: "Perpendicular lines satisfy m₁ × m₂ = −1. Collinear points have equal slopes m₁ = m₂." }
   };
 
   var KINDS = {
     perp: "Perpendicular / slope",
-    unknown: "Find an unknown",
-    chain: "Two transformations"
+    unknown: "Find an unknown"
   };
   var FAM_SHORT = {
     perp: "Perpendicular / slope",
-    unknown: "Find an unknown",
-    chain: "Two transformations"
+    unknown: "Find an unknown"
   };
-  var KIND_ORDER = ["perp", "unknown", "chain"];
+  var KIND_ORDER = ["perp", "unknown"];
   var STEP_KINDS = {
     shift: "Translate / reflect",
     rot: "Rotate",
@@ -512,7 +511,7 @@
     };
   }
 
-  /* ---------- Build the 10 forms & their twins ---------- */
+  /* ---------- Build the 6 Paper 1 forms & their twins ---------- */
   var UNK_LETTERS = ["r", "t", "k", "h", "m", "n"];
   var FORMS = {
     "2026":   { paper: "2026 Q3",      family: "unknown", spec: { kind: "2026",   P: [-6, 5], Q: [2, 1], unk: "r", dir: "down" } },
@@ -520,11 +519,7 @@
     "2022":   { paper: "2022 Q7",      family: "perp",    spec: { kind: "2022",   P1: [12, -5], P2: [-3, -7], names: ["S", "T", "S'", "T'"], tf1: { type: "rotate", dir: "acw", deg: 90 }, tf2: { type: "reflect", axis: "x" } } },
     "2017":   { paper: "2017 Q6",      family: "perp",    spec: { kind: "2017",   P1: [-3, 4], P2: [9, -9], names: ["A", "B", "A'", "B'"], tf1: { type: "rotate", dir: "acw", deg: 90 }, tf2: { type: "reflect", axis: "x" } } },
     "2014":   { paper: "2014 Q8",      family: "perp",    spec: { kind: "2014",   P1: [-3, 5], P2: [2, -7], names: ["P", "Q", "P'", "Q'"], tf1: { type: "rotate", dir: "acw", deg: 270 }, tf2: { type: "shift", dir: "left", d: 21 } } },
-    "Mock":   { paper: "Mock 1 Q7",    family: "perp",    spec: { kind: "Mock",   P1: [5, 1], P2: [-2, -2], names: ["P", "Q", "P'", "Q'"], tf1: { type: "rotate", dir: "acw", deg: 90 }, tf2: { type: "reflect", axis: "y" } } },
-    "2026P2": { paper: "2026 P2 Q24",  family: "chain",   spec: { kind: "2026P2", P: [3, 1], names: ["Point", "U", "V"], tf1: { type: "shift", dir: "left", d: 5 }, tf2: { type: "rotate", dir: "acw", deg: 270 }, ask: "y" } },
-    "2024P2": { paper: "2024 P2 Q24",  family: "chain",   spec: { kind: "2024P2", P: [-3, -8], names: ["U", "V", "W"], tf1: { type: "rotate", dir: "acw", deg: 90 }, tf2: { type: "reflect", axis: "vline", k: 2 }, ask: "x" } },
-    "2021P2": { paper: "2021 P2 Q23",  family: "chain",   spec: { kind: "2021P2", P: [7, -5], names: ["P", "Q", "R"], tf1: { type: "reflect", axis: "y" }, tf2: { type: "rotate", dir: "cw", deg: 90 }, ask: "x" } },
-    "2019P2": { paper: "2019 P2 Q25",  family: "chain",   spec: { kind: "2019P2", P: [-5, -2], names: ["A", "B", "C"], tf1: { type: "shift", dir: "right", d: 9 }, tf2: { type: "rotate", dir: "acw", deg: 90 }, ask: "y" } }
+    "Mock":   { paper: "Mock 1 Q7",    family: "perp",    spec: { kind: "Mock",   P1: [5, 1], P2: [-2, -2], names: ["P", "Q", "P'", "Q'"], tf1: { type: "rotate", dir: "acw", deg: 90 }, tf2: { type: "reflect", axis: "y" } } }
   };
 
   var KEYS = {
@@ -533,15 +528,18 @@
     "2022":   { S1: [5, 12], T1: [-3, 7], m: Q(5, 8) },
     "2017":   { A1: [-4, -3], B1: [9, 9], m1: Q(-13, 12), m2: Q(12, 13), prod: Q(-1) },
     "2014":   { P1: [5, 3], Q1: [-19, -7], m1: Q(-12, 5), m2: Q(5, 12), prod: Q(-1) },
-    "Mock":   { P1: [-1, 5], Q1: [2, -2], m1: Q(3, 7), m2: Q(-7, 3), prod: Q(-1), yn: "Yes" },
-    "2026P2": { U: [-2, 1], V: [1, 2], ans: 2 },
-    "2024P2": { V: [8, -3], W: [-4, -3], ans: -4 },
-    "2021P2": { Q: [-7, -5], R: [-5, 7], ans: -5 },
-    "2019P2": { B: [4, -2], C: [2, 4], ans: 4 }
+    "Mock":   { P1: [-1, 5], Q1: [2, -2], m1: Q(3, 7), m2: Q(-7, 3), prod: Q(-1), yn: "Yes" }
   };
-  var REAL_ORDER = ["2026", "2025", "2022", "2017", "2014", "Mock", "2026P2", "2024P2", "2021P2", "2019P2"];
+  var REAL_ORDER = ["2026", "2025", "2022", "2017", "2014", "Mock"];
 
   /* ---------- Inline SVG coordinate sketcher ---------- */
+  // S' in a label: a small raised prime (U+2032), as in the text
+  function svgPrimes(s) {
+    var parts = s.split("'");
+    return parts[0] + parts.slice(1).map(function (rest) {
+      return "<tspan class=\"pr\" dy=\"-5\" font-size=\"11\">′</tspan><tspan dy=\"5\">" + rest + "</tspan>";
+    }).join("");
+  }
   function fmtPtLbl(name, x, y) {
     return (name === "Point" ? "" : name) + "(" + ns(x) + ", " + ns(y) + ")";
   }
@@ -616,20 +614,24 @@
     // Points and collision-free labels (exact text-box bounds check)
     var boxes = [{ x0: axX + oDx - (oDx < 0 ? 16 : 0), x1: axX + oDx + (oDx < 0 ? 0 : 16), y0: axY + oDy - 13, y1: axY + oDy + 3 }];
     function boxFor(cx, cy, dx, dy, anchor, txt) {
-      var w = txt.length * 7.5 + 4, lx = cx + dx, ly = cy + dy;
+      var units = 0;   // wide signs (Δ, =, arrows) take about 1.6 digit widths, a space half of one
+      for (var ci = 0; ci < txt.length; ci++) units += /[Δ=←→↑↓]/.test(txt[ci]) ? 1.6 : txt[ci] === " " ? 0.5 : 1;
+      var w = units * 7.5 + 4, lx = cx + dx, ly = cy + dy;
       var xA = anchor === "start" ? lx : anchor === "end" ? lx - w : lx - w / 2;
       return { lx: lx, ly: ly, anchor: anchor, x0: xA, x1: xA + w, y0: ly - 13, y1: ly + 3 };
     }
     function clash(b, own) {   // how much of b is covered by labels already placed (for a least-bad spot)
       return boxes.reduce(function (t, q0) {
-        if (q0.own === own) return t;
+        if (own && q0.own === own) return t;   // a point label may sit on its own dot
+        if (q0.line && /^pt/.test(own || "")) return t;
         var w = Math.min(b.x1, q0.x1 + 3) - Math.max(b.x0, q0.x0 - 3), h = Math.min(b.y1, q0.y1 + 2) - Math.max(b.y0, q0.y0 - 2);
         return t + (w > 0 && h > 0 ? w * h : 0);
       }, 0) + (b.x0 < 6 || b.x1 > W - 6 || b.y0 < 10 || b.y1 > H - 4 ? 1e6 : 0);
     }
     function fits(b, own) {
       if (b.x0 < 6 || b.x1 > W - 6 || b.y0 < 10 || b.y1 > H - 4) return false;
-      return !boxes.some(function (q0) { return q0.own !== own && b.x0 < q0.x1 + 3 && b.x1 + 3 > q0.x0 && b.y0 < q0.y1 + 2 && b.y1 + 2 > q0.y0; });
+      var isPt = /^pt/.test(own || "");
+      return !boxes.some(function (q0) { return (!own || q0.own !== own) && !(isPt && q0.line) && b.x0 < q0.x1 + 3 && b.x1 + 3 > q0.x0 && b.y0 < q0.y1 + 2 && b.y1 + 2 > q0.y0; });
     }
     // the axis letters, mirror labels, dots and rotation arcs are things a label must not cover either
     boxes.push({ x0: rx - 12, x1: rx, y0: axY + 3, y1: axY + 19 }, { x0: axX + 7, x1: axX + 19, y0: ty, y1: ty + 14 });
@@ -641,6 +643,12 @@
       var d = a2 - a1; if (a.cw) { while (d > 0) d -= 2 * Math.PI; } else { while (d < 0) d += 2 * Math.PI; }
       for (var k = 0; k <= 6; k++) { var t = a1 + d * k / 6, px = axX + r * Math.cos(t), py = axY - r * Math.sin(t); boxes.push({ x0: px - 2, x1: px + 2, y0: py - 2, y1: py + 2 }); }
     });
+    // leg labels should not sit on other legs: sample each leg (its own label may touch it; point labels ignore these)
+    function lineSamples(x1, y1, x2, y2, own) {
+      var n = Math.max(1, Math.ceil(Math.hypot(x2 - x1, y2 - y1) / 6));
+      for (var k = 1; k < n; k++) { var px = x1 + (x2 - x1) * k / n, py = y1 + (y2 - y1) * k / n; boxes.push({ x0: px - 1.5, x1: px + 1.5, y0: py - 1.5, y1: py + 1.5, own: own, line: true }); }
+    }
+    (cfg.legs || []).forEach(function (lg, li) { lineSamples(sx(lg.x1), sy(lg.y1), sx(lg.x2), sy(lg.y2), "leg" + li); });
     // Radii / guide segments
     (cfg.segs || []).forEach(function (sg) {
       var h = "<line class=\"" + (sg.cls || "seg") + "\" x1=\"" + sx(sg.x1) + "\" y1=\"" + sy(sg.y1) + "\" x2=\"" + sx(sg.x2) + "\" y2=\"" + sy(sg.y2) + "\"/>";
@@ -648,7 +656,8 @@
     });
 
     // Legs (L-shapes or slope triangles or mirror distances)
-    (cfg.legs || []).forEach(function (lg) {
+    (cfg.legs || []).forEach(function (lg, li) {
+      var own = "leg" + li;
       var px1 = sx(lg.x1), py1 = sy(lg.y1), px2 = sx(lg.x2), py2 = sy(lg.y2);
       var h = "<line class=\"" + lg.cls + "\" x1=\"" + px1 + "\" y1=\"" + py1 + "\" x2=\"" + px2 + "\" y2=\"" + py2 + "\"/>";
       if (lg.ra && lg.cx !== undefined) {
@@ -663,17 +672,23 @@
         var ldx = lg.ldx || 0, ldy = lg.ldy || 0;
         var horiz = Math.abs(py1 - py2) < 0.5, len = horiz ? Math.abs(px2 - px1) : Math.abs(py2 - py1);
         var other = horiz ? [ldx, ldy > 0 ? -6 : 15] : [ldx ? -ldx : 8, ldy];
-        var lc = [[ldx, ldy, 0], [ldx, ldy, -len / 4], [ldx, ldy, len / 4], other.concat(0), other.concat(-len / 4), other.concat(len / 4)];
+        var away = function (sd) {   // the same side, one label further from the leg
+          return horiz ? [sd[0], sd[1] > 4 ? sd[1] + 14 : sd[1] - 14] : [sd[0] > 0 ? sd[0] + 12 : sd[0] < 0 ? sd[0] - 12 : 20, sd[1]];
+        };
+        var lc = [];
+        [[ldx, ldy], other, away([ldx, ldy]), away(other), away(away([ldx, ldy])), away(away(other))].forEach(function (sd) {
+          [0, -len / 4, len / 4, -0.4 * len, 0.4 * len].forEach(function (sl) { lc.push([sd[0], sd[1], sl]); });
+        });
         var lp = null;
         for (var li = 0; li < lc.length && !lp; li++) {
           var ax = lc[li][0] < 0 ? "end" : lc[li][0] > 0 ? "start" : "middle";
           var lb = boxFor(horiz ? mx + lc[li][2] : mx, horiz ? my : my + lc[li][2], lc[li][0], lc[li][1], ax, lg.lbl);
-          if (fits(lb)) lp = lb;
+          if (fits(lb, own)) lp = lb;
         }
         if (!lp) {
           lc.forEach(function (c) {
             var b = boxFor(horiz ? mx + c[2] : mx, horiz ? my : my + c[2], c[0], c[1], c[0] < 0 ? "end" : c[0] > 0 ? "start" : "middle", lg.lbl);
-            if (!lp || clash(b) < clash(lp)) lp = b;
+            if (!lp || clash(b, own) < clash(lp, own)) lp = b;
           });
         }
         boxes.push(lp);
@@ -736,7 +751,7 @@
       picked.ly = Math.max(16, Math.min(H - 6, picked.ly));
       boxes.push(picked);
       var h = "<circle class=\"" + (p.img ? "dot-img" : "dot") + "\" cx=\"" + cx + "\" cy=\"" + cy + "\" r=\"4.2\"/>";
-      h += "<text class=\"pt" + (p.img ? " pt-img" : "") + "\" x=\"" + picked.lx + "\" y=\"" + picked.ly + "\" text-anchor=\"" + picked.anchor + "\">" + esc(p.lbl) + "</text>";
+      h += "<text class=\"pt" + (p.img ? " pt-img" : "") + "\" x=\"" + picked.lx + "\" y=\"" + picked.ly + "\" text-anchor=\"" + picked.anchor + "\">" + svgPrimes(esc(p.lbl)) + "</text>";
       g += wrapGrp(p.s, h);
     });
 
@@ -867,10 +882,11 @@
         [linStr(qrNum), "=", ns(-bVal)],
         [v, "=", ns(rVal)]
       ];
+      var qrTopX = linStr(R.y).replace(v, "X") + (Qp.y.c.n < 0 ? " − (" + ns(Qp.y.c.n) + ")" : " − " + ns(Qp.y.c.n));
       check = [
-        "Substitute `" + v + " = " + ns(rVal) + "` into `m_{QR}`:",
-        "`m_{QR} = (" + ns(dy) + " − " + ns(rVal) + ") ÷ (" + ns(dx) + ") = " + fracShow(Q(dy - rVal, dx)) + "`.",
-        "`m_{PQ} × m_{QR} = " + fracShow(mPQ) + " × " + fracShow(Q(dy - rVal, dx)) + " = −1`."
+        "Replace `" + v + "` with `X`. Type the two slopes multiplied:",
+        "`((" + diffPair(P.y.c.n, Qp.y.c.n) + ") ÷ (" + diffPair(P.x.c.n, Qp.x.c.n) + ")) × ((" + qrTopX + ") ÷ (" + diffPair(P.x.c.n, Qp.x.c.n) + "))`",
+        "Press CALC and enter `X = " + ns(rVal) + "`. It gives `−1`, so `∠PQR = 90°`."
       ];
       svgCfg = {
         pts: [
@@ -971,9 +987,9 @@
         [v25, "=", ns(tVal)]
       ];
       check = [
-        "Substitute `" + v25 + " = " + ns(tVal) + "` into `m_{OC}`:",
-        "`m_{OC} = (" + ns(yB) + " + " + ns(tVal) + ") ÷ (" + ns(xB) + ") = " + fracShow(mOA) + "`.",
-        "This equals `m_{OA} = " + fracShow(mOA) + "`, so `A`, `O`, `C` are collinear."
+        "Replace `" + v25 + "` with `X` in `m_{OC}`.",
+        "Type `(" + linStr(C.y).replace(v25, "X") + ") ÷ (" + ns(xB) + ")` and press CALC. Enter `X = " + ns(tVal) + "`.",
+        "It gives `" + fracShow(mOA) + "`, the same as `m_{OA}`, so `A`, `O`, `C` are collinear."
       ];
       var rb25 = rotSvgBits(xA, yA, xB, yB, spec.tf1, 1);
       var cNumY = yB + tVal;
@@ -1001,7 +1017,7 @@
         steps = [st1p, st2p, st3p];
         var mAns = st3p.rightQ, dAns = decShow(mAns);
         it.stem = mt("The coordinates of the points `" + n1 + "` and `" + n2 + "` are `" + ptStr(P1) + "` and `" + ptStr(P2) + "` respectively. " +
-          tfSentence(n1, n1i, spec.tf1, true).replace("the origin O", "O").replace(/\.$/, "") + ", where `O` is the origin. " + tfSentence(n2, n2i, spec.tf2, false)) +
+          tfSentence(n1, n1i, spec.tf1, true).replace("the origin `O`", "`O`").replace(/\.$/, "") + ", where `O` is the origin. " + tfSentence(n2, n2i, spec.tf2, false)) +
           "<span class=\"qpart\">" + mt("(a) Write down the coordinates of `" + n1i + "` and `" + n2i + "`.") + "</span>" +
           "<span class=\"qpart\">" + mt("(b) Find the slope of `" + n1i + n2i + "`.") + "</span>";
         it.answerText = "`" + n1i + " = " + ptStr(P1i) + "`, `" + n2i + " = " + ptStr(P2i) + "`, slope of `" + n1i + n2i + "` `= " + fracShow(mAns) + "`" + (dAns ? " (or `" + dAns + "`)" : "");
@@ -1017,11 +1033,11 @@
           [n2i, "=", "(" + ns(P2i.x.c.n) + ", " + HO + ns(P2i.y.c.n) + HC + ")"],
           { how: "(b) Find the slope of `" + n1i + n2i + "`:" },
           ["m_{" + n1i + n2i + "}", "=", st3p.fml],
-          ["", "=", fracShow(mAns) + (dAns ? " (or " + dAns + ")" : "")]
+          ["", "=", fracShow(mAns) + (dAns ? " = " + dAns : "")]
         ];
         check = [
-          "Type `(" + diffPair(P1i.y.c.n, P2i.y.c.n) + ") ÷ (" + diffPair(P1i.x.c.n, P2i.x.c.n) + ")`.",
-          "It gives `" + (dAns || fracInline(mAns)) + "` (same as `" + fracShow(mAns) + "`)."
+          "Type `(" + diffPair(P1i.y.c.n, P2i.y.c.n) + ") ÷ (" + diffPair(P1i.x.c.n, P2i.x.c.n) + ")` and press `=`.",
+          "It gives `" + (dAns || fracShow(mAns)) + "`" + (dAns ? ", the same as `" + fracShow(mAns) + "`." : ".")
         ];
         var rb22 = rotSvgBits(P1.x.c.n, P1.y.c.n, P1i.x.c.n, P1i.y.c.n, spec.tf1, 1);
         svgCfg = {
@@ -1079,135 +1095,38 @@
           { how: isPerp ? "Thus `" + n1 + n2 + " ⊥ " + n1i + n2i + "`." : "Thus `" + n1 + n2 + "` is not `⊥` to `" + n1i + n2i + "`." }
         ];
         check = [
-          "Multiply `" + fracInline(m1) + "` and `" + fracInline(m2) + "` on the calculator.",
-          "It gives `" + (decShow(prod) || fracInline(prod)) + "`" + (isPerp ? " (`= −1`, so `⊥`)." : " (`≠ −1`, so not `⊥`).")
+          "Type the two slopes multiplied:",
+          "`((" + diffPair(P1.y.c.n, P2.y.c.n) + ") ÷ (" + diffPair(P1.x.c.n, P2.x.c.n) + ")) × ((" + diffPair(P1i.y.c.n, P2i.y.c.n) + ") ÷ (" + diffPair(P1i.x.c.n, P2i.x.c.n) + "))`",
+          "Press `=`. It gives `" + fracShow(prod) + "`" + (isPerp
+            ? ", so `" + n1 + n2 + " ⊥ " + n1i + n2i + "`."
+            : ", not `−1`, so `" + n1 + n2 + "` is not `⊥` to `" + n1i + n2i + "`.")
         ];
-        if (spec.kind === "2014") {
-          faster = ["`270°` anticlockwise about `O` is the same as `90°` clockwise about `O`."];
-        } else if (isPerp && (spec.kind === "2017" || spec.kind === "Mock")) {
+        if (isPerp && (spec.kind === "2017" || spec.kind === "Mock")) {
           var sameNote = spec.kind === "2017"
             ? "`" + n2 + ptStr(P2) + "` lies on `y = −x`, so reflecting in the `x`-axis equals `90°` ACW rotation."
             : "`" + n2 + ptStr(P2) + "` lies on `y = x`, so reflecting in the `y`-axis equals `90°` ACW rotation.";
           faster = [sameNote, "Both points rotated `90°` ACW about `O`, so `" + n1 + n2 + " ⊥ " + n1i + n2i + "`."];
         }
-        var rbP = rotSvgBits(P1.x.c.n, P1.y.c.n, P1i.x.c.n, P1i.y.c.n, spec.tf1, undefined);
+        var rbP = rotSvgBits(P1.x.c.n, P1.y.c.n, P1i.x.c.n, P1i.y.c.n, spec.tf1, 1);
         var extraLeg = spec.tf2.type === "reflect"
-          ? { x1: P2.x.c.n, y1: P2.y.c.n, x2: P2i.x.c.n, y2: P2i.y.c.n, cls: spec.tf2.axis === "x" ? "leg-y dash" : "leg-x dash" }
-          : { x1: P2.x.c.n, y1: P2.y.c.n, x2: P2i.x.c.n, y2: P2i.y.c.n, cls: "leg-x dash", lcls: "lbl-x", lbl: "← " + spec.tf2.d, ldx: 0, ldy: -6 };
+          ? { x1: P2.x.c.n, y1: P2.y.c.n, x2: P2i.x.c.n, y2: P2i.y.c.n, cls: spec.tf2.axis === "x" ? "leg-y dash" : "leg-x dash", s: 2 }
+          : { x1: P2.x.c.n, y1: P2.y.c.n, x2: P2i.x.c.n, y2: P2i.y.c.n, cls: "leg-x dash", lcls: "lbl-x", lbl: "← " + spec.tf2.d, ldx: 0, ldy: -6, s: 2 };
         svgCfg = {
           pts: [
             { name: n1, x: P1.x.c.n, y: P1.y.c.n, lbl: fmtPtLbl(n1, P1.x.c.n, P1.y.c.n) },
             { name: n2, x: P2.x.c.n, y: P2.y.c.n, lbl: fmtPtLbl(n2, P2.x.c.n, P2.y.c.n) },
-            { name: n1i, x: P1i.x.c.n, y: P1i.y.c.n, lbl: fmtPtLbl(n1i, P1i.x.c.n, P1i.y.c.n), img: true },
-            { name: n2i, x: P2i.x.c.n, y: P2i.y.c.n, lbl: fmtPtLbl(n2i, P2i.x.c.n, P2i.y.c.n), img: true }
+            { name: n1i, x: P1i.x.c.n, y: P1i.y.c.n, lbl: fmtPtLbl(n1i, P1i.x.c.n, P1i.y.c.n), img: true, s: 1 },
+            { name: n2i, x: P2i.x.c.n, y: P2i.y.c.n, lbl: fmtPtLbl(n2i, P2i.x.c.n, P2i.y.c.n), img: true, s: 2 }
           ],
-          mirrors: spec.tf2.type === "reflect" ? [{ axis: spec.tf2.axis }] : [],
+          mirrors: spec.tf2.type === "reflect" ? [{ axis: spec.tf2.axis, s: 2 }] : [],
           segs: rbP.segs.concat([
-            { x1: P1.x.c.n, y1: P1.y.c.n, x2: P2.x.c.n, y2: P2.y.c.n, cls: "seg" },
-            { x1: P1i.x.c.n, y1: P1i.y.c.n, x2: P2i.x.c.n, y2: P2i.y.c.n, cls: "seg-img" }
+            { x1: P1.x.c.n, y1: P1.y.c.n, x2: P2.x.c.n, y2: P2.y.c.n, cls: "seg", s: 3 },
+            { x1: P1i.x.c.n, y1: P1i.y.c.n, x2: P2i.x.c.n, y2: P2i.y.c.n, cls: "seg-img", s: 3 }
           ]),
           legs: rbP.origLegs.concat(rbP.imgLegs).concat([extraLeg]),
           arcs: rbP.arcs
         };
       }
-    } else {
-      // chain: 2026P2, 2024P2, 2021P2, 2019P2
-      var cnm = spec.names, c0 = cnm[0], c1 = cnm[1], c2 = cnm[2];
-      var P0 = pt(spec.P[0], spec.P[1]);
-      var stepA = spec.tf1.type === "rotate"
-        ? makeRotStep(c0, c1, P0, spec.tf1, false)
-        : makeShiftStep(c0, c1, P0, spec.tf1);
-      var Pmid = stepA.rightPt;
-      var stepB = spec.tf2.type === "rotate"
-        ? makeRotStep(c1, c2, Pmid, spec.tf2, false)
-        : makeShiftStep(c1, c2, Pmid, spec.tf2);
-      var Pfin = stepB.rightPt;
-
-      var askX = spec.ask === "x";
-      var ansV = askX ? Pfin.x.c.n : Pfin.y.c.n, otherV = askX ? Pfin.y.c.n : Pfin.x.c.n;
-      var rightC = { ok: true, key: ns(ansV), v: ansV };
-      var wrC = [
-        { ok: false, key: ns(otherV), trap: "whichcoord" },
-        { ok: false, key: ns(-ansV), trap: "slopesign" },
-        { ok: false, key: ns(-otherV), trap: "whichcoord" }
-      ];
-      var optsC = optsFrom(rightC, wrC, function (a, b) { return a.key === b.key; });
-      var stepC = {
-        kind: "coord",
-        from: c2 + ptStr(Pfin),
-        to: ns(ansV),
-        soFar: (askX ? "x" : "y") + "-coordinate of " + c2 + " = " + ns(ansV),
-        hlFrom: c2 + ptHlStr(Pfin, askX ? H1 : null, askX ? null : HO),
-        hlTo: (askX ? H1 : HO) + ns(ansV) + HC,
-        hlOp: "→",
-        how: "Read the `" + spec.ask + "`-coordinate of `" + c2 + "`:",
-        move: "In `(x, y)`, the `" + (askX ? "first" : "second") + "` number is `" + spec.ask + "`.<br>So the `" + spec.ask + "`-coordinate of `" + c2 + "` is `" + ns(ansV) + "`.",
-        opts: optsC,
-        wrongs: wrC
-      };
-      steps = [stepA, stepB, stepC];
-      var s1Txt = spec.tf1.type === "reflect"
-        ? "`" + c0 + "` is reflected with respect to the `" + spec.tf1.axis + "`-axis to the point `" + c1 + "`."
-        : tfSentence(c0, "the point `" + c1 + "`", spec.tf1, false);
-      var lead = c0 === "Point"
-        ? "The point `" + ptStr(P0) + "` " + tfSentence("", "the point `" + c1 + "`", spec.tf1, false).replace(/^\s*is /, "is ")
-        : "The coordinates of the point `" + c0 + "` are `" + ptStr(P0) + "`. " + s1Txt;
-      var s2Txt = tfSentence(c1, "the point `" + c2 + "`", spec.tf2, false).replace(c1 + " is ", "`" + c1 + "` is then ");
-      it.stem = mt(lead + " " + s2Txt + " Find the `" + spec.ask + "`-coordinate of `" + c2 + "`.");
-      it.answerText = "`" + c1 + " = " + ptStr(Pmid) + "`, `" + c2 + " = " + ptStr(Pfin) + "`, `" + spec.ask + "`-coordinate `= " + ns(ansV) + "`";
-      rows = [
-        { t: "pt", id: "mid", label: "Coordinates of " + c1, prefix: c1 + " =", fields: ["x", "y"], ans: { xLin: Pmid.x, yLin: Pmid.y, wrongs: stepA.wrongs } },
-        { t: "pt", id: "fin", label: "Coordinates of " + c2, prefix: c2 + " =", fields: ["x", "y"], ans: { xLin: Pfin.x, yLin: Pfin.y, wrongs: stepB.wrongs } },
-        { t: "num", id: "ans", label: spec.ask + "-coordinate of " + c2, prefix: spec.ask + "-coord =", fields: ["v"], ans: { q: Q(ansV), wrongs: [{ q: Q(otherV), trap: "whichcoord" }, { q: Q(-ansV), trap: "slopesign" }] } }
-      ];
-      solEqs = [
-        { how: stepA.how },
-        [c1, "=", stepA.hlTo.replace(c1, "")],
-        { how: stepB.how },
-        [c2, "=", stepB.hlTo.replace(c2, "")],
-        { how: "Read the `" + spec.ask + "`-coordinate of `" + c2 + "`:" },
-        [spec.ask + "-coordinate of " + c2, "=", (askX ? H1 : HO) + ns(ansV) + HC]
-      ];
-      if ((spec.tf1.type === "rotate" && spec.tf1.deg === 270) || (spec.tf2.type === "rotate" && spec.tf2.deg === 270)) {
-        faster = ["`270°` anticlockwise about `O` is the same as `90°` clockwise about `O`."];
-      }
-      var segsCh = [], legsCh = [], arcsCh = [], mirCh = [];
-      function addTfSvg(Pfrom, Pto, tf, stIdx) {
-        if (tf.type === "rotate") {
-          var rb = rotSvgBits(Pfrom.x.c.n, Pfrom.y.c.n, Pto.x.c.n, Pto.y.c.n, tf, stIdx);
-          rb.origLegs.forEach(function (l) { l.s = stIdx === 1 ? undefined : stIdx - 1; legsCh.push(l); });
-          rb.imgLegs.forEach(function (l) { legsCh.push(l); });
-          rb.segs.forEach(function (s0) { segsCh.push(s0); });
-          rb.arcs.forEach(function (a0) { arcsCh.push(a0); });
-        } else if (tf.type === "shift") {
-          var isH = tf.dir === "left" || tf.dir === "right";
-          var arrow = tf.dir === "left" ? "← " + tf.d : tf.dir === "right" ? "→ " + tf.d : tf.dir === "up" ? "↑ " + tf.d : "↓ " + tf.d;
-          legsCh.push({ x1: Pfrom.x.c.n, y1: Pfrom.y.c.n, x2: Pto.x.c.n, y2: Pto.y.c.n, cls: isH ? "leg-x" : "leg-y", lcls: isH ? "lbl-x" : "lbl-y", lbl: arrow, ldx: isH ? 0 : 8, ldy: isH ? -7 : 4, s: stIdx });
-        } else {
-          mirCh.push({ axis: tf.axis, k: tf.k, s: stIdx });
-          var isHx = tf.axis !== "x";
-          if (tf.axis === "vline") {
-            var d1 = Math.abs(Pfrom.x.c.n - tf.k);
-            legsCh.push({ x1: Pfrom.x.c.n, y1: Pfrom.y.c.n, x2: tf.k, y2: Pfrom.y.c.n, cls: "leg-x", lcls: "lbl-x", lbl: String(d1), ldx: 0, ldy: -6, s: stIdx });
-            legsCh.push({ x1: tf.k, y1: Pfrom.y.c.n, x2: Pto.x.c.n, y2: Pto.y.c.n, cls: "leg-x dash", lcls: "lbl-x", lbl: String(d1), ldx: 0, ldy: -6, s: stIdx });
-          } else {
-            legsCh.push({ x1: Pfrom.x.c.n, y1: Pfrom.y.c.n, x2: Pto.x.c.n, y2: Pto.y.c.n, cls: isHx ? "leg-x dash" : "leg-y dash", s: stIdx });
-          }
-        }
-      }
-      addTfSvg(P0, Pmid, spec.tf1, 1);
-      addTfSvg(Pmid, Pfin, spec.tf2, 2);
-      svgCfg = {
-        pts: [
-          { name: c0, x: P0.x.c.n, y: P0.y.c.n, lbl: fmtPtLbl(c0, P0.x.c.n, P0.y.c.n) },
-          { name: c1, x: Pmid.x.c.n, y: Pmid.y.c.n, lbl: fmtPtLbl(c1, Pmid.x.c.n, Pmid.y.c.n), img: true, s: 1 },
-          { name: c2, x: Pfin.x.c.n, y: Pfin.y.c.n, lbl: fmtPtLbl(c2, Pfin.x.c.n, Pfin.y.c.n), img: true, s: 2 }
-        ],
-        mirrors: mirCh,
-        segs: segsCh,
-        legs: legsCh,
-        arcs: arcsCh
-      };
     }
 
     // Build static SVG (strip data-s so all layers are visible in worked solutions)
@@ -1299,28 +1218,7 @@
       if (!wantYes && eq(pr, Q(-1))) return null;
       return { kind: "Mock", P1: [x1, y1], P2: [x2, y2], names: ["P", "Q", "P'", "Q'"], tf1: { type: "rotate", dir: "acw", deg: 90 }, tf2: { type: "reflect", axis: "y" } };
     }
-    if (key === "2026P2") {
-      x1 = pickNonZero(-9, 9); y1 = pickNonZero(-9, 9); d = ri(2, 12);
-      var ux = x1 - d;
-      if (ux === 0 || Math.abs(ux) === Math.abs(y1) || Math.abs(ux) > 12) return null;
-      return { kind: "2026P2", P: [x1, y1], names: ["Point", "U", "V"], tf1: { type: "shift", dir: "left", d: d }, tf2: { type: "rotate", dir: "acw", deg: 270 }, ask: "y" };
-    }
-    if (key === "2024P2") {
-      x1 = pickNonZero(-10, 10); y1 = pickNonZero(-10, 10, [x1, -x1]);
-      k = pickNonZero(-6, 6, [-y1]);
-      var wx = 2 * k + y1;
-      if (wx === 0 || Math.abs(wx) === Math.abs(x1) || Math.abs(wx) > 15) return null;
-      return { kind: "2024P2", P: [x1, y1], names: ["U", "V", "W"], tf1: { type: "rotate", dir: "acw", deg: 90 }, tf2: { type: "reflect", axis: "vline", k: k }, ask: "x" };
-    }
-    if (key === "2021P2") {
-      x1 = pickNonZero(-12, 12); y1 = pickNonZero(-12, 12, [x1, -x1]);
-      return { kind: "2021P2", P: [x1, y1], names: ["P", "Q", "R"], tf1: { type: "reflect", axis: "y" }, tf2: { type: "rotate", dir: "cw", deg: 90 }, ask: "x" };
-    }
-    // 2019P2
-    x1 = pickNonZero(-9, 9); y1 = pickNonZero(-9, 9); d = ri(2, 12);
-    var bx = x1 + d;
-    if (bx === 0 || Math.abs(bx) === Math.abs(y1) || Math.abs(bx) > 12) return null;
-    return { kind: "2019P2", P: [x1, y1], names: ["A", "B", "C"], tf1: { type: "shift", dir: "right", d: d }, tf2: { type: "rotate", dir: "acw", deg: 90 }, ask: "y" };
+    return null;
   }
 
   var realCache = {};
@@ -1409,9 +1307,7 @@
     for (var n = 0; n < 80; n++) {
       var k = key && n < 40 ? key : pick(REAL_ORDER);
       var it = Math.random() < 0.35 ? real(k) : twin(k);
-      var cands = it.steps.filter(function (st) {
-        return st.kind !== "coord" && (!kind || st.kind === kind);
-      });
+      var cands = it.steps.filter(function (st) { return !kind || st.kind === kind; });
       if (!cands.length) continue;
       var st = pick(cands);
       return {
@@ -1422,7 +1318,7 @@
     throw new Error("no step of kind " + kind);
   }
 
-  /* ---------- Animated Demo (2022, 2025, 2024P2) ---------- */
+  /* ---------- Animated Demo (2022, 2025, 2014) ---------- */
   function demoSvg(it) {
     return coordSvg(it._demoSvgCfg, "Coordinate sketch for " + it.paper);
   }
@@ -1446,12 +1342,16 @@
         { on: 4, rows: [["B", "=", "(−2, −4)"], ["t", "=", "5"]], cap: "So `B = (−2, −4)` and `t = 5` (giving `C(−2, 1)`).<br>Type: find an unknown." }
       ];
     }
-    // 2024P2
+    // 2014 Q8 (and any four-step perpendicular question)
+    function soFarRow(st) { var i = st.soFar.indexOf(" = "); return [st.soFar.slice(0, i), "=", st.soFar.slice(i + 3)]; }
+    var both = [[s[0].hlFrom, "→", s[0].hlTo], [s[1].hlFrom, "→", s[1].hlTo]], imgs = [soFarRow(s[0]), soFarRow(s[1])], nmL = it.spec.names;
     return [
-      { on: 0, rows: [], cap: "Plot `U(" + H1 + "−3" + HC + ", " + HO + "−8" + HC + ")` with its legs from `O`." },
-      { on: 1, rows: [["U(" + H1 + "−3" + HC + ", " + HO + "−8" + HC + ")", "→", "V(" + HO + "8" + HC + ", " + H1 + "−3" + HC + ")"]], cap: s[0].move },
-      { on: 2, rows: [["U(" + H1 + "−3" + HC + ", " + HO + "−8" + HC + ")", "→", "V(" + HO + "8" + HC + ", " + H1 + "−3" + HC + ")"], ["V(" + H1 + "8" + HC + ", −3)", "→", "W(" + H1 + "−4" + HC + ", −3)"]], cap: s[1].move },
-      { on: 3, rows: [["V", "=", "(8, −3)"], ["W", "=", "(" + H1 + "−4" + HC + ", −3)"], ["x-coord", "=", H1 + "−4" + HC]], cap: s[2].move + "<br>Type: two transformations." }
+      { on: 0, rows: [], cap: "Sketch `" + s[0].from + "` and `" + s[1].from + "` with their legs from `O`." },
+      { on: 1, rows: both.slice(0, 1), cap: s[0].move },
+      { on: 2, rows: both, cap: s[1].move },
+      { on: 3, rows: imgs.concat([[s[2].hlFrom, "=", s[2].hlTo]]), cap: s[2].move },
+      { on: 3, rows: imgs.concat(s[2].soFarRows, [[s[3].hlFrom, "=", s[3].hlTo]]), cap: s[3].move },
+      { on: 3, rows: imgs.concat(s[2].soFarRows, s[3].soFarRows), cap: "So `" + s[0].soFar + "`, `" + s[1].soFar + "` and " + (s[3].isPerp ? "`" + nmL[0] + nmL[1] + " ⊥ " + nmL[2] + nmL[3] + "`" : "`" + nmL[0] + nmL[1] + "` is not `⊥` to `" + nmL[2] + nmL[3] + "`") + ".<br>Type: perpendicular / slope." }
     ];
   }
 
