@@ -24,7 +24,7 @@ window.HUB = {
     { sec: "p1a1", name: "Word problems", dir: "word-problems", key: "wp-trainer-v1", prefix: "wp-",
       way: "One equation per sentence, in word order" },
     { sec: "p1a1", name: "Ratios", dir: "ratios", key: "rat-trainer-v1", prefix: "rat-",
-      way: "Pairwise ratios, match by LCM, put in k" },
+      way: "Pairwise ratios, join a : b : c, put in k" },
     { sec: "p1a1", name: "Compound inequalities", dir: "inequalities", key: "ineq-trainer-v1", prefix: "ineq-",
       way: "Solve each, then join on one number line" },
     { sec: "p1a1", name: "Percentages", dir: "percentages", key: "pct-trainer-v2", prefix: "pct-",

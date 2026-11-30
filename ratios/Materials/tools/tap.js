@@ -18,8 +18,8 @@ const URL = "file://" + require("path").resolve(__dirname, "../site/index.html")
   ok("demo Next step by tap adds lines", (await p.locator(".s2e-lines .ieqs .l").count()) > n0);
   const bg = await p.evaluate(() => getComputedStyle(document.querySelector("[data-s2e=step]")).backgroundColor);
   ok("tapped button does not stay blue (" + bg + ")", bg === "rgb(255, 255, 255)");
-  await p.tap('[data-ex="2016"]'); await p.waitForTimeout(200);
-  ok("demo switch to 2 unknowns", (await p.getAttribute('[data-ex="2016"]', "aria-pressed")) === "true");
+  await p.tap('[data-ex="2023"]'); await p.waitForTimeout(200);
+  ok("demo switch to all three letters", (await p.getAttribute('[data-ex="2023"]', "aria-pressed")) === "true");
   await p.tap("[data-s2e=hide]");
   ok("demo folds", await p.evaluate(() => document.querySelector(".s2e-body").hidden));
   await p.tap("[data-s2e=show]");
