@@ -56,6 +56,11 @@ Shared conventions for HKDSE Mathematics (Compulsory Part) topic trainers and th
 - **No short sentence broken onto two lines (owner rule, 2026-11-29)**:
   - Across MacBook (`1440×900`, `1280×800`) and iPad (`1180×820`, `820×1180`, `744×1133`) viewports, no visible text segment of **≤75 characters** in a trainer (or **≤100 characters** on the hub) may wrap onto 2+ lines (`tools/wrapprobe.js`), and there must be **zero** sideways page overflow or box math spill (`scrollWidth > clientWidth + 1`).
   - Put each instruction, tip, start line, and worked-solution sentence on its own line (`lines()` / `<br>`); keep DSE question text faithful to paper wording.
+- **Highlights over fractions (owner rule, 2026-11-30)**: a highlight must shade the whole of every stacked fraction inside it, top and bottom. The owner has had to point this out on every new trainer, so test it before any review.
+  - Why it breaks: a shaded inline span (`.sv`, `.hp.on`, `.hlv`, `mark`, …) paints only its own line. A fraction (`.fr`, `inline-flex`) is taller than the line, so its top and bottom stick out unshaded.
+  - The fix (copy it into every trainer's CSS): `.fr { background: var(--hlc, none); box-shadow: 0 0 0 .1em var(--hlc, transparent); }`, and every highlight class sets its colour in `--hlc` as well as in `background`, e.g. `.sv { --hlc: var(--hl); } .sv.c1 { --hlc: var(--hl1); }`. Long highlights still wrap. A short, maths-only highlight may also become one box with `.sv:has(.fr) { display: inline-block; }` (never on text that has to wrap).
+  - Open and close every highlight marker on the same side of a fraction (both outside `[[…]]`, or both inside its top or its bottom), so the fraction markup never breaks.
+  - Check: `node tools/fraction-highlights.js <trainer folder>` (works before the trainer is on the hub); it also runs as part 7 of `tools/test.js`.
 - **Readability, Contrast & Touch**:
   - Body text ≥ `15.5px` (base `18px`), WCAG AA contrast (`≥4.5:1` normal text, `≥3:1` large/bold text).
   - Every interactive link, button, `<summary>`, tray key, and input box must be **≥44×44 px** on touch devices.
@@ -78,7 +83,7 @@ Shared conventions for HKDSE Mathematics (Compulsory Part) topic trainers and th
 
 Run these checks before finalizing changes:
 1. **Per-trainer math**: `node <dir>/Materials/tools/check_core.js 2000` (must pass all real DSE questions and 2,000 twins/form).
-2. **Per-trainer browser checks**: `node <dir>/Materials/tools/audit.js /tmp/audit-shots`, `node <dir>/Materials/tools/tap.js`, `node <dir>/Materials/tools/wraps.js` (if present), and `node <dir>/Materials/tools/more-tests/*.js`.
+2. **Per-trainer browser checks**: `node <dir>/Materials/tools/audit.js /tmp/audit-shots`, `node <dir>/Materials/tools/tap.js`, `node <dir>/Materials/tools/wraps.js` (if present), `node <dir>/Materials/tools/more-tests/*.js`, and `node tools/fraction-highlights.js <dir>` (every highlight covers its fractions; required before a new trainer goes to review).
 3. **Assemble & offline manifest**: `node tools/assemble.js .` (verify clean `sw.js` hash and no unexpected diffs).
 4. **Full hub & cross-browser suite**: `node tools/test.js . --both` (Chromium + WebKit/Safari engine across MacBook & iPad sizes).
 5. **Real device check**: Before releasing major Safari/PWA changes, spot-check on a physical Mac Safari Dock app and iPad Home Screen app.
