@@ -547,11 +547,18 @@
     });
     return rows;
   }
+  function oneGroup(s) {   // "(…)" with its opening bracket closed only by the last character
+    if (s.charAt(0) !== "(") return false;
+    for (var i = 0, d = 0; i < s.length; i++) { if (s[i] === "(") d++; else if (s[i] === ")") { d--; if (d === 0 && i < s.length - 1) return false; } }
+    return true;
+  }
   function calcStr(e, x) {
     return sumStr(e).replace(new RegExp(x, "g"), "X").replace(/\[\[([^\]]+)\]\]/g, function (all, inner) {
       var k = inner.lastIndexOf("/"), top = inner.slice(0, k), bot = inner.slice(k + 1);
       var tWrap = /\s[+−]\s/.test(top) ? "(" + top + ")" : top;
-      var bWrap = bot.charAt(0) === "(" || !/\s[+−]\s/.test(bot) ? bot : "(" + bot + ")";
+      // bracket the whole bottom unless it is a plain number or one bracket: on two-line calculators
+      // (fx-50FH II, fx-3650P II) "13 ÷ (3X − 4)(6X + 5)" is worked left to right as (13 ÷ (3X − 4)) × (6X + 5)
+      var bWrap = /^\d+$/.test(bot) || oneGroup(bot) ? bot : "(" + bot + ")";
       return tWrap + " ÷ " + bWrap;
     });
   }

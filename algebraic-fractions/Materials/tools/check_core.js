@@ -47,6 +47,8 @@ function checkItem(it, tag) {
   var all = JSON.stringify([it.stem, it.solution, it.check, it.other, it.steps.map(function (s) { return s.opts.map(function (o) { return o.html; }); })]);
   ok(!/undefined|NaN|null\b|Infinity|\[object/.test(all.replace(/"trap":null/g, "")), tag + " no undefined/NaN");
   ok(it.check && it.check.length === 3, tag + " has 3-line CALC check");
+  // two-line calculators work "a ÷ (b)(c)" left to right, so the whole bottom must sit in one bracket
+  ok(!/÷\s*\([^()]*\)\s*\(/.test(it.check.join(" ")), tag + " CALC lines bracket the whole bottom");
   var frs = C.demoFrames(it);
   ok(frs.length === 5 && frs.every(function (f) { return f.rows.length >= 1 && !!f.cap; }), tag + " demo frames valid");
 }
