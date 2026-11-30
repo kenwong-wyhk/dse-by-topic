@@ -101,8 +101,11 @@ function second(key, it, tag) {
   }
 }
 function checkSteps(it, tag) {
+  var marks = {}; (it.stem.match(/data-h=\"([^"]+)\"/g) || []).forEach(function (m) { marks[m.slice(8, -1)] = 1; });
   it.steps.forEach(function (st, i) {
     if (st.opts.length !== 4) fail(tag + " step " + i + " has " + st.opts.length + " choices");
+    // every piece a step shades must be in the question (a pie's sectors are s0, s1, ...; a table's columns c0, c1, ...)
+    st.hl.forEach(function (h) { if (!marks[h]) fail(tag + " step " + i + " shades " + h + ", which is not in the question"); });
     if (!st.opts[0].ok || st.opts.slice(1).some(function (o) { return o.ok; })) fail(tag + " step " + i + ": not exactly one right choice");
     var h = st.opts.map(function (o) { return C.plain(o.html); });
     if (h.some(function (x, j) { return h.indexOf(x) !== j; })) fail(tag + " step " + i + ": two choices look the same: " + h.join(" | "));

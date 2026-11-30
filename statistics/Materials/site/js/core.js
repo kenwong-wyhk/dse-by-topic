@@ -404,7 +404,7 @@
   }
   function pMode(Q, D, o) {
     var mx = Math.max.apply(null, D.fq), i = D.modes[0];
-    ask(Q, { kind: "mode", part: o.part, hl: ["c" + i], prompt: "What is the mode?", right: D.mode,
+    ask(Q, { kind: "mode", part: o.part, hl: o.hl ? o.hl(i) : ["c" + i], prompt: "What is the mode?", right: D.mode,
       cands: [{ v: F(mx), trap: "modefreq" }, { v: D.xsF[D.xsF.length - 1], trap: "modelarge" }, { v: D.median, trap: "mixmeasure" }, { v: D.mean, trap: "mixmeasure" }],
       move: "The mode is the value with the highest " + (o.angles ? "angle" : "frequency") + ".<br>The highest is `" + mx + (o.angles ? "°" : "") + "`, for `" + fs(D.mode) + "`.",
       so: "Mode", row: "Mode", ans: "The mode" });
@@ -592,11 +592,13 @@
     Q.rows[Q.rows.length - 1].unit = "°";
     Q.sol.push({ how: "The frequency table: use the angles. The right-angle mark is 90°." });
     Q.sol.push({ eqs: [["The angle for " + mh(xs[2]), "=", mh("360° − 90° − " + A[0] + "° − " + A[1] + "°")], ["", "=", mh(A[2] + "°")]] });
-    Q.sol.push({ part: "(a)" }); pMode(Q, D, { part: 0, angles: true });
-    Q.sol.push({ part: "(b)" }); pMean(Q, D, { part: 1, angles: true });
+    // the sectors: s0 is the last value (the right angle), s1 to s3 the first three values
+    var SEC = function (i) { return "s" + ((i + 1) % 4); }, ALL = ["s0", "s1", "s2", "s3"];
+    Q.sol.push({ part: "(a)" }); pMode(Q, D, { part: 0, angles: true, hl: function (i) { return [SEC(i)]; } });
+    Q.sol.push({ part: "(b)" }); pMean(Q, D, { part: 1, angles: true, hl: ALL });
     Q.sol.push({ part: "(c)" });
     var ev = A[2] + 90, bd = A[1] + A[2] + 90, pr = F(ev, 360);
-    ask(Q, { kind: "prob", part: 2, hl: ["e", "s2", "s0"], prompt: "What is the probability?", acc: "prob", right: pr,
+    ask(Q, { kind: "prob", part: 2, hl: ["e", SEC(2), SEC(3)], prompt: "What is the probability?", acc: "prob", right: pr,
       cands: [{ v: F(bd, 360), trap: "boundary" }, { v: F(A[0] + A[1], 360), trap: "complement" }, { v: F(2, 4), trap: "countvalues" }],
       move: "Probability = angle ÷ 360°.<br>More than `" + xs[1] + "`: the sectors for `" + xs[2] + "` and `" + xs[3] + "`.<br>`{" + A[2] + " + 90|360} = " + fp(pr) + "`",
       so: "Probability", row: "Probability", ans: "The probability" });
@@ -727,7 +729,7 @@
       move: "Cumulative frequency = the one before + this frequency.<br>`x = " + C[0] + " + " + f[1] + " = " + C[1] + "`" });
     Q.sol.push({ part: "(b)" });
     Q.sol.push({ how: "`a = " + C[0] + "`, the first cumulative frequency. `y = " + N + " − " + f[3] + " = " + C[2] + "`." });
-    cumStep(Q, { part: 1, L: "b", v: f[2], hl: ["q1", "q2", "q3", "r3"], work: C[2] + " − " + C[1],
+    cumStep(Q, { part: 1, L: "b", v: f[2], hl: ["q1", "q2", "q3", "r3", "r2"], work: C[2] + " − " + C[1],
       cands: [{ v: F(C[2]), trap: "cfisf" }, { v: F(N - f[1] - f[3]), trap: "column" }, { v: F(C[2] - C[0]), trap: "cfrow" }],
       move: "`y = " + N + " − " + f[3] + " = " + C[2] + "`.<br>`b = y − x = " + C[2] + " − " + C[1] + " = " + f[2] + "`" });
     var lowD = Dist(lo, f), upD = Dist(lo.map(function (l) { return l + 4; }), f);
