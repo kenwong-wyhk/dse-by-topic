@@ -1,7 +1,7 @@
 /* Offline copy of the whole site: the hub and every trainer. Built by tools/assemble.js from tools/sw.template.js;
    VERSION changes whenever one of the files changes. A new version waits until the hub's Reload button
    (message "skip") or until every page of the site is closed, so nothing changes in the middle of a question. */
-var VERSION = "48416a1989";
+var VERSION = "59d2b8949b";
 var FILES = [
  "index.html",
  "hub/topics.js",
@@ -70,7 +70,13 @@ var FILES = [
  "coordinates/Materials/site/js/app.js",
  "coordinates/Materials/site/js/core.js",
  "coordinates/Materials/site/js/demo.js",
- "coordinates/Materials/site/index.html"
+ "coordinates/Materials/site/index.html",
+ "statistics/index.html",
+ "statistics/Materials/site/css/fonts.css",
+ "statistics/Materials/site/js/app.js",
+ "statistics/Materials/site/js/core.js",
+ "statistics/Materials/site/js/demo.js",
+ "statistics/Materials/site/index.html"
 ];
 var CACHE = "dse-by-topic-" + VERSION;
 
