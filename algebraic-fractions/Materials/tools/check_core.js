@@ -1,4 +1,4 @@
-// Checks js/core.js: all 10 real HKDSE questions match HKEAA answers and steps, and N twins per form (default 2000) are exact.
+// Checks js/core.js: all 5 real HKDSE Paper 1 questions match HKEAA answers and steps, and N twins per form (default 2000) are exact.
 // Run: node tools/check_core.js [N]
 var C = require("../site/js/core.js");
 var fails = 0, checks = 0;

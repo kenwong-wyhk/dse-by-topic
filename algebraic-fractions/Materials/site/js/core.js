@@ -461,60 +461,40 @@
     return spec.a1 === 1 || spec.a2 === 1 ? "one" : "minus";
   }
 
-  /* ---------- The 10 real HKDSE questions ---------- */
+  /* ---------- The 5 real HKDSE Paper 1 questions ---------- */
   function vx(p, qv) { return { order: "vx", p: p, q: qv }; }
   function cv(qv, p) { return { order: "cv", p: p, q: qv }; }
 
   var FORMS = {
-    "2026": { paper: "2026 P2 Q1", spec: { a1: 1, d1: vx(1, 2), op: "+", a2: 3, d2: vx(5, -6), x: "k" } },
     "2025": { paper: "2025 Q2",    spec: { a1: 1, d1: vx(3, -4), op: "−", a2: 2, d2: vx(6, 5), x: "d" } },
     "2024": { paper: "2024 Q1",    spec: { a1: 2, d1: vx(4, -7), op: "−", a2: 3, d2: vx(6, -5), x: "h" } },
-    "2023": { paper: "2023 P2 Q2", spec: { a1: 2, d1: cv(5, -4), op: "−", a2: 1, d2: cv(5, 4), x: "x" } },
     "2022": { paper: "2022 Q3",    spec: { a1: 3, d1: vx(1, -9), op: "+", a2: 2, d2: vx(5, 6), x: "k" } },
-    "2021": { paper: "2021 P2 Q4", spec: { a1: 6, d1: vx(1, -6), op: "−", a2: 7, d2: vx(1, -7), x: "n" } },
-    "2020": { paper: "2020 P2 Q3", spec: { a1: 5, d1: vx(4, 3),  op: "−", a2: 2, d2: vx(4, -3), x: "k" } },
     "2019": { paper: "2019 Q2",    spec: { a1: 3, d1: vx(7, -6), op: "−", a2: 2, d2: vx(5, -4), x: "x" } },
-    "2018": { paper: "2018 P2 Q4", spec: { a1: 1, d1: vx(3, 7),  op: "−", a2: 1, d2: vx(3, -7), x: "x" } },
     "2016": { paper: "2016 Q3",    spec: { a1: 2, d1: vx(4, -5), op: "+", a2: 3, d2: cv(1, -6), x: "x" } }
   };
 
   var PAPER_L1 = {
-    "2026": "[[(5k − 6) + 3(k + 2)/(k + 2)(5k − 6)]]",
     "2025": "[[(6d + 5) − 2(3d − 4)/(3d − 4)(6d + 5)]]",
     "2024": "[[2(6h − 5) − 3(4h − 7)/(4h − 7)(6h − 5)]]",
-    "2023": "[[2(5 + 4x) − (5 − 4x)/(5 − 4x)(5 + 4x)]]",
     "2022": "[[3(5k + 6) + 2(k − 9)/(k − 9)(5k + 6)]]",
-    "2021": "[[6(n − 7) − 7(n − 6)/(n − 6)(n − 7)]]",
-    "2020": "[[5(4k − 3) − 2(4k + 3)/(4k + 3)(4k − 3)]]",
     "2019": "[[3(5x − 4) − 2(7x − 6)/(7x − 6)(5x − 4)]]",
-    "2018": "[[(3x − 7) − (3x + 7)/(3x + 7)(3x − 7)]]",
     "2016": "[[2(1 − 6x) + 3(4x − 5)/(4x − 5)(1 − 6x)]]"
   };
   var PAPER_L2 = {
-    "2026": "[[5k − 6 + 3k + 6/(k + 2)(5k − 6)]]",
     "2025": "[[6d + 5 − 6d + 8/(3d − 4)(6d + 5)]]",
     "2024": "[[12h − 10 − 12h + 21/(4h − 7)(6h − 5)]]",
-    "2023": "[[10 + 8x − 5 + 4x/(5 − 4x)(5 + 4x)]]",
     "2022": "[[15k + 18 + 2k − 18/(k − 9)(5k + 6)]]",
-    "2021": "[[6n − 42 − 7n + 42/(n − 6)(n − 7)]]",
-    "2020": "[[20k − 15 − 8k − 6/(4k + 3)(4k − 3)]]",
     "2019": "[[15x − 12 − 14x + 12/(7x − 6)(5x − 4)]]",
-    "2018": "[[3x − 7 − 3x − 7/(3x + 7)(3x − 7)]]",
     "2016": "[[2 − 12x + 12x − 15/(4x − 5)(1 − 6x)]]"
   };
   var KEYS = {
-    "2026": ["8k", "(k + 2)(5k − 6)"],
     "2025": ["13", "(3d − 4)(6d + 5)"],
     "2024": ["11", "(4h − 7)(6h − 5)"],
-    "2023": ["12x + 5", "(5 − 4x)(5 + 4x)"],
     "2022": ["17k", "(k − 9)(5k + 6)"],
-    "2021": ["−n", "(n − 6)(n − 7)"],
-    "2020": ["12k − 21", "(4k + 3)(4k − 3)"],
     "2019": ["x", "(7x − 6)(5x − 4)"],
-    "2018": ["−14", "(3x + 7)(3x − 7)"],
     "2016": ["−13", "(4x − 5)(1 − 6x)"]
   };
-  var REAL_ORDER = ["2026", "2025", "2024", "2023", "2022", "2021", "2020", "2019", "2018", "2016"];
+  var REAL_ORDER = ["2025", "2024", "2022", "2019", "2016"];
 
   /* ---------- Building options, calculator check, other forms & solution ---------- */
   function optsFor(right, wrongs, it) {
@@ -584,15 +564,7 @@
       var flipped = SUM([T(1, [FR(flipTop, flipBot)])]);
       out.push("Every term on top is negative.<br>You can flip the top and one bottom: `" + sumStr(flipped) + "`.");
     }
-    if (isConjugate(spec.d1, spec.d2)) {
-      var botExp = polyExpr(it.botPoly);
-      var topUse = allNeg ? polyExpr(tidyOrder(pNeg(topP))) : it.ansTopExpr;
-      var botUse = allNeg ? polyExpr(pNeg(it.botPoly).map(function (m) { return m; })) : botExp;
-      if (allNeg) botUse = polyExpr(tidyOrder(pNeg(it.botPoly)));
-      var sqForm = SUM([T(1, [FR(topUse, botUse)])]);
-      out.push("Two conjugate brackets `(a + b)(a − b)` multiply out to `a² − b²`.<br>Paper 2 often writes `" + sumStr(sqForm) + "`.");
-    }
-    if (out.length) out.unshift("Keeping `" + sumStr(it.botExpr) + "` in brackets already gets full marks.");
+    if (out.length) out.unshift("The answer above already gets full marks.");
     return out;
   }
 
@@ -648,11 +620,6 @@
   }
   function twinSpec(key) {
     var x = pick(LETTERS), p1, q1, p2, q2, a1, a2, t;
-    if (key === "2026") {
-      a1 = 1; a2 = ri(2, 6); q1 = ri(2, 9); p2 = ri(2, 8); q2 = -a2 * q1;
-      if (gcd(p2, q2) !== 1 || Math.abs(q2) > 25) return null;
-      return { a1: a1, d1: vx(1, q1), op: "+", a2: a2, d2: vx(p2, q2), x: x };
-    }
     if (key === "2025") {
       a1 = 1; a2 = ri(2, 5); p1 = ri(2, 6); p2 = a2 * p1; q1 = -ri(1, 9); q2 = ri(1, 9);
       if (gcd(p1, q1) !== 1 || gcd(p2, q2) !== 1 || p2 > 18) return null;
@@ -665,26 +632,11 @@
       if (gcd(p1, q1) !== 1 || gcd(p2, q2) !== 1) return null;
       return { a1: a1, d1: vx(p1, q1), op: "−", a2: a2, d2: vx(p2, q2), x: x };
     }
-    if (key === "2023") {
-      a1 = ri(2, 6); a2 = 1; p1 = ri(2, 7); q1 = ri(2, 9);
-      if (gcd(p1, q1) !== 1) return null;
-      return { a1: a1, d1: cv(q1, -p1), op: "−", a2: a2, d2: cv(q1, p1), x: x };
-    }
     if (key === "2022") {
       a1 = ri(2, 5); a2 = pickTwo(2, 5, a1); p2 = ri(2, 7); t = ri(2, 6);
       q1 = -a1 * t; q2 = a2 * t;
       if (gcd(p2, q2) !== 1 || Math.abs(q1) > 20 || q2 > 20) return null;
       return { a1: a1, d1: vx(1, q1), op: "+", a2: a2, d2: vx(p2, q2), x: x };
-    }
-    if (key === "2021") {
-      a1 = ri(2, 9); a2 = a1 + pick([1, 1, 2]); t = ri(1, 2); q1 = -a1 * t; q2 = -a2 * t;
-      if (Math.abs(q2) > 16) return null;
-      return { a1: a1, d1: vx(1, q1), op: "−", a2: a2, d2: vx(1, q2), x: x };
-    }
-    if (key === "2020") {
-      a1 = ri(3, 8); a2 = ri(2, a1 - 1); p1 = ri(2, 7); q1 = ri(1, 7);
-      if (gcd(p1, q1) !== 1) return null;
-      return { a1: a1, d1: vx(p1, q1), op: "−", a2: a2, d2: vx(p1, -q1), x: x };
     }
     if (key === "2019") {
       a1 = ri(2, 6); a2 = pickTwo(2, 6, a1); p1 = ri(2, 9); p2 = ri(2, 9);
@@ -692,11 +644,6 @@
       t = ri(1, 4); q1 = -a1 * t; q2 = -a2 * t;
       if (gcd(p1, q1) !== 1 || gcd(p2, q2) !== 1) return null;
       return { a1: a1, d1: vx(p1, q1), op: "−", a2: a2, d2: vx(p2, q2), x: x };
-    }
-    if (key === "2018") {
-      p1 = ri(2, 9); q1 = ri(2, 11);
-      if (gcd(p1, q1) !== 1) return null;
-      return { a1: 1, d1: vx(p1, q1), op: "−", a2: 1, d2: vx(p1, -q1), x: x };
     }
     // 2016
     a1 = ri(2, 5); a2 = pickTwo(2, 6, a1); t = ri(1, 2); p1 = a1 * t; p2 = a2 * t;
