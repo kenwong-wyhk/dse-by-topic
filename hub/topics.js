@@ -36,6 +36,8 @@ window.HUB = {
     { sec: "p1a2", name: "Variation" },
     { sec: "p1a2", name: "Statistics", dir: "statistics-a2", key: "stat2-trainer-v1", prefix: "stat2-",
       way: "Count N, then write each condition as maths" },
+    { sec: "p1a2", name: "Lines, circles and locus" },
+    { sec: "p1a2", name: "Polynomials" },
     { sec: "p1a2", name: "Mensuration" },
     { sec: "p1b", name: "Probability" }
   ]
