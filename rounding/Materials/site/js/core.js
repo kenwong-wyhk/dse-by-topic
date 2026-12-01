@@ -105,7 +105,7 @@
     dir:     { name: "Rounding the wrong way", tip: "Round down keeps the last digit. Round up adds `1` to it. Round off adds `1` only if the next digit is `5` or more." },
     chain:   { name: "Rounding one digit at a time", tip: "Look only at the first digit after the cut. `534.7698` to `2` significant figures is `530`, not `540`." },
     zeros:   { name: "Leaving out the zeros", tip: "Cut digits before the decimal point become `0`. `534.7698` rounded up to the nearest hundred is `600`, not `6`." },
-    whole:   { name: "Using the whole scale interval", tip: "Max. abs. error = half the scale interval. To the nearest `10` mL, it is `5` mL." },
+    whole:   { name: "Using the whole scale interval", tip: "Maximum absolute error = half the scale interval. To the nearest `10` mL, it is `5` mL." },
     half:    { name: "Halving the wrong scale interval", tip: "Halve the scale interval in the question. To the nearest `10` mL, the error is `10 ÷ 2 = 5` mL." },
     greatest:{ name: "Adding the error", tip: "The least possible value is the measured value minus the error: `200 − 5 = 195` mL." },
     once:    { name: "Subtracting the error only once", tip: "Every item can be less by the error. `120` bottles can be less by `120 × 5` mL." },
@@ -125,7 +125,7 @@
   var STEP_ORDER = ["cut", "round", "error", "least", "total", "limit", "great", "lower", "decide"];
   var START = {
     round: ["Find the last digit you keep and cut after it.", "Round down keeps it. Round up adds 1 to it.", "Round off adds 1 if the next digit is 5 or more.", "Cut digits before the decimal point become 0."],
-    err: ["Max. abs. error = half the scale interval.", "Least possible total = number × (measured value − error).", "Least total ≥ claim's upper limit: the claim is wrong.", "Below it: find the upper limit of the total.", "Total's upper limit must be > claim's lower limit."]
+    err: ["Maximum absolute error = half the scale interval.", "Least possible total = number × (measured value − error).", "Least total ≥ claim's upper limit: the claim is wrong.", "Below it: find the upper limit of the total.", "Total's upper limit must be > claim's lower limit."]
   };
 
   /* ---------- The 6 question forms (the paper's own numbers) ---------- */

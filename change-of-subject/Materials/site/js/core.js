@@ -881,7 +881,7 @@
   function rowsSpec(it) {
     // two subject terms: one row before they become one term and one after (owner, 2026-11-29)
     var s = it.s, r = [{ t: "first", label: it.hasFrac ? "Clear the fractions" : "Expand the brackets" }];
-    if (it.family === "one") r.push({ t: "one", label: "Put the `" + s + "` term on the left" });
+    if (it.family === "one") r.push({ t: "one", label: "Put the `" + s + "` term on one side" });
     else r.push({ t: "col", label: "Collect the `" + s + "` terms on the left" },
       { t: "one", label: it.family === "let" ? "Factorize `" + s + "` out as a common factor" : "Combine the coefficients of `" + s + "`" });
     r.push({ t: "ans", label: "Answer" });

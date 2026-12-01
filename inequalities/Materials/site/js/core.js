@@ -303,8 +303,8 @@
 
   /* ---------- Wrong moves (names used on My progress; tips shown only there) ---------- */
   var TRAPS = {
-    noflip:  { name: "Not reversing the inequality sign", tip: "Reverse the inequality sign when you divide by a negative. `−10x > −48` gives `x < 4.8`." },
-    flip:    { name: "Reversing the inequality sign wrongly", tip: "Reverse the inequality sign only if you divide by a negative. `4x < −17` gives `x < −4.25`: the sign stays, even though −17 is negative." },
+    noflip:  { name: "Not reversing the inequality sign", tip: "Reverse the inequality sign when you multiply or divide by a negative. `−10x > −48` gives `x < 4.8`." },
+    flip:    { name: "Reversing the inequality sign wrongly", tip: "Reverse the inequality sign only if you multiply or divide by a negative. `4x < −17` gives `x < −4.25`: the sign stays, even though −17 is negative." },
     frac:    { name: "Multiplying only the fraction", tip: "Multiply every term on both sides by the denominator. `(5x + 7) ÷ 4 − 1 < 2x` gives `5x + 7 − 4 < 8x`." },
     bracket: { name: "Expanding a bracket wrongly", tip: "Multiply every term in the bracket, with its sign. `−2(3x + 2) = −6x − 4` and `2(x − 3) = 2x − 6`." },
     move:    { name: "Moving a number without changing its sign", tip: "A term changes sign when it moves to the other side. `4x + 6 > 14x − 42` gives `4x − 14x > −42 − 6`." },

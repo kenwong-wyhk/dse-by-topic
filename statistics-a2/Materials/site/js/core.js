@@ -1079,7 +1079,7 @@
     Q.sol.push({ part: "(b)" });
     ask(Q, { kind: "change", part: 1, hl: ["g2"], prompt: "What is the total number of calculators of the two students?", right: F(2 * M),
       cands: [{ v: F(M), trap: "meansum" }, { v: F((N - 2) * M), trap: "newvalue" }, { v: F(N * M), trap: "wholesum" }],
-      move: "Old sum: `" + N + " × " + M + " = " + N * M + "`. New sum: `" + (N - 2) + " × " + M + " = " + (N - 2) * M + "`.<br>The two own `" + N * M + " − " + (N - 2) * M + " = " + 2 * M + "` calculators.", so: "The two own", row: "Total calculators of the two students" });
+      move: "Old sum: `" + N + " × " + M + " = " + N * M + "`. New sum: `" + (N - 2) + " × " + M + " = " + (N - 2) * M + "`.<br>The two own `" + N * M + " − " + (N - 2) * M + " = " + 2 * M + "` calculators.", so: "The two own", row: "Calculators owned by the two students" });
     var ok = [[2, 2], [1, 3]].filter(function (p) { return fq[p[0] - 1] >= (p[0] === p[1] ? 2 : 1) && fq[p[1] - 1] >= 1; });
     function pr(p) { return p[0] === p[1] ? "two owning `" + p[0] + "` each" : "one owning `" + p[0] + "` and one owning `" + p[1] + "`"; }
     choose(Q, { kind: "cases", part: 1, hl: ["g2"], prompt: "Which two students can withdraw?", right: mt(cap(listJoin(ok.map(pr), "or")) + "."),

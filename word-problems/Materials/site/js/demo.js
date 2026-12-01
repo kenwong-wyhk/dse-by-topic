@@ -72,7 +72,7 @@
   function setMode(d) {
     mode = d; stop(); k = 0;
     chgWord.hidden = d === "plain"; if (brk) brk.hidden = d === "plain";   // the change clause sits on its own row
-    letLine.innerHTML = "Let " + B + " and " + G + " be the boy’s and girl’s" + (d === "plain" ? "" : " original") + " numbers of stickers.";   // one line; includes "numbers of stickers" (HKEAA)
+    letLine.innerHTML = "Let " + B + " and " + G + " be the boy’s and girl’s" + (d === "plain" ? "" : " original") + " numbers of stickers.";   // one line; "original", not "before the change" (owner)
     root.querySelectorAll("[data-mode]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-mode") === d)); });
     render();
   }

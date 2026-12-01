@@ -1103,8 +1103,8 @@
         ];
         if (isPerp && (spec.kind === "2017" || spec.kind === "Mock")) {
           var sameNote = spec.kind === "2017"
-            ? "`" + n2 + ptStr(P2) + "` lies on `y = −x`. This reflection is a `90°` anticlockwise rotation."
-            : "`" + n2 + ptStr(P2) + "` lies on `y = x`. This reflection is a `90°` anticlockwise rotation.";
+            ? "`" + n2 + ptStr(P2) + "` lies on `y = −x`. Reflecting it in the `x`-axis gives the same point as a `90°` anticlockwise rotation."
+            : "`" + n2 + ptStr(P2) + "` lies on `y = x`. Reflecting it in the `y`-axis gives the same point as a `90°` anticlockwise rotation.";
           faster = [sameNote, "Both points rotated `90°` anticlockwise about `O`. So `" + n1 + n2 + "` is perpendicular to `" + n1i + n2i + "`."];
         }
         var rbP = rotSvgBits(P1.x.c.n, P1.y.c.n, P1i.x.c.n, P1i.y.c.n, spec.tf1, 1);

@@ -372,7 +372,7 @@
       var cls = c === "" ? "" : j < +c ? " kept" : j === +c ? " kept last" : " cutd";
       out += "<button type=\"button\" class=\"dg" + cls + "\" data-act=\"cut\" data-k=\"" + k + "\" data-j=\"" + j + "\" aria-label=\"digit " + ch + (j === +c && c !== "" ? ", the last digit kept" : "") + "\"" + (lock(it) ? " disabled" : "") + ">" + ch + "</button>";
     }
-    return "<span class=\"strip m" + (on ? " on" : "") + "\" role=\"group\" aria-label=\"Tap the last digit you keep\">" + out + "</span>";
+    return "<span class=\"strip m" + (on ? " on" : "") + "\" role=\"group\" aria-label=\"" + (COARSE ? "Tap" : "Click") + " the last digit you keep\">" + out + "</span>";
   }
   function verdictHtml(it, k) {
     var r = it.rows[k], v = it.fs[k].v, on = isActive(it, k, "v");
@@ -420,7 +420,7 @@
     drill.innerHTML = focusBar("fill") +
       "<div class=\"qmeta\">" + tagHtml(it) + timerHtml() + "</div>" +
       "<div class=\"stem\">" + it.stem + "</div>" +
-      "<p class=\"prompt\">" + (it.family === "round" ? "Tap the last digit you keep, then enter the answer." : "Fill in these lines of the working.") + "</p>" +
+      "<p class=\"prompt\">" + (it.family === "round" ? (COARSE ? "Tap" : "Click") + " the last digit you keep, then enter the answer." : "Fill in these lines of the working.") + "</p>" +
       it.rows.map(function (r, k) { return fillRowHtml(it, k); }).join("") + trayHtml(it) +
       (it.allOk ? "" : "<div class=\"actions\"><button type=\"button\" class=\"btn primary\" data-act=\"checkfill\">Check</button><button type=\"button\" class=\"btn\" data-act=\"showfill\">Show the answers</button></div>") +
       "<div class=\"feed\" id=\"fillmsg\"" + (it.allOk ? "" : " hidden") + ">" + (it.allOk ? doneFeed(it) : "") + "</div>" +

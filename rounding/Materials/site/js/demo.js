@@ -95,7 +95,7 @@
     var A = item.f.a ? "(a) " : "", Bp = item.f.a ? "(b) " : "";
     return [
       { hl: ["m"], part: 0, show: one(false), cap: [A + "The " + item.f.qty + " is measured as `" + M + "` " + U + " to the nearest `" + u + "` " + U + "."] },
-      { hl: ["m"], part: 0, show: one(true), cap: ["Values from `" + (M - e) + "` " + U + " to just under `" + (M + e) + "` " + U + " round to `" + M + "` " + U + ".", "Max. abs. error = half of `" + u + "` " + U + ": `" + e + "` " + U + "."] },
+      { hl: ["m"], part: 0, show: one(true), cap: ["Values from `" + (M - e) + "` " + U + " to just under `" + (M + e) + "` " + U + " round to `" + M + "` " + U + ".", "Maximum absolute error = half of `" + u + "` " + U + ": `" + e + "` " + U + "."] },
       { hl: ["m", "a"], part: 0, show: one(true), cap: ["The least possible " + item.f.qty + " is `" + M + " − " + e + " = " + item.vals.least + "` " + U + "."], done: 0 },
       { hl: ["n"], part: 1, show: two(false), cap: [Bp + "Every item can be at its least: `" + item.N + " × " + item.vals.least + "` " + U + ".", "The least possible total is `" + item.vals.totB + "` " + B + "."] },
       { hl: ["t"], part: 1, show: two(true, true), cap: ["The claim covers `" + r3(T - v / 2) + "` " + B + " to just under `" + item.vals.lim + "` " + B + ".", "Its upper limit is `" + item.vals.lim + "` " + B + "."] },
