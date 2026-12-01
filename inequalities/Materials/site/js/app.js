@@ -91,7 +91,7 @@
         var p = it.pieces[0];
         q = "Solve " + p.html + ".";
         sol = "<p class=\"how\">" + mt("Clear the fraction, expand, move `x` terms left.") + "</p>" + eqsHtml(p.work) +
-          "<p>" + lines(["The number in front of `x` is negative.", "So the sign is reversed."]) + "</p>";
+          "<p>" + lines(["The coefficient of `x` is negative.", "So reverse the inequality sign."]) + "</p>";
       } else if (only === "b") {
         var a = it.pieces[3];
         var r = it.range, up = a.right + 1;
@@ -235,7 +235,7 @@
   function pieceWork(p, it) {
     if (p.t === "ineq") return eqsHtml(p.work, true);
     if (p.t === "join") {
-      var rule = p.conn === "or" ? "“or” keeps every number that is shaded at least once." : "“and” keeps only the overlap, where the lines cross.";
+      var rule = p.conn === "or" ? "“or” keeps every number that is shaded at least once." : "“and” keeps only the overlap (shaded both ways).";
       return "<p class=\"rule\">" + mt(rule) + "</p>" + C.joinLine(p.r1, p.r2, p.right, p.conn) + "<p>So " + mt(C.rangeText(p.right)) + ".</p>";
     }
     return "<p>" + lines(p.explain) + "</p>";
@@ -292,7 +292,7 @@
   function stepPrompt(it, n) {
     var p = it.pieces[it.seq[n]], head = "Step " + (n + 1) + " of " + it.seq.length + ": ";
     if (p.t === "ineq") return head + "which range does the highlighted inequality give?";
-    if (p.t === "join") return head + "join the two ranges. Which range does the highlighted part give?";
+    if (p.t === "join") return head + "join the two ranges with “" + it.conn + "”.";
     return head + "what is the answer to the highlighted question?";
   }
   function renderStep() {
@@ -459,7 +459,7 @@
       "<div class=\"qmeta\">" + tagHtml(it) + timerHtml() + "</div>" +
       "<div class=\"stem\">" + stemHtml(it, marks) + "</div>" +
       legendHtml(it) +
-      "<p class=\"prompt\">Fill in a row for each highlighted part.</p>" +
+      "<p class=\"prompt\">Fill in each row to match its coloured part.</p>" +
       it.pieces.map(function (p, k) { return fillRowHtml(it, k); }).join("") + trayHtml(it) +
       (it.allOk ? "" : "<div class=\"actions\"><button type=\"button\" class=\"btn primary\" data-act=\"checkfill\">Check</button><button type=\"button\" class=\"btn\" data-act=\"showfill\">Show the answers</button></div>") +
       "<div class=\"feed\" id=\"fillmsg\"" + (it.allOk ? "" : " hidden") + ">" + (it.allOk ? doneFeed(it) : "") + "</div>" +
@@ -467,7 +467,7 @@
     runTimer(it, it.allOk, it.ms);
     if (it.allOk) { var n = drill.querySelector("[data-act=next]"); n.classList.add("primary"); }
   }
-  function doneFeed(it) { return (it.shown ? "" : "<p class=\"verdict\">All right" + (it.ms ? ", in " + secs(it.ms) + " s" : "") + ".</p>") + typeLine(it) + solutionHtml(it, it.shown) + fasterHtml(it); }
+  function doneFeed(it) { return (it.shown ? "" : "<p class=\"verdict\">All correct" + (it.ms ? ", in " + secs(it.ms) + " s" : "") + ".</p>") + typeLine(it) + solutionHtml(it, it.shown) + fasterHtml(it); }
   function putTray(v) {
     var it = state.cur.fill; if (!it || it.allOk || !it.active) return;
     var a = it.active, fs = it.fs[a.k];
@@ -617,7 +617,7 @@
         "<p>" + x.sc.text + ".</p>" + practiseBtn(x.d, x.k, x.sk, null, "Practise this: " + FOCUS_N + " questions", true) + "</li>";
     }));
     return items.length ? "<ul class=\"todo\">" + items.join("") + "</ul>"
-      : "<p class=\"empty\">Nothing stands out in your recent answers.<br>Keep going with Fill and solve, or try Real DSE questions.</p>";
+      : "<p class=\"empty\">No weak spots in your recent answers.<br>Keep going with Fill and solve, or try Real DSE questions.</p>";
   }
   function table(d) {
     var keys = d === "one" ? Object.keys(C.STEP_KINDS) : C.KIND_ORDER;
@@ -642,19 +642,19 @@
     function t(d) {
       var l = log.filter(function (e) { return e.d === d; });
       if (!l.length) return tile(DRILL_NAME[d], "–", ["no answers yet"]);
-      var ok = l.filter(function (e) { return e.ok; }).length, med = "median " + secs(median(l.map(function (e) { return e.ms; }))) + " s" + (d === "one" ? "" : " a question");
+      var ok = l.filter(function (e) { return e.ok; }).length, med = "median " + secs(median(l.map(function (e) { return e.ms; }))) + " s" + (d === "one" ? "" : " per question");
       return d === "one" ? tile(DRILL_NAME[d], pct(ok, l.length), ["right first time, " + ok + " of " + l.length, med])
         : tile(DRILL_NAME[d], pct(sum(l, "nok"), sum(l, "n")), ["of " + (d === "step" ? "steps" : "rows") + " right first time", ok + " of " + l.length + " questions all right", med]);
     }
     drill.innerHTML = "<h2>My progress</h2>" +
       "<h3>Practise next</h3>" + practiseNext() +
       "<h3 style=\"margin-top:1.4rem\">All your answers</h3><div class=\"tiles\">" + t("one") + t("step") + t("fill") + "</div>" +
-      "<h3 style=\"margin-top:1.2rem\">One step, by step</h3>" + table("one") +
+      "<h3 style=\"margin-top:1.2rem\">One step, by skill</h3>" + table("one") +
       "<h3 style=\"margin-top:1.2rem\">Step by step, by type</h3>" + table("step") +
       "<h3 style=\"margin-top:1.2rem\">Fill and solve, by type</h3>" + table("fill") +
       "<p class=\"small\" style=\"margin-top:1rem\">Saved on this device only.</p>" +
       (state.confirmReset
-        ? "<div class=\"confirm\" role=\"alert\"><span>Clear every saved answer on this device? This cannot be undone.</span><button type=\"button\" class=\"btn primary\" data-act=\"reset-yes\">Clear progress</button><button type=\"button\" class=\"btn\" data-act=\"reset-no\">Keep it</button></div>"
+        ? "<div class=\"confirm\" role=\"alert\"><span>Clear every saved answer on this device?<br>This cannot be undone.</span><button type=\"button\" class=\"btn primary\" data-act=\"reset-yes\">Clear progress</button><button type=\"button\" class=\"btn\" data-act=\"reset-no\">Keep it</button></div>"
         : "<div class=\"actions\"><button type=\"button\" class=\"btn\" data-act=\"reset\">Clear my progress</button></div>");
   }
 

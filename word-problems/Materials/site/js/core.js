@@ -42,28 +42,28 @@
 
   /* ---------- The wrong first moves ---------- */
   var TRAPS = {
-    rev:     { name: "Writing the sentence the wrong way round", tip: "Write the equation in the order of the words. “A is 4 times B” gives A = 4B. “F is 24 more than M” gives F = M + 24." },
+    rev:     { name: "Writing the sentence in the wrong order", tip: "Write the equation in the order of the words. “A is 4 times B” gives A = 4B. “F is 24 more than M” gives F = M + 24." },
     op:      { name: "Using the wrong operation", tip: "“Times” and “product” multiply. “More than”, “sum” and “total” add. “Difference” subtracts." },
     each:    { name: "Forgetting “each”", tip: "An amount for each part is multiplied by the number of parts. So 4 more in each of 6 zones is 6 × 4 = 24 more in all." },
     which:   { name: "Matching a number to the wrong quantity", tip: "Put each number next to the letter it belongs to. 7 pears and 3 oranges cost 7P + 3R. When 9 adults enter, A becomes A + 9." },
-    rate:    { name: "Leaving out the price or the speed", tip: "Money = price × number, and distance = speed × time. Multiply each number by its own price or speed, then add." },
+    rate:    { name: "Leaving out the price or the speed", tip: "Total amount = unit price × quantity, and distance = speed × time. Multiply each quantity by its own price or speed, then add." },
     unit:    { name: "Mixing minutes and hours", tip: "A speed in km/h needs the time in hours. T minutes is T/60 hours, so the distance is speed × T/60." },
-    ratio:   { name: "Writing the ratio the wrong way round", tip: "“The ratio of A to C is 13 : 6” gives A : C = 13 : 6, in the order of the words." },
+    ratio:   { name: "Writing the ratio in the wrong order", tip: "“The ratio of A to C is 13 : 6” gives A : C = 13 : 6, in the order of the words." },
     cross:   { name: "Cross-multiplying the wrong way", tip: "A : B = p : q means A/B = p/q, so qA = pB. For example m : n = 8 : 7 gives 7m = 8n." },
     one:     { name: "Changing only one person", tip: "When A gives d to B, A loses d and B gains d. Write A − d and B + d." },
     dir:     { name: "Using the wrong sign for the change", tip: "Gives away, leave or taken out: subtract (− d). Receives, join or enter: add (+ d)." },
     after:   { name: "Leaving out the change", tip: "The letters are the original numbers. After the change, write each changed number with its change, such as B − 6 and G + 4." },
     early:   { name: "Using the change too early", tip: "A sentence before the change is about the original numbers, so it has no change in it. “There are 50 members” gives B + G = 50." },
     bracket: { name: "Leaving out the bracket", tip: "“2 times the boy’s number after he gives 20” is 2(B − 20), not 2B − 20." },
-    asked:   { name: "Answering the unknown, not the question", tip: "Reread what is asked: the total, the original number, or the other letter. Work it out in the last line." }
+    asked:   { name: "Giving the wrong quantity as the answer", tip: "Reread what is asked: the total, the original number, or the other letter. Work it out in the last line." }
   };
 
   var KINDS = {
-    multiple: "Times or more than",
+    multiple: "Multiples and differences",
     rates: "Price or speed totals",
-    ratio: "A ratio",
-    gives: "One gives to the other",
-    join: "Some leave or join"
+    ratio: "Ratios",
+    gives: "Transfer between two people",
+    join: "Leaving or joining"
   };
 
   // shown after "Universal start:" once a question is done; one line on a MacBook or iPad
@@ -212,7 +212,7 @@
     var chg = "Change first (A − d or A + d), then ";
     switch (e.t) {
       case "sum": return "The sum of A and B is T: A + B = T";
-      case "lin": return e.u ? "distance = speed × time, with the time in hours" : e.kind === "money" ? "money = price × number, for each kind, added" : "The sum of pA and qB is T: pA + qB = T";
+      case "lin": return e.u ? "distance = speed × time, with time in hours" : e.kind === "money" ? "total amount = unit price × quantity, added" : "The sum of pA and qB is T: pA + qB = T";
       case "times":
         if (e.lhs) return "The product of k and A is B: kA = B";
         if (e.ao || e.bo) return chg + (e.k === 1 ? "the same number: A = B" : "A is k times B: A = kB");
@@ -263,9 +263,9 @@
             w: [[E("sum", { a: g.ll, b: g.lh, k: Q(p.T, p.z), kt: p.T + " ÷ " + p.z }), "each"]] },
           { c: "In each " + g.part + ", there are " + p.d + " more " + g.hi + " than " + g.lo, e: E("more", { a: g.lh, b: g.ll, d: p.d, z: p.z }) }],
         solution: solution,
-        faster: "Work in one " + g.part + ": " + p.T + " ÷ " + p.z + " = " + per + " " + g.people + ". In one " + g.part + ", the number of " + asked + " is (" + per + (p.askHi ? " + " : " − ") + p.d + ") ÷ 2 = " +
+        faster: "Find the number in one " + g.part + " first: " + p.T + " ÷ " + p.z + " = " + per + " " + g.people + ". In one " + g.part + ", the number of " + asked + " is (" + per + (p.askHi ? " + " : " − ") + p.d + ") ÷ 2 = " +
           dec(p.askHi ? hiPer : loPer) + ". In " + g.the + ": " + p.z + " × " + dec(p.askHi ? hiPer : loPer) + " = " + dec(ans) + ".",
-        traps: [{ v: p.askHi ? lo : hi, t: "which" }, { v: Q(p.T + (p.askHi ? p.d : -p.d), 2), t: "each" }, { v: p.askHi ? hiPer : loPer, t: "each" }]
+        traps: [{ v: p.askHi ? lo : hi, t: "asked" }, { v: Q(p.T + (p.askHi ? p.d : -p.d), 2), t: "each" }, { v: p.askHi ? hiPer : loPer, t: "each" }]
       };
     },
     random: function () {
@@ -286,16 +286,15 @@
     if (b) t += (b < 0 ? " − " : " + ") + (Math.abs(b) === 1 ? "" : Math.abs(b)) + Y;
     return t + " = " + (c < 0 ? "−" + -c : c);
   }
-  // elimination for two price totals: find X (the letter asked), getting rid of Y
+  // method of elimination for two price totals: find X (the letter asked), eliminating Y
   function elim(e1, e2, X, Y) {   // e: [coefficient of X, coefficient of Y, total]
     var L = lcm(e1[1], e2[1]), m1 = L / e1[1], m2 = L / e2[1], lines = [];
     var A1 = m1 * e1[0], C1 = m1 * e1[2], A2 = m2 * e2[0], C2 = m2 * e2[2];
-    if (m1 !== 1) lines.push("Multiply the first equation by " + m1 + ": " + linText(A1, X, L, Y, C1) + ".");
-    if (m2 !== 1) lines.push("Multiply the second equation by " + m2 + ": " + linText(A2, X, L, Y, C2) + ".");
-    var d = A1 - A2, c = C1 - C2, which = "Subtract the second from the first";
-    if (d < 0) { d = -d; c = -c; which = "Subtract the first from the second"; }
-    if (m1 === 1 && m2 !== 1) which = d === A1 - A2 ? "Subtract the new second equation from the first" : "Subtract the first from the new second equation";
-    if (m2 === 1 && m1 !== 1) which = d === A1 - A2 ? "Subtract the second from the new first equation" : "Subtract the new first equation from the second";
+    var id1 = "(1)", id2 = "(2)", nextId = 3;
+    if (m1 !== 1) { id1 = "(" + (nextId++) + ")"; lines.push("Multiply (1) by " + m1 + " to get " + id1 + ": " + linText(A1, X, L, Y, C1) + "."); }
+    if (m2 !== 1) { id2 = "(" + (nextId++) + ")"; lines.push("Multiply (2) by " + m2 + " to get " + id2 + ": " + linText(A2, X, L, Y, C2) + "."); }
+    var d = A1 - A2, c = C1 - C2, which = id1 + " − " + id2;
+    if (d < 0) { d = -d; c = -c; which = id2 + " − " + id1; }
     lines.push(which + ": " + linText(d, X, 0, Y, c) + ".");
     if (d !== 1) lines.push(X + " = " + dec(Q(c, d)));
     return { lines: lines, d: d, c: c };
@@ -321,10 +320,10 @@
         steps: [
           { c: c1, e: E("lin", { p: p.p1, a: g.la, q: p.q1, b: g.lb, k: p.k1, kind: "money" }) },
           { c: c2, e: E("lin", { p: p.p2, a: g.la, q: p.q2, b: g.lb, k: p.k2, kind: "money" }) }],
-        solution: [linText(p.p1, g.la, p.q1, g.lb, p.k1), linText(p.p2, g.la, p.q2, g.lb, p.k2)].concat(el.lines,
+        solution: ["(1): " + linText(p.p1, g.la, p.q1, g.lb, p.k1), "(2): " + linText(p.p2, g.la, p.q2, g.lb, p.k2)].concat(el.lines,
           ["The price of " + art(item) + " " + item + " is " + money(ans) + "."]),
         faster: null,
-        traps: [{ v: p.askA ? B : A, t: "which" }]
+        traps: [{ v: p.askA ? B : A, t: "asked" }]
       };
     },
     random: function () {
@@ -363,7 +362,7 @@
         solution: [g.lx + " = " + p.k + g.ly, p.px + g.lx + " + " + p.py + g.ly + " = " + p.T, p.px + "(" + p.k + g.ly + ") + " + p.py + g.ly + " = " + p.T,
           per + g.ly + " = " + p.T, g.ly + " = " + dec(y) + ", so " + g.lx + " = " + p.k + " × " + dec(y) + " = " + dec(x) + ".",
           "The total is " + dec(x) + " + " + dec(y) + " = " + dec(tot) + "."],
-        faster: "Think in groups of " + p.k + " " + g.X + " and 1 of the " + g.Y + ". One group costs " + p.k + " × " + p.px + " + " + p.py + " = $" + per + ". " +
+        faster: "Group every " + p.k + " " + g.X + " with 1 " + g.y1.replace(/^an?\s+/, "") + ". One group costs " + p.k + " × " + p.px + " + " + p.py + " = $" + per + ". " +
           p.T + " ÷ " + per + " = " + dec(y) + " groups. Each group has " + (p.k + 1) + " " + g.all + ": " + dec(y) + " × " + (p.k + 1) + " = " + dec(tot) + ".",
         traps: [{ v: y, t: "asked" }, { v: x, t: "asked" }]
       };
@@ -404,7 +403,7 @@
           { c: "in " + p.Tm + " minutes for the whole journey", e: E("sum", { a: "A", b: "B", k: p.Tm }), w: [[E("sum", { a: "A", b: "B", k: Q(p.Tm, 60), kt: p.Tm + " ÷ 60" }), "unit"]] }],
         solution: sol,
         faster: null,
-        traps: [{ v: p.askA ? B : A, t: "which" }, { v: hrs, t: "unit" }]
+        traps: [{ v: p.askA ? B : A, t: "asked" }, { v: hrs, t: "unit" }]
       };
     },
     random: function () {
@@ -432,7 +431,7 @@
           { c: "the product of " + p.k + " and x is y", e: E("times", { lhs: 1, k: p.k, a: "x", b: "y" }) }],
         solution: sol,
         faster: null,
-        traps: [{ v: p.askX ? y : x, t: "which" }]
+        traps: [{ v: p.askX ? y : x, t: "asked" }]
       };
     },
     random: function () {
@@ -458,7 +457,7 @@
         solution: [p.a + "m + " + p.b + "n = " + p.S, "m : n = " + p.p + " : " + p.q + ", so let m = " + p.p + "k and n = " + p.q + "k.",
           p.a + "(" + p.p + "k) + " + p.b + "(" + p.q + "k) = " + p.S, per + "k = " + p.S, "k = " + dec(k), X + " = " + (p.askN ? p.q : p.p) + " × " + dec(k) + " = " + dec(ans)],
         faster: null,
-        traps: [{ v: p.askN ? m : n, t: "which" }, { v: k, t: "asked" }]
+        traps: [{ v: p.askN ? m : n, t: "asked" }, { v: k, t: "asked" }]
       };
     },
     random: function () {
@@ -577,7 +576,7 @@
             e: E("times", { a: g.ly, ao: p.j, k: p.k, b: g.lx, bo: -p.l }) }],
         solution: sol,
         faster: null,
-        traps: [{ v: p.askX ? y : x, t: "which" }, { v: p.askX ? sub(x, p.l) : add(y, p.j), t: "after" }]
+        traps: [{ v: p.askX ? y : x, t: "asked" }, { v: p.askX ? sub(x, p.l) : add(y, p.j), t: "after" }]
       };
     },
     random: function () {
@@ -624,7 +623,7 @@
           g[p.askX ? "lx" : "ly"] + " = " + (p.askX ? p.p1 : p.q1) + " × " + dec(k) + " = " + dec(ans),
           "There were " + dec(ans) + " " + asked + " in the " + g.place + " at first."],
         faster: null,
-        traps: [{ v: p.askX ? Y : X, t: "which" }, { v: p.askX ? add(X, xo) : add(Y, yo), t: "after" }, { v: k, t: "asked" }]
+        traps: [{ v: p.askX ? Y : X, t: "asked" }, { v: p.askX ? add(X, xo) : add(Y, yo), t: "after" }, { v: k, t: "asked" }]
       };
     },
     random: function () {
@@ -691,7 +690,7 @@
       if (!p) continue;
       var item = f.build(p);
       if (!item.valid) continue;
-      item = finish(formKey, item, "Twin of " + f.paper, false);
+      item = finish(formKey, item, "Like DSE " + f.paper, false);
       if (!item.steps.every(function (s) { return s.at >= 0 && s.opts.length >= 3; })) continue;
       return item;
     }
@@ -757,7 +756,7 @@
         def: "Let $" + g.la + " and $" + g.lb + " be the prices of " + art(g.a) + " " + g.a + " and " + art(g.b) + " " + g.b + ".", vals: V2(g.la, A, g.lb, B),
         e: E("lin", { p: p1, a: g.la, q: q1, b: g.lb, k: T, kind: "money" }),
         w: [[E("lin", { p: q1, a: g.la, q: p1, b: g.lb, k: T }), "which"], [E("lin", { p: 1, a: g.la, q: 1, b: g.lb, k: T }), "rate"], [E("lin", { grp: 1, p: p1, a: g.la, q: q1, b: g.lb, k: T }), "op"]],
-        f: "money = price × number, for each kind, added", t: p1 + " × $" + g.la + " and " + q1 + " × $" + g.lb + " make $" + T };
+        f: "total amount = unit price × quantity, added", t: p1 + " × $" + g.la + " and " + q1 + " × $" + g.lb + " make $" + T };
     },
     function () {   // money from tickets sold
       var g = pick(TICKETS), px = ri(8, 40) * 5, py = ri(4, 30) * 3, X = ri(10, 90), Y = ri(10, 90);
@@ -767,12 +766,12 @@
         def: "Let " + g.lx + " and " + g.ly + " be the numbers of " + g.X + " and " + g.Y + " sold.", vals: V2(g.lx, X, g.ly, Y),
         e: E("lin", { p: px, a: g.lx, q: py, b: g.ly, k: T, kind: "money" }),
         w: [[E("lin", { p: py, a: g.lx, q: px, b: g.ly, k: T }), "which"], [E("lin", { p: 1, a: g.lx, q: 1, b: g.ly, k: T }), "rate"], [E("lin", { dv: 1, p: px, a: g.lx, q: py, b: g.ly, k: T }), "rate"]],
-        f: "money = price × number, for each kind, added", t: "$" + px + " × " + g.lx + " and $" + py + " × " + g.ly + " make $" + T };
+        f: "total amount = unit price × quantity, added", t: "$" + px + " × " + g.lx + " and $" + py + " × " + g.ly + " make $" + T };
     },
     function () {   // distance from two speeds, times in minutes
       var S = [36, 48, 60, 72, 84, 96, 108, 120], s1 = pick(S), s2 = pick(S), A = ri(4, 40) * 5, B = ri(4, 40) * 5, D = (s1 * A + s2 * B) / 60, v = pick(VEHICLES);
       if (s1 === s2 || D !== Math.floor(D)) return null;
-      return { s: "A " + v + " travels from city P to city Q at " + s1 + " km/h and then from city Q to city R at " + s2 + " km/h, " + D + " km in all.",
+      return { s: "A " + v + " travels from city P to city Q at " + s1 + " km/h and from city Q to city R at " + s2 + " km/h, covering " + D + " km in total.",
         def: "Let A and B be the times in minutes from city P to Q and from city Q to R.", vals: V2("A", A, "B", B),
         e: E("lin", { p: s1, a: "A", q: s2, b: "B", u: 60, k: D, kind: "dist" }),
         w: [[E("lin", { p: s1, a: "A", q: s2, b: "B", k: D }), "unit"], [E("lin", { p: s2, a: "A", q: s1, b: "B", u: 60, k: D }), "which"], [E("lin", { dv: 1, p: s1, a: "A", q: s2, b: "B", k: D }), "rate"]],

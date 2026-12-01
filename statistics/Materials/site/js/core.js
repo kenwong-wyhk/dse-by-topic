@@ -146,29 +146,29 @@
     rangeiqr:   { name: "Mixing up the range and the inter-quartile range", tip: "Range = largest − smallest. Inter-quartile range = Q₃ − Q₁." },
     iqrvalues:  { name: "Taking quartiles of the values listed", tip: "Q₁ and Q₃ are the medians of the lower and upper halves of all the data. Count along the frequencies." },
     halfiqr:    { name: "Using the median for a quartile", tip: "Inter-quartile range = Q₃ − Q₁. The median is Q₂." },
-    sample:     { name: "Reading sx, not σx", tip: "The DSE uses σx on the calculator, the population standard deviation." },
-    variance:   { name: "Giving the variance", tip: "σx² is the variance. The standard deviation is σx." },
+    sample:     { name: "Reading xσn-1 (sx), not xσn (σx)", tip: "The DSE uses the population standard deviation. Read xσn (or σx) on the calculator." },
+    variance:   { name: "Giving the variance", tip: "xσn² (or σx²) is the variance. The standard deviation is xσn (or σx)." },
     lefttotal:  { name: "Leaving the unknown out of the total", tip: "The number of all possible outcomes has the unknown in it." },
-    boundary:   { name: "Reading “more than”, “fewer than” or “at least” wrongly", tip: "“More than 6” and “fewer than 26” leave out 6 and 26. “At least 3” and “not less than” keep 3." },
+    boundary:   { name: "Reading “more than”, “fewer than” or “at least” wrongly", tip: "“More than 6” and “fewer than 26” exclude 6 and 26. “At least 3” and “not less than 3” include 3." },
     complement: { name: "Counting the other event", tip: "Count only the favourable outcomes: the data the question asks about." },
     gavetotal:  { name: "Giving the total, not the unknown", tip: "Solve for the unknown itself, then check it in the probability." },
     percent:    { name: "Taking the angle out of 100", tip: "A pie chart has 360°. Probability = angle ÷ 360°." },
     rightangle: { name: "Forgetting the right angle", tip: "A right-angle mark means 90°. The angles of a pie chart add up to 360°." },
-    inverse:    { name: "Turning the proportion upside down", tip: "Number of students ÷ angle is the same for every sector. Total = students in a sector × 360° ÷ its angle." },
-    cfisf:      { name: "Mixing up frequency and cumulative frequency", tip: "Cumulative frequency = the cumulative frequency before + this class's frequency." },
-    cfrow:      { name: "Using the wrong row of the cumulative table", tip: "“Less than 0.65” is the cumulative frequency of 0.65, the upper class boundary of 0.4 − 0.6." },
+    prop_inv:   { name: "Turning the proportion upside down", tip: "Number of students ÷ angle is the same for every sector. Total = students in a sector × 360° ÷ its angle." },
+    cfisf:      { name: "Mixing up frequency and cumulative frequency", tip: "Cumulative frequency = previous cumulative frequency + this class's frequency." },
+    cfrow:      { name: "Using the wrong row of the cumulative table", tip: "Match the class boundary given in the question. For example, “less than 0.65” uses the 0.65 row." },
     classmark:  { name: "Using a class limit, not the class mark", tip: "For the mean of grouped data, use class mark = (lower limit + upper limit) ÷ 2." },
     stem:       { name: "Forgetting the stem", tip: "In a stem-and-leaf diagram, stem 2 and leaf a is the datum 20 + a." },
     leaf:       { name: "Giving a leaf, not the datum", tip: "A datum is stem and leaf together: stem 3 and leaf 3 is 33." },
     wrongend:   { name: "Starting from the wrong end", tip: "The smallest datum = largest − range. Q₃ = Q₁ + inter-quartile range." },
-    nochange:   { name: "Assuming nothing changes", tip: "Work the measure out again with the new data, then compare." },
+    nochange:   { name: "Assuming nothing changes", tip: "Find the measure again with the new data, then compare." },
     removeall:  { name: "Removing every datum with that value", tip: "One datum leaves: its frequency goes down by 1." },
     changedir:  { name: "Getting the direction of the change wrong", tip: "Change = new value − old value. A smaller new value is a decrease." },
     newvalue:   { name: "Giving the new value, not the change", tip: "The change is the difference between the new and the old value." },
     decide:     { name: "Drawing the wrong conclusion", tip: "At least 25% of the data are at or above Q₃. If the new longest time is below Q₃, all of them improved." },
     compare:    { name: "Comparing with the wrong value", tip: "Compare the new longest time with the upper quartile Q₃." },
-    medianrule: { name: "Using ≤ for the median condition", tip: "The data below the median must be fewer than all the rest, not equal to them." },
-    greatests:  { name: "Not trying every possible value", tip: "Try each possible value on the calculator. The greatest standard deviation need not come from the greatest s." }
+    medianrule: { name: "Using ≤ for the median condition", tip: "Count strictly fewer (<) than all the rest. Equal (=) would move the median away." },
+    greatests:  { name: "Not trying every possible value", tip: "Test each possible value on the calculator. The largest s does not always give the greatest SD." }
   };
 
   var KINDS = { full: "All the data given", pgiven: "A probability is given", cum: "A cumulative frequency table", mgiven: "A range, IQR or median is given" };
@@ -176,9 +176,9 @@
   var STEP_KINDS = { read: "Read the display", mean: "Mean", median: "Median", mode: "Mode", spread: "Range, IQR and SD", unknown: "Find the unknown", cum: "Cumulative frequency", prob: "Probability", change: "Changes and claims" };
   var STEP_ORDER = ["read", "mean", "median", "mode", "spread", "unknown", "cum", "prob", "change"];
   var START = {
-    full: ["Write the data as a frequency table, with the total.", "Then use the rule for each thing asked."],
+    full: ["Write the data as a frequency table, with the total.", "Then use the formula for each measure asked."],
     pgiven: ["Count the favourable outcomes, and all possible outcomes with the unknown.", "Probability = number of favourable outcomes ÷ number of all possible outcomes.", "Solve, then use the complete table."],
-    cum: ["Cumulative frequency = the one before + this frequency.", "The last cumulative frequency is the total.", "For the mean, use the class marks."],
+    cum: ["Add this frequency to the previous cumulative frequency.", "The last cumulative frequency is the total.", "For the mean, use the class marks."],
     mgiven: ["Write the measure with the unknown in it.", "Range = largest − smallest; IQR = Q₃ − Q₁.", "Median given: the number below it < the number of all the rest. The same for above."]
   };
 
@@ -188,12 +188,12 @@
     addangles:   { name: "Adding the other angles", tip: "A missing angle = 360° − the other angles." },
     wrongsector: { name: "Using the wrong sector", tip: "Use the angle of the group whose number you know." },
     countvalues: { name: "Counting the values listed, not the data", tip: "Each value has many data. Use the frequencies, or the angles of a pie chart." },
-    cfadd:       { name: "Adding where you should subtract", tip: "Frequency = this cumulative frequency − the one before. Cumulative frequency = the one before + this frequency." },
-    cfone:       { name: "Using one cumulative frequency for a band", tip: "The number of data between two class boundaries is the larger cumulative frequency − the smaller one." },
+    cfadd:       { name: "Adding where you should subtract", tip: "Frequency = current − previous cumulative frequency. Add this frequency to the previous cumulative frequency." },
+    cfone:       { name: "Using one cumulative frequency for an interval", tip: "For an interval between two boundaries, subtract. Use larger cumulative frequency − smaller one." },
     column:      { name: "Leaving out a column", tip: "Count every column. The frequencies add up to the total." },
     medianbal:   { name: "Making the two sides equal", tip: "The two sides need not be equal. Each side must be fewer than all the rest." },
     sector:      { name: "Leaving out a sector", tip: "A missing angle = 360° − every other angle." },
-    inverse:     { name: "Turning a fraction upside down", tip: "The part goes on top: probability = favourable ÷ all possible, and angle ÷ 360°." }
+    frac_inv:    { name: "Turning a fraction upside down", tip: "The part goes on top: probability = favourable ÷ all possible, and angle ÷ 360°." }
   };
   for (var mk in MORE) TRAPS[mk] = MORE[mk];
 
@@ -348,7 +348,7 @@
     return rightH;
   }
   function allCols(D) { return D.fq.map(function (f, i) { return "c" + i; }); }
-  function runLine(D) { return "Running totals: `" + D.cum.join(", ") + "`."; }
+  function runLine(D) { return "Cumulative frequencies: `" + D.cum.join(", ") + "`."; }
   // where the median of the data at positions lo + 1 to lo + cnt is, in words
   function medWords(D, lo, cnt) {
     if (cnt % 2) { var p = lo + (cnt + 1) / 2, v = D.posOf(p); return { val: v, pos: "the " + nth(p) + " datum", text: "The " + nth(p) + " datum is `" + fs(v) + "`." }; }
@@ -438,9 +438,9 @@
     var flat = Dist(D.xs, D.xs.map(function () { return 1; }));
     ask(Q, { kind: "spread", part: o.part, hl: allCols(D), prompt: "What is the standard deviation?", acc: "sd", right: sdOf(D),
       cands: [{ v: D.sx.toPrecision(3), trap: "sample" }, { v: varStr(D), trap: "variance" }, { v: sdOf(flat), trap: "nofreq" }],
-      move: "Use the calculator in SD mode.<br>Enter each value with its frequency, then read `σx`.<br>`σx = " + D.sd.toPrecision(9).replace(/0+$/, "").replace(/\.$/, "") + "`, so the standard deviation is `" + sdOf(D) + "`.",
+      move: "Use the calculator in SD mode.<br>Enter each value and frequency.<br>Read xσn (or σx) = `" + D.sd.toPrecision(9).replace(/0+$/, "").replace(/\.$/, "") + "`.<br>The standard deviation is `" + sdOf(D) + "`.",
       so: "Standard deviation", row: "Standard deviation", ans: "The standard deviation" });
-    Q.sol.push({ how: "Calculator, SD mode. Enter each value and its frequency. Read σx." });
+    Q.sol.push({ how: "Calculator, SD mode. Enter each value and its frequency. Read xσn (or σx)." });
     Q.sol.push({ eqs: [["The standard deviation", sdIsExact(D) ? "=" : "≈", mh(sdOf(D))]] });
   }
   // a probability is given, with the unknown frequency (or count) in it.
@@ -499,7 +499,7 @@
   /* ---------- The 14 question forms ---------- */
   function finish(key, real, nm, Q, stem, extra) {
     var f = FORMS[key];
-    var it = { form: key, paper: f.paper, label: real ? f.paper : "Twin of " + f.paper, real: !!real, family: f.fam, nums: nm,
+    var it = { form: key, paper: f.paper, label: real ? f.paper : "Like DSE " + f.paper, real: !!real, family: f.fam, nums: nm,
       stem: stem, steps: Q.steps, solution: Q.sol, rows: Q.rows, answers: Q.answers, check: Q.check, faster: Q.faster, start: START[f.fam] };
     for (var k in extra || {}) it[k] = extra[k];
     return it;
@@ -536,13 +536,13 @@
       qpart(1, "(b) A new student now joins the class. " + hp("v", "The number of subjects taken by the new student is " + mh(nm.add) + ".") + " Find the change in the median of the distribution due to the joining of this student.");
     pTotal(Q, D, { part: 0, who: "students" }); pMean(Q, D, { part: 0 }); pMedian(Q, D, { part: 0 }); pSD(Q, D, { part: 0 });
     var w = medWords(D2, 0, D2.N);
-    var head = "The frequency of `" + nm.add + "` goes up by `1`.<br>`N = " + D2.N + "`, so the new median is " + w.pos + ".<br>Running totals: `" + D2.cum.join(", ") + "`.<br>" + w.text;
+    var head = "The frequency of `" + nm.add + "` goes up by `1`.<br>`N = " + D2.N + "`, so the new median is " + w.pos + ".<br>Cumulative frequencies: `" + D2.cum.join(", ") + "`.<br>" + w.text;
     var ch = changeStep(Q, 1, ["v"], "median", D.median, D2.median, "val", head);
     addRow(Q, { t: "num", part: 1, label: "New median", acc: "val", ans: D2.median, wrong: [{ v: D.median, trap: "nochange" }] });
     addRow(Q, { t: "num", part: 1, label: "Decrease in the median", acc: "val", ans: ch.dec, wrong: [{ v: D2.median, trap: "newvalue" }] });
     Q.sol.push({ part: "(b)" });
     Q.sol.push({ how: "The frequency of `" + nm.add + "` goes up by `1`: `N = " + D2.N + "`." });
-    Q.sol.push({ p: ["The new median is " + w.pos + ".", "Running totals: `" + D2.cum.join(", ") + "`."] });
+    Q.sol.push({ p: ["The new median is " + w.pos + ".", "Cumulative frequencies: `" + D2.cum.join(", ") + "`."] });
     Q.sol.push({ eqs: [["The new median", "=", mh(fs(D2.median))], ["The change", "=", mh(fs(D2.median) + " − " + fs(D.median))], ["", "=", mh("−" + ch.ds)]] });
     Q.sol.push({ p: ["The median decreases by `" + ch.ds + "`."] });
     return finish("2020", real, nm, Q, stem, { D: D, D2: D2 });
@@ -564,9 +564,9 @@
     var nsd = D2.sd.toPrecision(3);
     ask(Q, { kind: "change", part: 1, hl: ["v", "c" + last], prompt: "What is the new standard deviation?", acc: "sd", right: nsd,
       cands: [{ v: sdOf(D), trap: "nochange" }, { v: D3.sd.toPrecision(3), trap: "removeall" }, { v: D2.sx.toPrecision(3), trap: "sample" }],
-      move: "One employee with `" + xs[last] + "` leaves: that frequency goes from `" + nm.f[last] + "` to `" + f2[last] + "`.<br>Calculator, SD mode, with the new frequencies: `σx ≈ " + D2.sd.toPrecision(10) + "`.",
+      move: "One employee with `" + xs[last] + "` leaves.<br>Its frequency goes from `" + nm.f[last] + "` to `" + f2[last] + "`.<br>Calculator, SD mode: new xσn (or σx) `≈ " + D2.sd.toPrecision(10) + "`.",
       so: "New standard deviation", row: "New standard deviation" });
-    var ch = changeStep(Q, 1, ["v"], "standard deviation", D.sd, D2.sd, "sd", "New `σx ≈ " + D2.sd.toPrecision(10) + "`, old `σx = " + D.sd.toPrecision(10).replace(/\.?0+$/, "") + "`.");
+    var ch = changeStep(Q, 1, ["v"], "standard deviation", D.sd, D2.sd, "sd", "New xσn (or σx) `≈ " + D2.sd.toPrecision(10) + "`.<br>Old xσn (or σx) `= " + D.sd.toPrecision(10).replace(/\.?0+$/, "") + "`.");
     addRow(Q, { t: "num", part: 1, label: "Decrease in the standard deviation", acc: "sd", ans: ch.ds, wrong: [{ v: nsd, trap: "newvalue" }] });
     Q.sol.push({ part: "(b)" });
     Q.sol.push({ how: "The frequency of `" + xs[last] + "` goes down by `1`. Calculator, SD mode, again." });
@@ -652,7 +652,7 @@
       qpart(0, "(a) Find " + mh("x") + ".") + qpart(1, "(b) In the school, " + hp("c", "there are " + mh(nm.c) + " students born in winter") + ". Find the number of students in the school.");
     function eq(t, b) { return mh("{" + t + "|" + b + "} = " + fp(p)); }
     var right = eq("x", "360°");
-    var opts = topts(right, [{ html: eq("x", "100"), trap: "percent" }, { html: eq("360°", "x"), trap: "inverse" }, { html: eq((270 - s) + "° − x", "360°"), trap: "complement" }]);
+    var opts = topts(right, [{ html: eq("x", "100"), trap: "percent" }, { html: eq("360°", "x"), trap: "frac_inv" }, { html: eq((270 - s) + "° − x", "360°"), trap: "complement" }]);
     addStep(Q, { kind: "unknown", part: 0, hl: ["s2", "p"], prompt: "Which equation gives `x`?", opts: opts,
       move: "Probability = angle ÷ 360°.<br>" + plainEq(right) + "<br>`x = " + x + "°`", right: right, so: { l: "`x`", r: mh(x + "°") } });
     addRow(Q, { t: "num", part: 0, label: "`x`", unit: "°", acc: "val", ans: F(x), wrong: [{ v: F(100 * p.n, p.d), trap: "percent" }] });
@@ -665,7 +665,7 @@
       move: "The right-angle mark is `90°`.<br>`360° − 90° − " + s + "° − " + x + "° = " + w + "°`", so: "Winter's angle", row: "Angle for winter" });
     Q.rows[Q.rows.length - 1].unit = "°";
     ask(Q, { kind: "unknown", part: 1, hl: ["c", "s1"], prompt: "How many students are in the school?", right: F(n0),
-      cands: [{ v: F(nm.c * w, 360), trap: "inverse" }, { v: F(nm.c * 360, 90), trap: "wrongsector" }, { v: F(nm.c * 360, x), trap: "wrongsector" }],
+      cands: [{ v: F(nm.c * w, 360), trap: "prop_inv" }, { v: F(nm.c * 360, 90), trap: "wrongsector" }, { v: F(nm.c * 360, x), trap: "wrongsector" }],
       move: "Let `n` be the number of students in the school.<br>Students ÷ angle is the same for every sector.<br>`{n|360} = {" + nm.c + "|" + w + "}`, so `n = " + n0 + "`.",
       so: "Students", row: "Number of students", ans: "The number of students" });
     Q.sol.push({ part: "(b)" }); Q.sol.push({ how: "Winter's angle: the right-angle mark is 90°." });
@@ -694,10 +694,10 @@
       qpart(0, "(a) Find " + mh("x") + ", " + mh("y") + " and " + mh("z") + ".") +
       qpart(1, "(b) If a plant is randomly selected from the garden, find the probability that " + hp("e", "the height of the selected plant is less than " + mh("1.25 m") + " but not less than " + mh("0.65 m")) + ".");
     stem = stem.replace(mh("1.25 m"), mh("1.25") + " m").replace(mh("0.65 m"), mh("0.65") + " m");
-    Q.sol.push({ part: "(a)" }); Q.sol.push({ how: "Cumulative frequency = the one before + this frequency." });
+    Q.sol.push({ part: "(a)" }); Q.sol.push({ how: "Cumulative frequency =<br>previous cumulative frequency + frequency." });
     cumStep(Q, { part: 0, L: "x", v: C[1], hl: ["q0", "r1", "q1"], work: C[0] + " + " + f[1],
       cands: [{ v: F(f[1]), trap: "cfisf" }, { v: F(C[2] - f[1]), trap: "cfrow" }, { v: F(C[0]), trap: "cfrow" }, { v: F(C[0] * f[1]), trap: "cfadd" }],
-      move: "Cumulative frequency = the one before + this frequency.<br>`x = " + C[0] + " + " + f[1] + " = " + C[1] + "`" });
+      move: "Add this frequency to the previous cumulative frequency.<br>`x = " + C[0] + " + " + f[1] + " = " + C[1] + "`" });
     cumStep(Q, { part: 0, L: "y", v: C[3], hl: ["q3", "r4", "q4"], work: C[4] + " − " + f[4],
       cands: [{ v: F(C[4] + f[4]), trap: "cfadd" }, { v: F(f[4]), trap: "cfisf" }, { v: F(C[2] + f[4]), trap: "cfrow" }],
       move: "`" + C[4] + "` is `y` + this class's frequency `" + f[4] + "`.<br>`y = " + C[4] + " − " + f[4] + " = " + C[3] + "`" });
@@ -726,7 +726,7 @@
     Q.sol.push({ part: "(a)" });
     cumStep(Q, { part: 0, L: "x", v: C[1], hl: ["q0", "r1", "q1"], work: C[0] + " + " + f[1],
       cands: [{ v: F(f[1]), trap: "cfisf" }, { v: F(C[0]), trap: "cfrow" }, { v: F(N - C[0]), trap: "cfrow" }],
-      move: "Cumulative frequency = the one before + this frequency.<br>`x = " + C[0] + " + " + f[1] + " = " + C[1] + "`" });
+      move: "Add this frequency to the previous cumulative frequency.<br>`x = " + C[0] + " + " + f[1] + " = " + C[1] + "`" });
     Q.sol.push({ part: "(b)" });
     Q.sol.push({ how: "`a = " + C[0] + "`, the first cumulative frequency. `y = " + N + " − " + f[3] + " = " + C[2] + "`." });
     cumStep(Q, { part: 1, L: "b", v: f[2], hl: ["q1", "q2", "q3", "r3", "r2"], work: C[2] + " − " + C[1],
@@ -753,10 +753,10 @@
     Q.sol.push({ part: "(a)" });
     cumStep(Q, { part: 0, L: "a", v: f[1], hl: ["q0", "q1", "r1"], work: C[1] + " − " + C[0],
       cands: [{ v: F(C[1]), trap: "cfisf" }, { v: F(C[1] + C[0]), trap: "cfadd" }, { v: F(C[0]), trap: "cfrow" }],
-      move: "Frequency = this cumulative frequency − the one before.<br>`a = " + C[1] + " − " + C[0] + " = " + f[1] + "`" });
+      move: "Frequency = current − previous cumulative frequency.<br>`a = " + C[1] + " − " + C[0] + " = " + f[1] + "`" });
     cumStep(Q, { part: 0, L: "b", v: C[3], hl: ["q2", "r3", "q3"], work: C[2] + " + " + f[3],
       cands: [{ v: F(f[3]), trap: "cfisf" }, { v: F(C[2] - f[3]), trap: "cfadd" }, { v: F(C[2] + f[2]), trap: "cfrow" }],
-      move: "Cumulative frequency = the one before + this frequency.<br>`b = " + C[2] + " + " + f[3] + " = " + C[3] + "`" });
+      move: "Add this frequency to the previous cumulative frequency.<br>`b = " + C[2] + " + " + f[3] + " = " + C[3] + "`" });
     Q.sol.push({ part: "(b)" });
     cumStep(Q, { part: 1, L: "h", v: f[4], hl: ["n", "q3", "r4"], work: N + " − " + C[3],
       cands: [{ v: F(C[3]), trap: "cfisf" }, { v: F(N + C[3]), trap: "cfadd" }, { v: F(N), trap: "cfisf" }],
@@ -801,8 +801,8 @@
       opts: topts(rd, [{ html: dc(nl, "<", v[3], ", the upper quartile, so I disagree."), trap: "decide" }, { html: dc(nl, ">", v[2], ", the median, so I disagree."), trap: "compare" },
         { html: dc(nl, "<", v[4], ", the old longest time, so I agree."), trap: "compare" }]),
       move: "At least `25%` of the times were at or above `Q₃ = " + S(v[3]) + "` s.<br>Now every time is at most `" + S(nl) + "` s, below `Q₃`.<br>So all of them improved: I agree.", right: rd, so: null });
-    addRow(Q, { t: "verdict", part: 1, label: "So", ans: "yes", yes: "I agree", no: "I disagree" });
-    Q.answers.push("(b) " + mt("`" + S(nl) + " < " + S(v[3]) + "`, so the claim is agreed."));
+    addRow(Q, { t: "verdict", part: 1, label: "Do you agree?", ans: "yes", yes: "I agree", no: "I disagree" });
+    Q.answers.push("(b) " + mt("`" + S(nl) + " < " + S(v[3]) + "`, so I agree with the claim."));
     Q.sol.push({ part: "(b)" }); Q.sol.push({ eqs: [["The new longest time", "=", mh(S(v[4]) + " − " + nm.d)], ["", "=", mh(S(nl)) + " s"]] });
     Q.sol.push({ how: "Compare it with the upper quartile: at least 25% of the times were at or above Q₃." });
     Q.sol.push({ p: ["`" + S(nl) + " < " + S(v[3]) + "`, the upper quartile before the training.", "So at least `25%` of the students improved.", "Thus, I agree with the claim."] });
@@ -833,7 +833,7 @@
       cands: [{ v: D.median, trap: "mixmeasure" }, { v: D.mode, trap: "mixmeasure" }, { v: leafMean, trap: "leaf" }, { v: F(sum, Nn - 1), trap: "column" }],
       move: "Mean = sum of the data ÷ number of data.<br>Row sums: `" + rs.join(" + ") + " = " + sum + "`.<br>`{" + sum + "|" + Nn + "} = " + fs(mean) + "`",
       so: "Mean", row: "Mean", ans: "The mean" });
-    Q.sol.push({ how: "Add the data row by row. Each row: stem × number of leaves + the leaves." });
+    Q.sol.push({ how: "Add row by row.<br>(stem × 10) × number of leaves<br>+ sum of leaves." });
     Q.sol.push({ eqs: [["The mean", "=", mh("{" + rs.join(" + ") + "|" + Nn + "}")], ["", "=", mh(fs(mean))]] });
     Q.check.push("On the calculator, SD mode: enter the `" + Nn + "` data.<br>`x̄` shows `" + fs(mean) + "`.");
     var mo = D.mode, cntMo = data.filter(function (x) { return fnum(mo) === x; }).length;
@@ -881,10 +881,10 @@
     ask(Q, { kind: "spread", part: 2, hl: ["g"], prompt: "What is the greatest possible standard deviation?", acc: "sd", right: best.v.toPrecision(3),
       cands: others.map(function (x) { return { v: x.v.toPrecision(3), trap: "greatests" }; }).reverse().concat([{ v: best.D.sx.toPrecision(3), trap: "sample" }]),
       move: "`s` can be " + sds.map(function (x) { return "`" + x.s + "`"; }).join(", ").replace(/, ([^,]*)$/, " or $1") + ". Try each on the calculator, SD mode.<br>" +
-        sds.map(function (x) { return "`s = " + x.s + "`: `σx ≈ " + x.v.toPrecision(3) + "`"; }).join("<br>") + "<br>The greatest is `" + best.v.toPrecision(3) + "`.",
+        sds.map(function (x) { return "`s = " + x.s + "`: xσn (or σx) `≈ " + x.v.toPrecision(3) + "`"; }).join("<br>") + "<br>The greatest is `" + best.v.toPrecision(3) + "`.",
       so: "Greatest SD", row: "Greatest possible standard deviation", ans: "The greatest possible standard deviation" });
     Q.sol.push({ part: "(c)" }); Q.sol.push({ how: "Try every possible `s` on the calculator, SD mode." });
-    Q.sol.push({ p: sds.map(function (x) { return "When `s = " + x.s + "`: `σx ≈ " + x.v.toPrecision(6).replace(/0+$/, "") + "`."; }) });
+    Q.sol.push({ p: sds.map(function (x) { return "When `s = " + x.s + "`: xσn (or σx) `≈ " + x.v.toPrecision(6).replace(/0+$/, "") + "`."; }) });
     Q.sol.push({ p: ["The greatest possible standard deviation is `" + best.v.toPrecision(3) + "`."] });
     return finish("2025", real, nm, Q, stem, { sds: sds });
   }

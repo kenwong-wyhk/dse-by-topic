@@ -263,9 +263,9 @@ td.act .btn { font-size: .88rem; padding: .1rem .7rem; white-space: nowrap; }
         <summary><h3>Every question</h3><span class="fold" aria-hidden="true"><span class="fh">Hide</span><span class="fs">Show</span></span></summary>
         <div class="tbody">
         <ol class="steps">
-          <li><strong>Pairwise ratios first.</strong><br>Clear fractions.<br>`pa = qb` gives `a : b = q : p`.</li>
-          <li><strong>Join `a : b : c`.</strong><br>Two ratios share a letter: match it by the LCM.<br>One relation has all three letters:<br>put in `k` and solve for the third letter.</li>
-          <li><strong>Put in `k` and simplify.</strong><br>Put `pk, qk, rk` and cancel `k`.</li>
+          <li><strong>Two-letter ratios first.</strong><br>Clear fractions.<br>`pa = qb` gives `a : b = q : p`.</li>
+          <li><strong>Join `a : b : c`.</strong><br>Two ratios share a letter: match by the LCM.<br>One equation has all three letters:<br>use the `k`-method to find the third letter.</li>
+          <li><strong>Use the `k`-method and simplify.</strong><br>Let `a = pk`, `b = qk`, `c = rk`, then cancel `k`.</li>
         </ol>
         <p>Reduce answers to lowest terms.</p>
         <details class="more demo">
@@ -294,9 +294,9 @@ td.act .btn { font-size: .88rem; padding: .1rem .7rem; white-space: nowrap; }
         </div>
         <div class="seg" role="group" aria-label="Question">
           <span class="lab">Question</span>
-          <button type="button" data-ex="2020" aria-pressed="true">shared letter</button>
-          <button type="button" data-ex="2024" aria-pressed="false">fraction first</button>
-          <button type="button" data-ex="2023" aria-pressed="false">all three letters</button>
+          <button type="button" data-ex="2020" aria-pressed="true">Two ratios</button>
+          <button type="button" data-ex="2024" aria-pressed="false">Clear a fraction</button>
+          <button type="button" data-ex="2023" aria-pressed="false">All three letters</button>
         </div>
         <button type="button" class="btn s2e-hide" data-s2e="hide">I understand now</button>
       </div>
@@ -320,7 +320,7 @@ td.act .btn { font-size: .88rem; padding: .1rem .7rem; white-space: nowrap; }
       <div class="seg" role="group" aria-label="Step" data-for="one">
         <span class="lab">Step</span>
         <button type="button" data-sk="all" aria-pressed="true">All</button>
-        <button type="button" data-sk="pair" aria-pressed="false">Pairwise ratio</button>
+        <button type="button" data-sk="pair" aria-pressed="false">Two-letter ratio</button>
         <button type="button" data-sk="lcm" aria-pressed="false">Match by LCM</button>
         <button type="button" data-sk="third" aria-pressed="false">Solve for the third letter</button>
         <button type="button" data-sk="sub" aria-pressed="false">Substitute k</button>
@@ -331,11 +331,11 @@ td.act .btn { font-size: .88rem; padding: .1rem .7rem; white-space: nowrap; }
         <button type="button" data-src="real" aria-pressed="false">Real DSE</button>
         <button type="button" data-src="both" aria-pressed="true">Both</button>
       </div>
-      <div class="seg" role="group" aria-label="Family" data-for="q">
-        <span class="lab">Family</span>
+      <div class="seg" role="group" aria-label="Type" data-for="q">
+        <span class="lab">Type</span>
         <button type="button" data-fam="all" aria-pressed="true">All</button>
-        <button type="button" data-fam="join" aria-pressed="false">Each relation has two letters</button>
-        <button type="button" data-fam="solve" aria-pressed="false">One relation has all three letters</button>
+        <button type="button" data-fam="join" aria-pressed="false">Two letters per equation</button>
+        <button type="button" data-fam="solve" aria-pressed="false">Three letters in one equation</button>
       </div>
     </div>
 

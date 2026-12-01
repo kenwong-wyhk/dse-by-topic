@@ -207,7 +207,7 @@
   function fasterHtml(item) {
     if (!item.faster.length) return "";
     var other = item.faster.filter(function (t) { return t !== item.check; });
-    return "<details class=\"more\"><summary>" + (other.length ? "Show a faster route (optional)" : "Show a number check (optional)") + "</summary><div class=\"body\">" +
+    return "<details class=\"more\"><summary>" + (other.length ? "Show a faster route (optional)" : "Check your answer on the calculator") + "</summary><div class=\"body\">" +
       item.faster.map(function (t) { return "<p>" + lines(sentences(t)) + "</p>"; }).join("") +
       (other.length ? "<p class=\"small\">Not every question allows a shortcut.<br>The universal start always works.</p>" : "") + "</div></details>";
   }
@@ -397,7 +397,7 @@
         keyBtn("key:−", "−", "minus") + keyBtn("key:.", ".", "point") + keyBtn("key:/", "/", "fraction bar") + del + done
       ];
     } else {
-      tip = act + " the keys to write the " + PH[a.f] + (COARSE ? "." : ", or type it.") + (t === "ans" ? "<br>Leave the bottom empty if there is no fraction." : "");
+      tip = act + " the keys to write the " + PH[a.f] + (COARSE ? "." : ", or type it.") + (t === "ans" ? "<br>Leave the bottom empty if the answer is not a fraction." : "");
       rowsK = [
         it.letters.map(function (L) { return keyBtn("key:" + L, esc(L), L, "lt"); }).join("") +
           keyBtn("key:(", "(", "open bracket") + keyBtn("key:)", ")", "close bracket") + keyBtn("key:²", "²", "squared", "sq"),
@@ -423,7 +423,7 @@
     runTimer(it, it.allOk, it.ms);
     if (it.allOk) { var n = drill.querySelector("[data-act=next]"); n.classList.add("primary"); }
   }
-  function doneFeed(it) { return (it.shown ? "" : "<p class=\"verdict\">All right" + (it.ms ? ", in " + secs(it.ms) + " s" : "") + ".</p>") + typeLine(it) + solutionHtml(it, it.shown) + fasterHtml(it); }
+  function doneFeed(it) { return (it.shown ? "" : "<p class=\"verdict\">All correct" + (it.ms ? ", in " + secs(it.ms) + " s" : "") + ".</p>") + typeLine(it) + solutionHtml(it, it.shown) + fasterHtml(it); }
   function putTray(v) {
     var it = state.cur.fill; if (!it || it.allOk || !it.active) return;
     var a = it.active, fs = it.fs[a.k];
@@ -523,7 +523,7 @@
         "<p>" + x.sc.text + ".</p>" + practiseBtn(x.d, x.k, x.sk, null, "Practise this: " + FOCUS_N + " questions", true) + "</li>";
     }));
     return items.length ? "<ul class=\"todo\">" + items.join("") + "</ul>"
-      : "<p class=\"empty\">Nothing stands out in your recent answers.<br>Keep going with Fill and solve, or try Real DSE questions.</p>";
+      : "<p class=\"empty\">No weak spots in your recent answers.<br>Keep going with Fill and solve, or try Real DSE questions.</p>";
   }
   function table(d) {
     var keys = d === "one" ? Object.keys(C.STEP_KINDS) : C.KIND_ORDER;
@@ -548,14 +548,14 @@
     function t(d) {
       var l = log.filter(function (e) { return e.d === d; });
       if (!l.length) return tile(DRILL_NAME[d], "–", ["no answers yet"]);
-      var ok = l.filter(function (e) { return e.ok; }).length, med = "median " + secs(median(l.map(function (e) { return e.ms; }))) + " s" + (d === "one" ? "" : " a question");
+      var ok = l.filter(function (e) { return e.ok; }).length, med = "median " + secs(median(l.map(function (e) { return e.ms; }))) + " s" + (d === "one" ? "" : " per question");
       return d === "one" ? tile(DRILL_NAME[d], pct(ok, l.length), ["right first time, " + ok + " of " + l.length, med])
         : tile(DRILL_NAME[d], pct(sum(l, "nok"), sum(l, "n")), ["of " + (d === "step" ? "steps" : "rows") + " right first time", ok + " of " + l.length + " questions all right", med]);
     }
     drill.innerHTML = "<h2>My progress</h2>" +
       "<h3>Practise next</h3>" + practiseNext() +
       "<h3 style=\"margin-top:1.4rem\">All your answers</h3><div class=\"tiles\">" + t("one") + t("step") + t("fill") + "</div>" +
-      "<h3 style=\"margin-top:1.2rem\">One step, by step</h3>" + table("one") +
+      "<h3 style=\"margin-top:1.2rem\">One step, by skill</h3>" + table("one") +
       "<h3 style=\"margin-top:1.2rem\">Step by step, by type</h3>" + table("step") +
       "<h3 style=\"margin-top:1.2rem\">Fill and solve, by type</h3>" + table("fill") +
       "<p class=\"small\" style=\"margin-top:1rem\">Saved on this device only.</p>" +

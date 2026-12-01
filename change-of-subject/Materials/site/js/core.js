@@ -444,7 +444,7 @@
           wr.push({ eq: { L: justX(s), R: R2 }, trap: "early" });
         }
       }
-      steps.push({ kind: "collect", from: cur, to: to, note: "`" + s + "` terms left", move: "Move the `" + s + "` terms to the left and the rest to the right.", wrongs: wr });
+      steps.push({ kind: "collect", from: cur, to: to, note: "`" + s + "` terms to LHS", move: "Move the `" + s + "` terms to the left and the rest to the right.", wrongs: wr });
       cur = to;
     }
     // make the subject one term
@@ -486,7 +486,7 @@
     }
     if (S.length > 1 || oChanged) {
       var fnote = S.length > 1 ? (family === "num" ? "combine" : "take out `" + s + "`") : "combine";
-      var fmove = S.length > 1 ? (family === "num" ? "Add the numbers in front of `" + s + "`." : "Take out `" + s + "` as a common factor.") : "";
+      var fmove = S.length > 1 ? (family === "num" ? "Combine the coefficients of `" + s + "`." : "Factorize `" + s + "` out as a common factor.") : "";
       if (oChanged) fmove += (fmove ? " " : "") + "Combine the like terms on the right.";
       var to2 = { L: lhs, R: polyExpr(Oc) };
       steps.push({ kind: "factor", from: cur, to: to2, note: fnote, move: fmove, wrongs: fw });
@@ -552,26 +552,26 @@
   var TRAPS = {
     every:   { name: "Not multiplying every term", tip: "Multiply every term on both sides, including the terms with no fraction. `[[3/h]] − [[1/k]] = 2` times `hk` gives `3k − h = 2hk`." },
     bracket: { name: "Multiplying only the first term in a bracket", tip: "Multiply every term inside the bracket. `8(b − 1) = 8b − 8`, not `8b − 1`." },
-    cross:   { name: "Cross-multiplying the wrong way", tip: "Each top is multiplied by the bottom on the other side. `[[5/h + k]] = [[k/h − 3]]` gives `5(h − 3) = k(h + k)`." },
-    cancel:  { name: "Cancelling a letter from one term on the top", tip: "You may cancel only a factor of the whole top. In `[[3x − y/y]]` the `y` is in one term only, so multiply both sides by `y`." },
+    cross:   { name: "Cross-multiplying the wrong way", tip: "Each numerator is multiplied by the other denominator. `[[5/h + k]] = [[k/h − 3]]` gives `5(h − 3) = k(h + k)`." },
+    cancel:  { name: "Cancelling a letter from one term of the numerator", tip: "You may cancel only a factor of the whole numerator. In `[[3x − y/y]]`, `y` is in one term only, so multiply both sides by `y`." },
     square:  { name: "Writing k × k as 2k", tip: "`k × k = k²`. So `k(h + k) = hk + k²`." },
     move:    { name: "Moving a term without changing its sign", tip: "A term changes sign when it crosses to the other side. `3a + b = 8b − 8` gives `3a = 8b − 8 − b`." },
     early:   { name: "Dividing while the subject is still on both sides", tip: "First move every term with the subject to the left. `ky = 3x − y` gives `ky + y = 3x`." },
-    combine: { name: "Combining like terms wrongly", tip: "Add the numbers in front, with their signs. `5b − 8b = −3b` and `8b − b = 7b`." },
-    one:     { name: "Losing the 1 when taking out the subject", tip: "`y` is `1 × y`, so taking `y` out of `ky + y` leaves `k + 1`: `y(k + 1)`." },
-    factor:  { name: "Taking out the subject wrongly", tip: "Divide each subject term by the subject and keep its sign. `Ax − 4Cx = x(A − 4C)`." },
-    part:    { name: "Dividing only one term", tip: "Divide the whole of the other side. `3a = 7b − 8` gives `a = [[7b − 8/3]]`." },
+    combine: { name: "Combining like terms wrongly", tip: "Combine the coefficients, keeping their signs. `5b − 8b = −3b` and `8b − b = 7b`." },
+    one:     { name: "Losing the 1 when factorizing out the subject", tip: "`y` is `1 × y`, so factorizing `y` out of `ky + y` leaves `k + 1`: `y(k + 1)`." },
+    factor:  { name: "Factorizing out the subject wrongly", tip: "Divide each subject term by the subject and keep its sign. `Ax − 4Cx = x(A − 4C)`." },
+    part:    { name: "Dividing only one term", tip: "Divide every term on the other side. `3a = 7b − 8` gives `a = [[7b − 8/3]]`." },
     bottom:  { name: "Dividing by only part of the bracket", tip: "Divide by the whole bracket. `y(k + 1) = 3x` gives `y = [[3x/k + 1]]`." },
     neg:     { name: "Losing the minus sign when dividing", tip: "Dividing by a negative number changes every sign. `−3a = 5b − 4` gives `a = [[4 − 5b/3]]`." },
-    inv:     { name: "Dividing the wrong way round", tip: "Divide the other side by what is in front of the subject. `3a = 7b − 8` gives `a = [[7b − 8/3]]`." },
+    inv:     { name: "Dividing in the wrong order", tip: "Divide the other side by what multiplies the subject. `3a = 7b − 8` gives `a = [[7b − 8/3]]`." },
     minus:   { name: "Subtracting instead of dividing", tip: "`3a` means `3 × a`, so divide both sides by `3`. Do not subtract `3`." },
-    tidy:    { name: "Changing the signs on only the top or only the bottom", tip: "Change every sign on the top and on the bottom together. `[[−C/A − 3B]] = [[C/3B − A]]`." },
-    change:  { name: "Working out the change wrongly", tip: "Write the answer as `n = [[7/2]] − [[5/2]]m`. Adding `2` to `m` changes `n` by `−[[5/2]] × 2 = −5`." }
+    tidy:    { name: "Changing signs in only the numerator or denominator", tip: "Change every sign in both the numerator and denominator. `[[−C/A − 3B]] = [[C/3B − A]]`." },
+    change:  { name: "Working out the change wrongly", tip: "Write the answer as `n = [[7/2]] − [[5/2]]m`. If `m` increases by `2`, `n` changes by `−[[5/2]] × 2 = −5`." }
   };
 
   var KINDS = { one: "Subject in one term", num: "Subject in two terms, numbers in front", let: "Subject in two terms, letters in front" };
   var KIND_ORDER = ["one", "num", "let"];
-  var STEP_KINDS = { clear: "Clear the fractions", expand: "Expand the brackets", collect: "Collect the subject terms", factor: "Make the subject one term", divide: "Divide" };
+  var STEP_KINDS = { clear: "Clear the fractions", expand: "Expand the brackets", collect: "Collect the subject terms", factor: "Combine or factorize the subject", divide: "Divide" };
   var STEP_ORDER = ["clear", "expand", "collect", "factor", "divide"];
   function stepKind(k) { return k === "tidy" ? "divide" : k; }
 
@@ -687,7 +687,7 @@
     var line = polyExpr(tidyOrder(pScale(it.answer.top, div(1, c.bot))));
     return { kind: "change", from: it.steps[it.steps.length - 1].to, inc: inc, change: c.change, opts: opts, info: c, split: line,
       ask: "If the value of `" + o + "` is increased by `" + inc + "`, write down the change in the value of `" + s + "`.",
-      move: "Write the answer as `" + s + " = " + sumStr(line) + "`.<br>`" + o + "` up by `" + inc + "` changes `" + s + "` by `" + num(c.coef) + " × " + inc + " = " + num(c.change) + "`." };
+      move: "Write the answer as `" + s + " = " + sumStr(line) + "`.<br>If `" + o + "` increases by `" + inc + "`, `" + s + "` changes by `" + num(c.coef) + " × " + inc + " = " + num(c.change) + "`." };
   }
   function stemOf(f, F, L, nums) {
     var fm = mh(eqStr(F)), s = mh(L.s);
@@ -703,8 +703,8 @@
     var rows = [[sumStr(it.formula.L), "=", sumStr(it.formula.R), ""]], st = it.steps.filter(function (x) { return x.kind !== "change"; });
     var kinds = st.map(function (x) { return x.kind; }), has = function (k) { return kinds.indexOf(k) >= 0; }, s = it.s;
     var g1 = has("clear") ? (has("expand") ? "Clear the fractions, then expand:" : "Clear the fractions:") : "Expand the brackets:";
-    var g2 = !has("factor") ? "Collect:" : it.family === "let" ? "Collect, then take `" + s + "` out:" : it.family === "num" ? "Collect, then add the numbers in front:" : "Collect, then combine like terms:";
-    if (!has("collect")) g2 = it.family === "let" ? "Take `" + s + "` out:" : "Combine like terms:";
+    var g2 = !has("factor") ? "Collect:" : it.family === "let" ? "Collect, then factorize `" + s + "` out:" : it.family === "num" ? "Collect, then combine the coefficients:" : "Collect, then combine like terms:";
+    if (!has("collect")) g2 = it.family === "let" ? "Factorize `" + s + "` out:" : "Combine like terms:";
     var g3 = has("tidy") ? "Divide, then tidy the signs:" : "Divide:";
     var done = {};
     st.forEach(function (x) {
@@ -716,7 +716,7 @@
   }
   // the universal start in short, as this question used it
   function shortStart(it) {
-    var w = { clear: "clear the fractions", expand: "expand", collect: "collect", factor: it.family === "let" ? "take `" + it.s + "` out" : it.family === "num" ? "add the numbers in front" : "combine", divide: "divide", tidy: "tidy the signs" };
+    var w = { clear: "clear the fractions", expand: "expand", collect: "collect", factor: it.family === "let" ? "factorize `" + it.s + "` out" : it.family === "num" ? "combine the coefficients" : "combine", divide: "divide", tidy: "tidy the signs" };
     var a = it.steps.filter(function (x) { return x.kind !== "change"; }).map(function (x) { return w[x.kind]; }).join(", ");
     return a.charAt(0).toUpperCase() + a.slice(1) + ".";
   }
@@ -727,31 +727,31 @@
     if (it.b) {
       var c = it.b.info, o = it.others[0], s = it.s;
       out.push({ part: "(b)" });
-      out.push({ p: ["From (a), `" + s + " = " + sumStr(it.b.split) + "`.", "`" + o + "` up by `" + it.b.inc + "` changes `" + s + "` by `" + num(c.coef) + " × " + it.b.inc + " = " + num(c.change) + "`.", "So " + changeText(c.change, s) + "."] });
+      out.push({ p: ["From (a), `" + s + " = " + sumStr(it.b.split) + "`.", "If `" + o + "` increases by `" + it.b.inc + "`,", "`" + s + "` changes by `" + num(c.coef) + " × " + it.b.inc + " = " + num(c.change) + "`.", "So " + changeText(c.change, s) + "."] });
     }
     return out;
   }
-  // numbers for the check: small whole numbers for the other letters that give a whole-number subject
+  // numbers for the check: small whole numbers (avoiding 0 and 1) for the other letters that give a clean subject
   function checkOf(it) {
     var others = it.others, best = null;
     function tryVals(vals) {
-      var sv = ansVal(it.answer, vals); if (!sv || !isInt(sv) || isZero(sv) || Math.abs(sv.n) > 60) return;
+      var sv = ansVal(it.answer, vals); if (!sv || !terminates(sv) || sv.d > 8 || isZero(sv) || Math.abs(val(sv)) > 60) return;
       var v2 = {}; for (var k in vals) v2[k] = vals[k]; v2[it.s] = sv;
       try {
         var l = evalE(it.formula.L, v2), r = evalE(it.formula.R, v2);
-        if (!eq(l, r) || !terminates(l)) return;
-        var score = Math.abs(sv.n) + Math.abs(val(l)) / 4 + others.reduce(function (a, x) { return a + Math.abs(vals[x].n) + (vals[x].n === 0 ? 3 : 0); }, 0) + (isInt(l) ? 0 : 5) + (isZero(l) ? 4 : 0);
+        if (!eq(l, r) || !terminates(l) || l.d > 100) return;
+        var score = Math.abs(val(sv)) + (isInt(sv) ? 0 : 25) + Math.abs(val(l)) / 4 + others.reduce(function (a, x) { return a + Math.abs(vals[x].n); }, 0) + (isInt(l) ? 0 : 5) + (isZero(l) ? 4 : 0);
         if (!best || score < best.score) best = { vals: vals, s: sv, side: l, score: score };
       } catch (e) { }
     }
-    var R = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
+    var R = [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
     if (others.length === 1) R.forEach(function (a) { var v = {}; v[others[0]] = Q(a); tryVals(v); });
     else if (others.length === 2) R.forEach(function (a) { R.forEach(function (b) { var v = {}; v[others[0]] = Q(a); v[others[1]] = Q(b); tryVals(v); }); });
     else R.forEach(function (a) { R.forEach(function (b) { R.slice(0, 6).forEach(function (c) { var v = {}; v[others[0]] = Q(a); v[others[1]] = Q(b); v[others[2]] = Q(c); tryVals(v); }); }); });
     if (!best) return null;
     var list = others.map(function (x) { return "`" + x + " = " + ns(best.vals[x].n) + "`"; });
     var take = list.length === 1 ? list[0] : list.slice(0, -1).join(", ") + " and " + list[list.length - 1];
-    return "Check with numbers on the calculator: take " + take + ". The answer gives `" + it.s + " = " + ns(best.s.n) + "`. Put these into each side of the formula: both sides give `" + dec(best.side) + "`, so the answer fits.";
+    return "Check on the calculator: substitute " + take + ". The answer gives `" + it.s + " = " + dec(best.s) + "`. Substitute these into both sides of the formula: both give `" + dec(best.side) + "`.";
   }
   // optional routes, behind "Show a faster route"
   function fasterOf(it, run, f, nums) {
@@ -777,13 +777,13 @@
     if (f.recip) {
       var h = it.others[0], a = nums[1], c1 = nums[2], c3 = nums[3];
       var lhs = c1 === 1 ? "[[1/" + s + "]]" : "[[" + c1 + "/" + s + "]]";
-      out.push("Or get `" + lhs + "` on its own first. This gives `" + lhs + " = [[" + a + "/" + h + "]] − " + c3 + " = [[" + a + " − " + c3 + h + "/" + h + "]]`. Then turn both sides upside down" + (c1 === 1 ? "" : " and multiply by `" + c1 + "`") + ". So `" + s + " = " + sumStr(it.steps[it.steps.length - 1].to.R) + "`.");
+      out.push("Or isolate `" + lhs + "` first. This gives `" + lhs + " = [[" + a + "/" + h + "]] − " + c3 + " = [[" + a + " − " + c3 + h + "/" + h + "]]`. Then take the reciprocal of both sides" + (c1 === 1 ? "" : " and multiply by `" + c1 + "`") + ". So `" + s + " = " + sumStr(it.steps[it.steps.length - 1].to.R) + "`.");
     }
     if (it.b) {
       var o = it.others[0], vals0 = {}, vals1 = {};
       vals0[o] = Q(0); vals1[o] = Q(it.b.inc);
       var n0 = ansVal(it.answer, vals0), n1 = ansVal(it.answer, vals1);
-      out.push("For (b), you may also put `" + o + " = 0` and `" + o + " = " + it.b.inc + "` into the answer. This gives `" + s + " = " + num(n0) + "` and `" + s + " = " + num(n1) + "`. So `" + s + "` changes by `" + num(sub(n1, n0)) + "`.");
+      out.push("For (b), you may also substitute `" + o + " = 0` and `" + o + " = " + it.b.inc + "` into the answer. This gives `" + s + " = " + num(n0) + "` and `" + s + " = " + num(n1) + "`. So `" + s + "` changes by `" + num(sub(n1, n0)) + "`.");
     }
     if (it.check) out.push(it.check);
     return out;
@@ -803,7 +803,7 @@
     var others = lettersOf(F.L, lettersOf(F.R, [])).filter(function (x) { return x !== L.s; });
     others = L.o.filter(function (x) { return others.indexOf(x) >= 0; });
     var it = {
-      form: key, paper: f.paper, label: real ? f.paper : "Twin of " + f.paper, real: !!real, s: L.s, others: others, letters: [L.s].concat(others),
+      form: key, paper: f.paper, label: real ? f.paper : "Like DSE " + f.paper, real: !!real, s: L.s, others: others, letters: [L.s].concat(others),
       formula: F, family: run.family, kind: run.family, steps: run.steps, answer: run.answer, sig: signature(run), nums: nums, L: L
     };
     it.kindName = KINDS[it.kind];
@@ -881,9 +881,9 @@
   function rowsSpec(it) {
     // two subject terms: one row before they become one term and one after (owner, 2026-11-29)
     var s = it.s, r = [{ t: "first", label: it.hasFrac ? "Clear the fractions" : "Expand the brackets" }];
-    if (it.family === "one") r.push({ t: "one", label: "Collect `" + s + "` into one term" });
+    if (it.family === "one") r.push({ t: "one", label: "Put the `" + s + "` term on one side" });
     else r.push({ t: "col", label: "Collect the `" + s + "` terms on the left" },
-      { t: "one", label: it.family === "let" ? "Take `" + s + "` out as a common factor" : "Add the numbers in front of `" + s + "`" });
+      { t: "one", label: it.family === "let" ? "Factorize `" + s + "` out as a common factor" : "Combine the coefficients of `" + s + "`" });
     r.push({ t: "ans", label: "Answer" });
     if (it.b) r.push({ t: "b", label: "(b) Change in `" + it.s + "`" });
     return r;
@@ -977,7 +977,7 @@
       if (!cands.length) continue;
       var st = pick(cands), first = st === it.steps[0];
       return { kind: stepKind(st.kind), src: it, step: st, opts: st.opts, first: first,
-        show: (first ? "Make " + mh(it.s) + " the subject of the formula" : "Making " + mh(it.s) + " the subject, the last line is") + "<span class=\"qdisp\">" + mh(eqStr(st.from)) + "</span>",
+        show: (first ? "Make " + mh(it.s) + " the subject of the formula:" : "Current line (make " + mh(it.s) + " the subject):") + "<span class=\"qdisp\">" + mh(eqStr(st.from)) + "</span>",
         prompt: "What is the next line?" };
     }
     throw new Error("no step of kind " + kind);

@@ -179,7 +179,7 @@
     var hlFrom = (extraHlFrom ? extraHlFrom + ", " : "") + H1 + (p === 1 ? "" : p) + HC + u + " = " + H2 + (qv === 1 ? "" : qv) + HC + v;
     var hlTo = (extraHlTo ? extraHlTo + ", " : "") + u + " : " + v + " = " + H2 + ur + HC + " : " + H1 + vr + HC;
     var move = g === 1
-      ? "From `" + H1 + (p === 1 ? "" : p) + HC + u + " = " + H2 + (qv === 1 ? "" : qv) + HC + v + "`, swap the numbers:<br>`" + u + " : " + v + " = " + H2 + ur + HC + " : " + H1 + vr + HC + "`."
+      ? "From `" + H1 + (p === 1 ? "" : p) + HC + u + " = " + H2 + (qv === 1 ? "" : qv) + HC + v + "`, swap the coefficients:<br>`" + u + " : " + v + " = " + H2 + ur + HC + " : " + H1 + vr + HC + "`."
       : "From `" + H1 + p + HC + u + " = " + H2 + qv + HC + v + "`, swap: `" + u + " : " + v + " = " + H2 + qv + HC + " : " + H1 + p + HC + "`.<br>Divide by `" + g + "`: `" + u + " : " + v + " = " + H2 + ur + HC + " : " + H1 + vr + HC + "`.";
     // Real wrong moves only: not swapping, plus any the caller knows for this question
     var wrongs = [{
@@ -195,10 +195,10 @@
       hlFrom: hlFrom,
       hlTo: hlTo,
       hlRows: hlRowsFromStr(hlFrom).concat(hlRowsFromStr(hlTo)),
-      show: "From the relation" + "<span class=\"qdisp\">" + mh(baseFrom) + (extraFrom ? "<br>" + mh(extraFrom) : "") + "</span>",
-      prompt: extraTo ? "Write both pairwise ratios:" : "Write the pairwise ratio:",
+      show: "From the equation" + "<span class=\"qdisp\">" + mh(baseFrom) + (extraFrom ? "<br>" + mh(extraFrom) : "") + "</span>",
+      prompt: extraTo ? "Write both two-letter ratios:" : "Write the two-letter ratio:",
       move: move,
-      how: "Write the pairwise ratio:",
+      how: "Write the two-letter ratio:",
       rightVal: [ur, vr],
       opts: optsFor({ key: toStr, canon: pre + r2Canon(ur, vr) }, wrongs)
     };
@@ -263,8 +263,8 @@
     if (sharedPos === "first" ? (A !== r2a || C !== r2b) : (B !== r2a || C !== r2b)) hlRowsFull.push(scaled2);
     hlRowsFull.push([L1 + " : " + L2 + " : " + L3, "=", sharedPos === "first" ? HO + A + HC + " : " + H1 + B + HC + " : " + H2 + C + HC : H1 + A + HC + " : " + H2 + B + HC + " : " + HO + C + HC]);
 
-    var move = "Shared `" + sharedL + "`: LCM of `" + HO + sNum1 + HC + "` and `" + HO + sNum2 + HC + "` is `" + HO + sLcm + HC + "`.<br>" +
-      "Scale `" + other1 + "` and `" + other2 + "` to join: `" + ht + "`.";
+    var move = "Shared letter `" + sharedL + "`: LCM of `" + HO + sNum1 + HC + "` and `" + HO + sNum2 + HC + "` is `" + HO + sLcm + HC + "`.<br>" +
+      "Scale both ratios to join: `" + ht + "`.";
     return {
       kind: "lcm",
       from: f1 + ", " + f2,
@@ -322,7 +322,7 @@
     var midK = "[[" + nVal + "k/" + dVal + "k]]";
     var ratioDisp = letters.join(" : ") + " = " + vals.join(" : ");
     var kList = letters.map(function (L, idx) { return "`" + hlCols[idx] + L + " = " + kTerm(vals[idx], "k") + HC + "`"; }).join(", ");
-    var move = "Put " + kList + ":<br>" +
+    var move = "Let " + kList + ":<br>" +
       "`" + subFrac + " = " + midK + " = " + hlTo + "`.";
 
     // Real wrong moves: putting one letter's number in for another (swap two letters)
@@ -357,17 +357,20 @@
       show: "Given `" + ratioDisp + "`, find" + "<span class=\"qdisp\">" + mh(targetStr) + "</span>",
       prompt: "Substitute `k` and simplify:",
       move: move,
-      how: "Put " + letters.map(function (L, i) { return L + " = " + kTerm(vals[i], "k"); }).join(", ") + ":",
+      how: "Let " + letters.map(function (L, i) { return L + " = " + kTerm(vals[i], "k"); }).join(", ") + ":",
       opts: optsFor({ key: toStr, canon: valCanon(ansQ) }, wrongs)
     };
   }
 
   /* ---------- Calculator check: CALC asks for A, B, C (never SOLVE) ---------- */
   function calcCheck(letters, V, rels, tgt) {
+    var hasFrac = String(tgt[1]).indexOf("/") >= 0 || rels.some(function (r) { return String(r[1]).indexOf("/") >= 0; });
     return [
-      "Use `A`, `B`, `C` for `" + letters.join("`, `") + "`.<br>When CALC asks, enter `A = " + V[0] + "`, `B = " + V[1] + "`, `C = " + V[2] + "`.",
-      rels.map(function (r) { return "Type `" + r[0] + "` and press CALC. It gives `" + r[1] + "`."; }).join("<br>"),
-      "Type `" + tgt[0] + "` and press CALC.<br>It gives `" + tgt[1] + "`, the same as the answer."
+      "Use `A`, `B`, `C` for `" + letters.join("`, `") + "`.<br>Press CALC, then enter `A = " + V[0] + "`, `B = " + V[1] + "`, `C = " + V[2] + "`.",
+      rels.map(function (r) {
+        return "Type `" + r[0] + "` and press CALC.<br>It gives `" + r[1] + "`" + (r[2] ? " (checking `" + r[2] + "`)." : ".");
+      }).join("<br>"),
+      "Type `" + tgt[0] + "` and press CALC.<br>It gives `" + tgt[1] + "`, the same as the answer." + (hasFrac ? "<br>Press a b/c if the calculator shows a decimal." : "")
     ];
   }
 
@@ -401,7 +404,7 @@
         [H1 + m + HC + L1, "=", H2 + n + HC + L3],
         [L1 + " : " + L3, "=", H2 + r2a + HC + " : " + H1 + r2b + HC]
       ];
-      st1.show = "Write both pairwise ratios:" + "<span class=\"qdisp\">" + mh("[[" + L1 + "/" + L2 + "]] = [[" + p + "/" + qv + "]]") + "<br>" + mh(eqPV(m, L1, n, L3)) + "</span>";
+      st1.show = "Write both two-letter ratios:" + "<span class=\"qdisp\">" + mh("[[" + L1 + "/" + L2 + "]] = [[" + p + "/" + qv + "]]") + "<br>" + mh(eqPV(m, L1, n, L3)) + "</span>";
       steps.push(st1);
 
       var st2 = makeLcmStep(L1, L2, L3, p, qv, r2a, r2b, "first", [A, B, C]);
@@ -413,7 +416,7 @@
       answerText = "`" + st3.to + "`";
       solution = [{
         eqs: [
-          { how: "1. Pairwise ratios first:" },
+          { how: "1. Two-letter ratios first:" },
           [L1 + " : " + L2, "=", HO + p + HC + " : " + H1 + qv + HC],
           [H1 + m + HC + L1, "=", H2 + n + HC + L3],
           [L1 + " : " + L3, "=", HO + r2a + HC + " : " + H2 + r2b + HC],
@@ -421,7 +424,7 @@
           [L1 + " : " + L2, "=", HO + A + HC + " : " + H1 + B + HC],
           [L1 + " : " + L3, "=", HO + A + HC + " : " + H2 + C + HC],
           [L1 + " : " + L2 + " : " + L3, "=", HO + A + HC + " : " + H1 + B + HC + " : " + H2 + C + HC],
-          { how: "3. Put " + L1 + " = " + A + "k, " + L2 + " = " + B + "k, " + L3 + " = " + C + "k:" },
+          { how: "3. Let " + L1 + " = " + A + "k, " + L2 + " = " + B + "k, " + L3 + " = " + C + "k:" },
           [st3.hlFrom, "=", st3.subFracPlain],
           ["", "=", st3.midK],
           ["", "=", st3.hlTo]
@@ -436,10 +439,10 @@
       var Av = A * mulC, Bv = B * mulC, Cv = C * mulC;
       var tNum = sp.t1 * Bv + sp.t2 * Cv, tDen = sp.u1 * Av + sp.u2 * Bv;
       calc = calcCheck(letterList, [Av, Bv, Cv],
-        [["A ÷ B", plainFrac(Q(Av, Bv))], [lin2(m, "A", -n, "C"), m * Av - n * Cv]],
+        [["A ÷ B", plainFrac(Q(Av, Bv))], [lin2(m, "A", -n, "C"), m * Av - n * Cv, eqPV(m, L1, n, L3)]],
         ["(" + lin2(sp.t1, "B", sp.t2, "C") + ") ÷ (" + lin2(sp.u1, "A", sp.u2, "B") + ")", plainFrac(Q(tNum, tDen))]);
       var dec = terminatingDec(st3.ansQ);
-      if (dec) other.push("`" + st3.to + "` terminates, so you can also write `" + dec + "`.");
+      if (dec) other.push("`" + st3.to + "` is an exact decimal, so you can also write `" + dec + "`.");
       ansCheck = { kind: "val", q: st3.ansQ };
       qCheck = function (vals) {
         var td = sp.u1 * vals[0] + sp.u2 * vals[1];
@@ -486,11 +489,11 @@
         prompt: "Expand and collect like terms:",
         move: "Multiply by `(" + L2 + " + " + L3 + ")`: `" + lin2(e1, L2, e2, L3) + " = " + lin2(rhs, L2, rhs, L3) + "`.<br>" +
           "Collect: `" + hlT1 + "`.",
-        how: "Clear fraction and collect:",
+        how: "Clear the fraction and collect like terms:",
         opts: optsFor({ key: eqB, canon: eqCanon(bC, cC) }, w1)
       });
 
-      // Step 2: both pairwise ratios
+      // Step 2: both two-letter ratios
       var pr1 = rat2Eq(L1, L3, aR, cR1), pr2 = rat2Eq(L2, L3, bR, cR);
       var to2 = pr1 + ", " + pr2;
       var hlF2 = H1 + p + HC + L1 + " = " + H2 + qv + HC + L3 + ", " + H1 + (bC === 1 ? "" : bC) + HC + L2 + " = " + H2 + (cC === 1 ? "" : cC) + HC + L3;
@@ -514,10 +517,10 @@
           [L2 + " : " + L3, "=", H2 + bR + HC + " : " + H1 + cR + HC]
         ],
         show: "From both equations<span class=\"qdisp\">" + mh(eqPV(p, L1, qv, L3)) + "<br>" + mh(eqB) + "</span>",
-        prompt: "Write both pairwise ratios:",
+        prompt: "Write both two-letter ratios:",
         move: "Swap each pair: `" + L1 + " : " + L3 + " = " + H2 + aR + HC + " : " + H1 + cR1 + HC + "`<br>" +
           "and `" + L2 + " : " + L3 + " = " + H2 + bR + HC + " : " + H1 + cR + HC + "`.",
-        how: "Write both pairwise ratios:",
+        how: "Write both two-letter ratios:",
         opts: optsFor({ key: to2, canon: r2Canon(aR, cR1) + "|" + r2Canon(bR, cR) }, w2)
       });
 
@@ -532,7 +535,7 @@
       answerText = "`" + st4.to + "`";
       solution = [{
         eqs: [
-          { how: "1. Pairwise ratios first:" },
+          { how: "1. Two-letter ratios first:" },
           [H1 + p + HC + L1, "=", H2 + qv + HC + L3],
           [L1 + " : " + L3, "=", H1 + aR + HC + " : " + HO + cR1 + HC],
           ["[[" + lin2(e1, L2, e2, L3) + "/" + L2 + " + " + L3 + "]]", "=", String(rhs)],
@@ -543,7 +546,7 @@
           [L1 + " : " + L3, "=", H1 + A + HC + " : " + HO + C + HC],
           [L2 + " : " + L3, "=", H2 + B + HC + " : " + HO + C + HC],
           [L1 + " : " + L2 + " : " + L3, "=", H1 + A + HC + " : " + H2 + B + HC + " : " + HO + C + HC],
-          { how: "3. Put " + L1 + " = " + A + "k, " + L2 + " = " + B + "k, " + L3 + " = " + C + "k:" },
+          { how: "3. Let " + L1 + " = " + A + "k, " + L2 + " = " + B + "k, " + L3 + " = " + C + "k:" },
           [st4.hlFrom, "=", st4.subFracPlain],
           ["", "=", st4.midK],
           ["", "=", st4.hlTo]
@@ -551,7 +554,7 @@
       }];
       rows = [
         { t: "rat2", label: "From `" + eqPV(p, L1, qv, L3) + "`, write `" + L1 + " : " + L3 + "`", lhs: L1 + " : " + L3, ans: [aR, cR1] },
-        { t: "rat2", label: "Solve the equation for `" + L2 + " : " + L3 + "`", lhs: L2 + " : " + L3, ans: [bR, cR] },
+        { t: "rat2", label: "Clear the fraction to find `" + L2 + " : " + L3 + "`", lhs: L2 + " : " + L3, ans: [bR, cR] },
         { t: "rat3", label: "Match the shared letter", lhs: L1 + " : " + L2 + " : " + L3, ans: [A, B, C] },
         { t: "val", label: "Substitute `k` and simplify", lhs: "[[" + topTarget + "/" + botTarget + "]]", ans: st4.ansQ }
       ];
@@ -559,10 +562,10 @@
       var Av = A * mulC, Bv = B * mulC, Cv = C * mulC;
       var tNum = sp.t1 * Av + sp.t2 * Bv, tDen = sp.u1 * Bv + sp.u2 * Cv;
       calc = calcCheck(letterList, [Av, Bv, Cv],
-        [[lin2(p, "A", -qv, "C"), p * Av - qv * Cv], ["(" + lin2(e1, "B", e2, "C") + ") ÷ (B + C)", plainFrac(Q(e1 * Bv + e2 * Cv, Bv + Cv))]],
+        [[lin2(p, "A", -qv, "C"), p * Av - qv * Cv, eqPV(p, L1, qv, L3)], ["(" + lin2(e1, "B", e2, "C") + ") ÷ (B + C)", plainFrac(Q(e1 * Bv + e2 * Cv, Bv + Cv))]],
         ["(" + lin2(sp.t1, "A", sp.t2, "B") + ") ÷ (" + lin2(sp.u1, "B", sp.u2, "C") + ")", plainFrac(Q(tNum, tDen))]);
       var dec = terminatingDec(st4.ansQ);
-      if (dec) other.push("`" + st4.to + "` terminates, so you can also write `" + dec + "`.");
+      if (dec) other.push("`" + st4.to + "` is an exact decimal, so you can also write `" + dec + "`.");
       ansCheck = { kind: "val", q: st4.ansQ };
       qCheck = function (vals) {
         var d0 = vals[1] + vals[2], td = sp.u1 * vals[1] + sp.u2 * vals[2];
@@ -590,7 +593,7 @@
         { key: rat2Eq(L1, L3, e2 / gF, e1 / gF), canon: "AC:" + r2Canon(e2, e1), trap: "fakeratio" },
         { key: rat2Eq(L2, L3, 1, f1), canon: "BC:" + r2Canon(1, f1), trap: "fakeratio" }
       ]);
-      st1.show = "From the relations<span class=\"qdisp\">" + mh(eqPV(p, L1, qv, L2)) + "<br>" + mh(relQ) + "</span>";
+      st1.show = "From the equations<span class=\"qdisp\">" + mh(eqPV(p, L1, qv, L2)) + "<br>" + mh(relQ) + "</span>";
       steps.push(st1);
 
       var lhsK = e1 * A, rhsK = rhs * f1 * B, cCoef = rhs - e2, rhsNet = rhsK - lhsK;
@@ -628,11 +631,11 @@
           [cCoef + L3, "=", H2 + rhsNet + "k" + HC],
           [L1 + " : " + L2 + " : " + L3, "=", H1 + A + HC + " : " + HO + B + HC + " : " + H2 + C + HC]
         ],
-        show: "Put `" + L1 + " = " + A + "k`, `" + L2 + " = " + B + "k` into" + "<span class=\"qdisp\">" + mh("[[" + lin2(e1, L1, -e2, L3) + "/" + lin2(f1, L2, -1, L3) + "]] = " + rhs) + "</span>",
+        show: "Substitute `" + L1 + " = " + A + "k`, `" + L2 + " = " + B + "k` into" + "<span class=\"qdisp\">" + mh("[[" + lin2(e1, L1, -e2, L3) + "/" + lin2(f1, L2, -1, L3) + "]] = " + rhs) + "</span>",
         prompt: "Solve for `" + L3 + "` to find `" + L1 + " : " + L2 + " : " + L3 + "`:",
-        move: "Put `" + H1 + L1 + " = " + A + "k" + HC + "`, `" + HO + L2 + " = " + B + "k" + HC + "`: `" + lhsK + "k − " + e2 + L3 + " = " + rhsK + "k − " + rhs + L3 + "`.<br>" +
+        move: "Let `" + H1 + L1 + " = " + A + "k" + HC + "`, `" + HO + L2 + " = " + B + "k" + HC + "`: `" + lhsK + "k − " + e2 + L3 + " = " + rhsK + "k − " + rhs + L3 + "`.<br>" +
           "Solve: `" + cCoef + L3 + " = " + rhsNet + "k`, so `" + H2 + L3 + " = " + C + "k" + HC + "` and `" + hlT2 + "`.",
-        how: "Put " + L1 + " = " + A + "k, " + L2 + " = " + B + "k:",
+        how: "Let " + L1 + " = " + A + "k, " + L2 + " = " + B + "k:",
         opts: optsFor({ key: to2, canon: r3Canon(A, B, C) }, w2)
       });
 
@@ -642,15 +645,15 @@
       answerText = "(a) `" + to2 + "`<br>(b) `" + st3.to + "`";
       solution = [{
         eqs: [
-          { how: "1. Pairwise ratio from " + eqPV(p, L1, qv, L2) + ":" },
+          { how: "1. Two-letter ratio from " + eqPV(p, L1, qv, L2) + ":" },
           [L1 + " : " + L2, "=", H1 + A + HC + " : " + HO + B + HC],
-          { how: "2. Put " + L1 + " = " + A + "k, " + L2 + " = " + B + "k:" },
+          { how: "2. Let " + L1 + " = " + A + "k, " + L2 + " = " + B + "k:" },
           ["[[" + lin2(e1, L1, -e2, L3) + "/" + lin2(f1, L2, -1, L3) + "]]", "=", String(rhs)],
           [lhsK + "k − " + e2 + L3, "=", rhsK + "k − " + rhs + L3],
           [cCoef + L3, "=", rhsNet + "k"],
           [L3, "=", H2 + C + "k" + HC],
           [L1 + " : " + L2 + " : " + L3, "=", H1 + A + HC + " : " + HO + B + HC + " : " + H2 + C + HC],
-          { how: "3. Put " + L1 + " = " + A + "k, " + L2 + " = " + B + "k, " + L3 + " = " + C + "k:" },
+          { how: "3. Let " + L1 + " = " + A + "k, " + L2 + " = " + B + "k, " + L3 + " = " + C + "k:" },
           [st3.hlFrom, "=", st3.subFracPlain],
           ["", "=", st3.midK],
           ["", "=", st3.hlTo]
@@ -665,10 +668,10 @@
       var Av = A * mulC, Bv = B * mulC, Cv = C * mulC;
       var tNum = sp.t1 * Av + sp.t2 * Bv, tDen = sp.u1 * Bv + sp.u2 * Cv;
       calc = calcCheck(letterList, [Av, Bv, Cv],
-        [[lin2(p, "A", -qv, "B"), p * Av - qv * Bv], ["(" + lin2(e1, "A", -e2, "C") + ") ÷ (" + lin2(f1, "B", -1, "C") + ")", plainFrac(Q(e1 * Av - e2 * Cv, f1 * Bv - Cv))]],
+        [[lin2(p, "A", -qv, "B"), p * Av - qv * Bv, eqPV(p, L1, qv, L2)], ["(" + lin2(e1, "A", -e2, "C") + ") ÷ (" + lin2(f1, "B", -1, "C") + ")", plainFrac(Q(e1 * Av - e2 * Cv, f1 * Bv - Cv))]],
         ["(" + lin2(sp.t1, "A", sp.t2, "B") + ") ÷ (" + lin2(sp.u1, "B", sp.u2, "C") + ")", plainFrac(Q(tNum, tDen))]);
       var dec = terminatingDec(st3.ansQ);
-      if (dec) other.push("`" + st3.to + "` terminates, so you can also write `" + dec + "`.");
+      if (dec) other.push("`" + st3.to + "` is an exact decimal, so you can also write `" + dec + "`.");
       ansCheck = { kind: "val", q: st3.ansQ, partA: [A, B, C] };
       qCheck = function (vals) {
         var d0 = f1 * vals[1] - vals[2], td = sp.u1 * vals[1] + sp.u2 * vals[2];
@@ -693,16 +696,16 @@
   /* ---------- The 3 HKDSE Paper 1 questions & families ---------- */
   // Families follow the cue a student can see: does one relation hold all three letters?
   var KINDS = {
-    join: "Each relation has two letters",
-    solve: "One relation has all three letters"
+    join: "Two letters per equation",
+    solve: "Three letters in one equation"
   };
   var FAM_SHORT = {
-    join: "Two letters each",
-    solve: "All three in one"
+    join: "Two letters per equation",
+    solve: "Three letters in one equation"
   };
   var KIND_ORDER = ["join", "solve"];
   var STEP_KINDS = {
-    pair: "Pairwise ratio",
+    pair: "Two-letter ratio",
     lcm: "Match by LCM",
     third: "Solve for the third letter",
     sub: "Substitute k"
@@ -724,22 +727,22 @@
   var REAL_ORDER = ["2024", "2023", "2020"];
 
   var TRAPS = {
-    noswap:   { name: "Not swapping coefficients in pa = qb", tip: "`pa = qb` gives `a : b = q : p`, not `p : q`. Always swap the two numbers." },
-    fracflip: { name: "Turning a/b = p/q upside down", tip: "`a/b = p/q` already gives `a : b = p : q`. Swap only for `pa = qb`." },
-    fakeratio: { name: "Reading a ratio from a sum or difference", tip: "Only `pa = qb` gives a ratio. A relation with all three letters needs `k`." },
-    cross:    { name: "Wrong cross-multiplication", tip: "Multiply every term on the other side. Keep outer terms paired with outer terms." },
-    sign:     { name: "Sign slip when collecting like terms", tip: "Flip the sign when moving a term across `=`. Watch minus signs in brackets." },
-    nolcm:    { name: "Joining ratios without matching the LCM", tip: "Scale both ratios to the same shared number. Multiply both parts of each ratio." },
-    wrongcol: { name: "Matching or placing the wrong column", tip: "Line up `a : b : c` by letter name. Keep each number under its own letter." },
+    noswap:   { name: "Not swapping coefficients in `pa = qb`", tip: "`pa = qb` gives `a : b = q : p`, not `p : q`. Always swap the two coefficients." },
+    fracflip: { name: "Turning `a/b = p/q` upside down", tip: "`a/b = p/q` already gives `a : b = p : q`. Swap only for `pa = qb`." },
+    fakeratio: { name: "Reading a ratio from a sum or difference", tip: "Only `pa = qb` gives a ratio. An equation with all three letters needs the `k`-method." },
+    cross:    { name: "Wrong cross-multiplication", tip: "Put brackets around the denominator when multiplying across. Multiply every term inside." },
+    sign:     { name: "Sign slip when collecting like terms", tip: "Change the sign when moving a term across `=`. Watch minus signs in brackets." },
+    nolcm:    { name: "Joining ratios without matching the LCM", tip: "Scale both ratios to match the shared letter's LCM. Multiply both parts of each ratio." },
+    wrongcol: { name: "Placing numbers in the wrong order", tip: "Line up `a : b : c` by letter name. Keep each number in its own letter's place." },
     unsimp:   { name: "Not reducing to lowest terms", tip: "Divide ratios and fractions by their HCF. Stop only when the HCF is 1." },
-    subswap:  { name: "Substituting the wrong letter", tip: "Match each letter to `a : b : c` first. Then substitute `pk`, `qk`, `rk` carefully." }
+    subswap:  { name: "Substituting the wrong letter", tip: "Match each letter to `a : b : c` first. Then substitute `a = pk`, `b = qk`, `c = rk` carefully." }
   };
 
   function shortStart() {
-    return "Pairwise ratios first (`pa = qb` gives `a : b = q : p`).<br>" +
+    return "Two-letter ratios first (`pa = qb` gives `a : b = q : p`).<br>" +
       "Join `a : b : c`: match the shared letter by the LCM,<br>" +
-      "or put in `k` and solve for the third letter.<br>" +
-      "Put in `k` and simplify.";
+      "or use the `k`-method to solve for the third letter.<br>" +
+      "Let `a = pk`, `b = qk`, `c = rk` and simplify.";
   }
 
   function signature(key, sp, run) {
@@ -758,7 +761,7 @@
     var it = {
       form: key,
       paper: FORMS[key].paper,
-      label: real ? FORMS[key].paper : "Twin of " + FORMS[key].paper,
+      label: real ? FORMS[key].paper : "Like DSE " + FORMS[key].paper,
       real: !!real,
       spec: clone(sp),
       family: FORMS[key].family,
@@ -950,7 +953,7 @@
       {
         rows: hlRowsFromStr(s0.hlFrom),
         cap: s0.kind === "pair"
-          ? "Step 1: write pairwise ratios first.<br>Spot coefficients to swap or clear fractions."
+          ? "Step 1: write two-letter ratios first.<br>Spot coefficients to swap or clear fractions."
           : "Step 2: match the shared letter using the LCM."
       }
     ];

@@ -9,7 +9,7 @@
   var TABS = { "one-step": "one", "step-by-step": "step", "fill-and-solve": "fill", "progress": "progress" };
   var TAB_HASH = { one: "#one-step", step: "#step-by-step", fill: "#fill-and-solve" };
   var DRILL_NAME = { one: "One step", step: "Step by step", fill: "Fill and solve" };
-  var FAM_SHORT = { full: "All given", pgiven: "Probability given", cum: "Cumulative table", mgiven: "Measure given" };   // the names on the filter and in My progress
+  var FAM_SHORT = { full: "All given", pgiven: "Probability given", cum: "Cumulative table", mgiven: "Range / IQR / median" };   // the names on the filter and in My progress
 
   /* ---------- Storage ---------- */
   var store = { v: 1, log: [], prefs: {} };
@@ -269,7 +269,7 @@
     startTimer(0);
   }
   // what the earlier parts found, for a step taken from the middle of a question
-  function preHtml(st) { return st.pre && st.pre.length ? "<p class=\"legend\">From the parts before: " + st.pre.map(mt).join(", ") + ".</p>" : ""; }
+  function preHtml(st) { return st.pre && st.pre.length ? "<p class=\"legend\">From earlier parts: " + st.pre.map(mt).join(", ") + ".</p>" : ""; }
   function answerOne(i) {
     var q = state.cur.one; if (q.done) return;
     q.done = true; var ms = stopTimer(), o = q.opts[i];
@@ -402,7 +402,7 @@
     if (!a) return "<div class=\"tray\"><span class=\"tray-h\">" + act + " a box to change it.</span></div>";
     if (a.f === "v") return "<div class=\"tray\"><span class=\"tray-h\">" + act + " your conclusion.</span></div>";
     var frac = it.rows[a.k].acc === "prob";
-    var tip = act + " the keys to write the answer" + (COARSE ? "." : ", or type it.") + (frac ? "<br>A fraction: top, then /, then bottom." : "");
+    var tip = act + " the keys to write the answer" + (COARSE ? "." : ", or type it.") + (frac ? "<br>For a fraction, enter numerator / denominator." : "");
     var rowsK = [
       "1 2 3 4 5 6 7 8 9 0".split(" ").map(function (c) { return keyBtn("key:" + c, c, c); }).join(""),
       keyBtn("key:.", ".", "point") + keyBtn("key:/", "/", "fraction bar") + keyBtn("del", "⌫", "delete", "wd") + keyBtn("done", "Next", "next box", "wd")
@@ -417,7 +417,7 @@
     drill.innerHTML = focusBar("fill") +
       "<div class=\"qmeta\">" + tagHtml(it) + timerHtml() + "</div>" +
       "<div class=\"stem\">" + it.stem + "</div>" +
-      "<p class=\"prompt\">Fill in these lines of the working.</p>" +
+      "<p class=\"prompt\">Fill in each step of the working.</p>" +
       it.rows.map(function (r, k) { return fillRowHtml(it, k); }).join("") + trayHtml(it) +
       (it.allOk ? "" : "<div class=\"actions\"><button type=\"button\" class=\"btn primary\" data-act=\"checkfill\">Check</button><button type=\"button\" class=\"btn\" data-act=\"showfill\">Show the answers</button></div>") +
       "<div class=\"feed\" id=\"fillmsg\"" + (it.allOk ? "" : " hidden") + ">" + (it.allOk ? doneFeed(it) : "") + "</div>" +
@@ -425,7 +425,7 @@
     runTimer(it, it.allOk, it.ms);
     if (it.allOk) { var n = drill.querySelector("[data-act=next]"); n.classList.add("primary"); }
   }
-  function doneFeed(it) { return (it.shown ? "" : "<p class=\"verdict\">All right" + (it.ms ? ", in " + secs(it.ms) + " s" : "") + ".</p>") + typeLine(it) + extrasHtml(it, it.shown); }
+  function doneFeed(it) { return (it.shown ? "" : "<p class=\"verdict\">All correct" + (it.ms ? ", in " + secs(it.ms) + " s" : "") + ".</p>") + typeLine(it) + extrasHtml(it, it.shown); }
   function goNext(it, a) {
     var nx = nextEmpty(it, a);
     if (nx && !(nx.k === a.k && nx.f === a.f)) { it.active = nx; return true; }
@@ -539,7 +539,7 @@
         "<p>" + x.sc.text + ".</p>" + practiseBtn(x.d, x.k, x.sk, null, "Practise this: " + FOCUS_N + " questions", true) + "</li>";
     }));
     return items.length ? "<ul class=\"todo\">" + items.join("") + "</ul>"
-      : "<p class=\"empty\">Nothing stands out in your recent answers.<br>Keep going with Fill and solve, or try Real DSE questions.</p>";
+      : "<p class=\"empty\">No weak spots in your recent answers.<br>Keep going with Fill and solve, or try Real DSE questions.</p>";
   }
   function table(d) {
     var keys = d === "one" ? C.STEP_ORDER : C.KIND_ORDER;
@@ -564,14 +564,14 @@
     function t(d) {
       var l = log.filter(function (e) { return e.d === d; });
       if (!l.length) return tile(DRILL_NAME[d], "–", ["no answers yet"]);
-      var ok = l.filter(function (e) { return e.ok; }).length, med = "median " + secs(median(l.map(function (e) { return e.ms; }))) + " s" + (d === "one" ? "" : " a question");
+      var ok = l.filter(function (e) { return e.ok; }).length, med = "median " + secs(median(l.map(function (e) { return e.ms; }))) + " s" + (d === "one" ? "" : " per question");
       return d === "one" ? tile(DRILL_NAME[d], pct(ok, l.length), ["right first time, " + ok + " of " + l.length, med])
-        : tile(DRILL_NAME[d], pct(sum(l, "nok"), sum(l, "n")), ["of " + (d === "step" ? "steps" : "rows") + " right first time", ok + " of " + l.length + " questions all right", med]);
+        : tile(DRILL_NAME[d], pct(sum(l, "nok"), sum(l, "n")), ["of " + (d === "step" ? "steps" : "rows") + " right first time", ok + " of " + l.length + " all correct", med]);
     }
     drill.innerHTML = "<h2>My progress</h2>" +
       "<h3>Practise next</h3>" + practiseNext() +
       "<h3 style=\"margin-top:1.4rem\">All your answers</h3><div class=\"tiles\">" + t("one") + t("step") + t("fill") + "</div>" +
-      "<h3 style=\"margin-top:1.2rem\">One step, by step</h3>" + table("one") +
+      "<h3 style=\"margin-top:1.2rem\">One step, by skill</h3>" + table("one") +
       "<h3 style=\"margin-top:1.2rem\">Step by step, by type</h3>" + table("step") +
       "<h3 style=\"margin-top:1.2rem\">Fill and solve, by type</h3>" + table("fill") +
       "<p class=\"small\" style=\"margin-top:1rem\">Saved on this device only.</p>" +

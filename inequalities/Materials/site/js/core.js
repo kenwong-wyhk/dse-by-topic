@@ -284,8 +284,8 @@
   function intsExplain(ask, r) {
     var L = ints(r), a = askAnswer(ask, r), lines = [], list;
     function li(arr) { return arr.length > 7 ? arr.slice(0, 3).map(ns).join(", ") + ", …, " + ns(arr[arr.length - 1]) : arr.map(ns).join(", "); }
-    if (r.t === "all") lines.push("Every integer satisfies it.");
-    else if (r.t === "except") lines.push("Every integer except `" + num(r.v) + "` satisfies it.");
+    if (r.t === "all") lines.push("Every integer satisfies the inequality.");
+    else if (r.t === "except") lines.push("Every integer except `" + num(r.v) + "` satisfies the inequality.");
     else if (r.t === "lt") { list = L.slice(-3).reverse(); lines.push("The integers are `" + list.map(ns).join(", ") + ", …`"); }
     else if (r.t === "gt") { list = L.slice(0, 3); lines.push("The integers are `" + list.map(ns).join(", ") + ", …`"); }
     else lines.push("The integers are `" + li(L) + "`.");
@@ -303,26 +303,26 @@
 
   /* ---------- Wrong moves (names used on My progress; tips shown only there) ---------- */
   var TRAPS = {
-    noflip:  { name: "Not reversing the sign", tip: "When you divide both sides by a negative number, reverse the sign. `−10x > −48` gives `x < 4.8`." },
-    flip:    { name: "Reversing the sign for a positive number", tip: "Reverse the sign only when the number you divide by is negative. `4x < −17` gives `x < −4.25`: the sign stays, even though −17 is negative." },
+    noflip:  { name: "Not reversing the inequality sign", tip: "Reverse the inequality sign when you multiply or divide by a negative. `−10x > −48` gives `x < 4.8`." },
+    flip:    { name: "Reversing the inequality sign wrongly", tip: "Reverse the inequality sign only if you multiply or divide by a negative. `4x < −17` gives `x < −4.25`: the sign stays, even though −17 is negative." },
     frac:    { name: "Multiplying only the fraction", tip: "Multiply every term on both sides by the denominator. `(5x + 7) ÷ 4 − 1 < 2x` gives `5x + 7 − 4 < 8x`." },
     bracket: { name: "Expanding a bracket wrongly", tip: "Multiply every term in the bracket, with its sign. `−2(3x + 2) = −6x − 4` and `2(x − 3) = 2x − 6`." },
     move:    { name: "Moving a number without changing its sign", tip: "A term changes sign when it moves to the other side. `4x + 6 > 14x − 42` gives `4x − 14x > −42 − 6`." },
-    inv:     { name: "Dividing the wrong way round", tip: "Divide the number by the number in front of x. `2x > −9` gives `x > −9 ÷ 2`, so `x > −4.5`." },
+    inv:     { name: "Dividing in the wrong order", tip: "Divide the constant by the coefficient of `x`. `2x > −9` gives `x > −9 ÷ 2`, so `x > −4.5`." },
     andor:   { name: "Mixing up “and” and “or”", tip: "“And” (or “both”) keeps only the numbers that satisfy both. “Or” keeps every number that satisfies at least one." },
-    keep:    { name: "Keeping the wrong range", tip: "Two ranges that point the same way: “and” keeps the one inside the other, “or” keeps the bigger one. `x < 3` and `x ≤ −4` gives `x ≤ −4`." },
+    keep:    { name: "Keeping the wrong range", tip: "Two ranges pointing the same way. “And” keeps the overlap; “or” keeps the larger range. `x < 3` and `x ≤ −4` gives `x ≤ −4`." },
     none:    { name: "Writing “no solution” for “or”", tip: "With “or”, a number only needs to satisfy one of the two. `x > −12` or `x ≤ −5` covers every number." },
-    end:     { name: "Getting an end wrong", tip: "< and > leave the end out. ≤ and ≥ keep it in. `1 < x ≤ 5` holds 2, 3, 4 and 5." },
+    end:     { name: "Getting an endpoint wrong", tip: "`<` and `>` exclude the endpoint. `≤` and `≥` include it. `1 < x ≤ 5` includes 2, 3, 4 and 5." },
     zero:    { name: "Counting 0 as positive or negative", tip: "0 is neither positive nor negative. Positive integers start at 1, and negative integers end at −1." },
-    side:    { name: "Taking the integer on the wrong side of the end", tip: "The integer must be inside the range. Below −2.2 the greatest integer is −3, not −2. Above 6.25 the least is 7." },
-    which:   { name: "Answering a different question", tip: "Reread part (b): greatest or least, how many, positive or negative." }
+    side:    { name: "Taking the integer on the wrong side of the endpoint", tip: "The integer must be inside the range. Below −2.2 the greatest integer is −3, not −2. Above 6.25 the least is 7." },
+    which:   { name: "Answering the wrong part (b) question", tip: "Reread part (b): greatest or least, how many, positive or negative." }
   };
 
   var KINDS = {
-    andBtw: "And: between two ends",
+    andBtw: "And: between two endpoints",
     andIn: "And: one range inside the other",
     orIn: "Or: one range inside the other",
-    orAll: "Or: every number, or all but one"
+    orAll: "Or: all real numbers, or x ≠ a"
   };
   var KIND_ORDER = ["andBtw", "andIn", "orIn", "orAll"];
   var STEP_KINDS = { solve: "Solve one inequality", join: "Join two ranges", ints: "Integers in part (b)" };
@@ -573,7 +573,7 @@
     for (var i = 0; i < 2; i++) {
       var s = P[i].sol; if (P[i].given || s.A > 0) continue;
       var lop = P[i].I.op, xc = -s.A, nb = s.L.b - s.R.b;
-      out.push(["Keep `x` on the side where its number is larger.", "Then nothing is reversed: `" + ns(nb) + " " + lop + " " + xt(xc) + "`" + (xc === 1 ? "" : ", so `" + num(Q(nb, xc)) + " " + lop + " x`") + ".", "That is `" + rayText(s.op, s.v) + "`."].join(" "));
+      out.push(["Move `x` to the side that gives a positive coefficient.", "Then nothing is reversed: `" + ns(nb) + " " + lop + " " + xt(xc) + "`" + (xc === 1 ? "" : ", so `" + num(Q(nb, xc)) + " " + lop + " x`") + ".", "That is `" + rayText(s.op, s.v) + "`."].join(" "));
       break;
     }
     var a = P[3], r = a.range;
@@ -590,7 +590,7 @@
         var d1 = sub(evalSide(A, e), evalSide(B, e)), d2 = sub(evalSide(A, o), evalSide(B, o));
         var need = { ">": "more than 0", "≥": "0 or more", "<": "less than 0", "≤": "0 or less" }[op];
         var bx = calcExpr(B), bt = B.p === 0 && B.q + B.c >= 0 ? bx : "(" + bx + ")";
-        out.push("Check with CALC: enter `" + calcExpr(A) + " − " + bt + "`. For `" + ineqText({ L: A, op: op, R: B }) + "` it must be " + need + ". At `X = " + ns(e) + "` it gives `" + round3(d1) + "`, so " + ns(e) + " works. At `X = " + ns(o) + "` it gives `" + round3(d2) + "`, so " + ns(o) + " does not.");
+        out.push("Type `" + calcExpr(A) + " − " + bt + "` and press CALC. For `" + ineqText({ L: A, op: op, R: B }) + "`, it must be " + need + ". Enter `X = " + ns(e) + "`: it gives `" + round3(d1) + "` (satisfies). Enter `X = " + ns(o) + "`: it gives `" + round3(d2) + "` (does not).");
       }
     }
     return out;
@@ -603,7 +603,7 @@
     var pa = askPiece(f.ask, r);
     if (pa.right === null) return null;
     var item = {
-      form: key, paper: f.paper, label: real ? f.paper : "Twin of " + f.paper, real: !!real, conn: f.conn, family: f.conn, style: f.style,
+      form: key, paper: f.paper, label: real ? f.paper : "Like DSE " + f.paper, real: !!real, conn: f.conn, family: f.conn, style: f.style,
       kind: kindOf(f.conn, p0.range, p1.range, r), stem: stemOf(f, I),
       legend: f.style === "double" ? "Read (*) as `" + ineqText(I[0]) + "` and `" + ineqText(I[1]) + "`." : null,
       pieces: [p0, p1, pj, pa], ask: f.ask, answer: pa.right, range: r, start: START[f.conn]
@@ -685,7 +685,7 @@
         : "<text class=\"nll\" x=\"4\" y=\"" + (y + 5) + "\">" + svgM(w.label) + "</text>";
       g += "<g class=\"" + cls + "\" data-row=\"" + i + "\">" + lab +
         segs.map(function (s2) { return "<line class=\"nls\" x1=\"" + s2[0] + "\" y1=\"" + y + "\" x2=\"" + s2[1] + "\" y2=\"" + y + "\"/>"; }).join("") +
-        (r.t === "none" ? "<text class=\"nll w\" x=\"" + X0 + "\" y=\"" + (y + 5) + "\">no number</text>" : "") + dots.join("") + "</g>";
+        (r.t === "none" ? "<text class=\"nll w\" x=\"" + X0 + "\" y=\"" + (y + 5) + "\">no solution</text>" : "") + dots.join("") + "</g>";
     });
     return "<svg class=\"nl\" viewBox=\"0 0 340 " + H + "\" role=\"img\" aria-label=\"" + esc(aria || "Number line") + "\">" + g + "</svg>";
   }
@@ -738,7 +738,7 @@
     if (r.t === "lt" || r.t === "gt") ans += dot(r.v, r.inc, AY);
     if (r.t === "btw") ans += dot(r.lo, r.loInc, AY) + dot(r.hi, r.hiInc, AY);
     if (r.t === "except") ans += dot(r.v, false, AY);
-    if (r.t === "none") ans += "<text class=\"nll w\" x=\"" + L + "\" y=\"" + (AY + 5) + "\">no number</text>";
+    if (r.t === "none") ans += "<text class=\"nll w\" x=\"" + L + "\" y=\"" + (AY + 5) + "\">no solution</text>";
     g += grp(4, "main", ans);
     var aria = plain(rayText(rayOp(r1), r1.v) + " " + conn + " " + rayText(rayOp(r2), r2.v) + " gives " + rangeText(r));
     return "<svg class=\"nl rgn\" viewBox=\"0 0 " + W + " " + (AY + 12) + "\" role=\"img\" aria-label=\"" + esc(aria) + "\">" + g + "</svg>";

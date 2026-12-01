@@ -424,29 +424,29 @@
 
   /* ---------- Wrong moves (names used on My progress; tips shown only there) ---------- */
   var TRAPS = {
-    addbot:    { name: "Adding the denominators", tip: "Do not add denominators. Take their LCM `(4k + 3)(4k − 3)` as the common denominator." },
-    notop:     { name: "Not multiplying each numerator", tip: "Use the LCM `(d₁)(d₂)` as the common denominator. Multiply each numerator correspondingly." },
-    same:      { name: "Multiplying by your own denominator", tip: "Compare each denominator with the LCM. Multiply its numerator by the other factor." },
+    addbot:    { name: "Adding or subtracting denominators", tip: "Do not add or subtract denominators. Take their LCM `(4k + 3)(4k − 3)` as the common denominator." },
+    notop:     { name: "Not multiplying each numerator", tip: "Use the LCM as the common denominator. Multiply each numerator by the missing factor." },
+    same:      { name: "Multiplying by its own denominator", tip: "Compare each denominator with the LCM. Multiply its numerator by the missing factor." },
     nobrk:     { name: "Leaving out brackets after a minus", tip: "Keep brackets after `−`: `− (5 − 4x)` means `−5 + 4x`." },
-    swap:      { name: "Subtracting the wrong way round", tip: "Keep the two tops in order: `a₁(d₂) − a₂(d₁)`." },
-    opflip:    { name: "Using + instead of − on the top", tip: "Keep the `+` or `−` sign between the two fractions." },
-    sign:      { name: "Forgetting the minus flips the next sign", tip: "Multiply both terms by `−a`: `−2(3d − 4) = −6d + 8`." },
+    swap:      { name: "Subtracting in the wrong order", tip: "Keep the fractions in order. For `[[3/a]] − [[2/b]]`, the numerator is `3b − 2a`, not `2a − 3b`." },
+    opflip:    { name: "Wrong + or − sign between the fractions", tip: "Keep the `+` or `−` sign between the two fractions." },
+    sign:      { name: "Forgetting the minus flips the next sign", tip: "Multiply both terms by the negative factor: `−2(3d − 4) = −6d + 8`." },
     first:     { name: "Multiplying only the first term in a bracket", tip: "Multiply every term inside the bracket: `3(4x − 5) = 12x − 15`." },
     plusminus: { name: "Sign slip when expanding a bracket", tip: "Check each product’s sign carefully as you expand the brackets." },
     combine:   { name: "Sign slip when collecting like terms", tip: "Add the like terms with their signs: `2 − 15 = −13`." },
-    dropbot:   { name: "Dropping the denominator", tip: "This is an expression, not an equation. Keep the bottom in your answer." },
-    cancel:    { name: "Cancelling a single term with the top", tip: "Cancel only a factor of the whole top and whole bottom." }
+    dropbot:   { name: "Dropping the denominator", tip: "This is an expression, not an equation. Keep the denominator in your answer." },
+    cancel:    { name: "Cancelling a term inside a denominator bracket", tip: "Cancel only a common factor of the whole numerator and denominator." }
   };
 
   var KINDS = {
-    plus: "Plus between the fractions",
-    minus: "Minus between, numbers on both tops",
-    one: "Minus between, 1 on a top"
+    plus: "Addition (+)",
+    minus: "Subtraction (−)",
+    one: "Subtraction (1 on top)"
   };
   var FAM_SHORT = {
-    plus: "Plus between",
-    minus: "Minus, two numbers",
-    one: "Minus, 1 on top"
+    plus: "Addition (+)",
+    minus: "Subtraction (−)",
+    one: "Subtraction (1 on top)"
   };
   var KIND_ORDER = ["plus", "minus", "one"];
   var STEP_KINDS = {
@@ -517,7 +517,7 @@
   }
   function stemOf(spec, qE) { return "Simplify <span class=\"qf\">" + mh(sumStr(qE)) + ".</span>"; }
   function shortStart() {
-    return "Take the LCM of the denominators.<br>Multiply numerators correspondingly, expand and simplify.<br>Cancel any common factor of the top and bottom.";
+    return "Take the LCM of the denominators.<br>Multiply by the missing factor, expand and simplify.<br>Cancel any common factor of numerator and denominator.";
   }
   function rowsOf(it) {
     var rows = [], left = sumStr(it.qExpr);
@@ -549,9 +549,9 @@
     var res = fracShow(evalE(it.qExpr, mp));
     var qIn = "`" + calcStr(it.qExpr, x) + "`", aIn = "`" + calcStr(it.answer, x) + "`";
     return [
-      "Replace `" + x + "` with `X` and put `X = " + v + "`.",
-      "Type " + qIn + " and press CALC.<br>It gives `" + res + "`.",
-      "Now type " + aIn + " and press CALC.<br>It also gives `" + res + "`."
+      "Replace `" + x + "` with `X`.",
+      "Type " + qIn + ".<br>Press CALC and enter `X = " + v + "`: it gives `" + res + "`.",
+      "Now type " + aIn + ".<br>Press CALC and enter `X = " + v + "`: it also gives `" + res + "`."
     ];
   }
   function otherFormsOf(spec, it) {
@@ -562,7 +562,7 @@
       var flipD2 = linFlip(spec.d2);
       var flipBot = botExpr(linExpr(spec.d1, x), linExpr(flipD2, x));
       var flipped = SUM([T(1, [FR(flipTop, flipBot)])]);
-      out.push("Every term on top is negative.<br>You can flip the top and one bottom: `" + sumStr(flipped) + "`.");
+      out.push("Every term in the numerator is negative.<br>You can change all signs on top and in one bottom bracket:<br>`" + sumStr(flipped) + "`.");
     }
     if (out.length) out.unshift("The answer above already gets full marks.");
     return out;
@@ -590,7 +590,7 @@
     var x = spec.x, pts = makePts(x, run.d1Expr, run.d2Expr);
     if (!pts) return null;
     var it = {
-      form: key, paper: FORMS[key].paper, label: real ? FORMS[key].paper : "Twin of " + FORMS[key].paper, real: !!real,
+      form: key, paper: FORMS[key].paper, label: real ? FORMS[key].paper : "Like DSE " + FORMS[key].paper, real: !!real,
       spec: clone(spec), x: x, letters: [x], family: familyOf(spec), kind: familyOf(spec), pts: pts,
       qExpr: run.qExpr, d1Expr: run.d1Expr, d2Expr: run.d2Expr, botExpr: run.botExpr, botPoly: run.botPoly,
       cTopExpr: run.cTopExpr, eTopExpr: run.eTopExpr, expTopPoly: run.expTopPoly,
@@ -679,9 +679,9 @@
   /* ---------- Stage 3: Fill and solve ---------- */
   function rowsSpec(it) {
     return [
-      { t: "common", label: "Common denominator (LCM)", fields: ["t", "b"] },
-      { t: "expand", label: "Expand the numerator", fields: ["t"] },
-      { t: "ans", label: "Answer", fields: ["t", "b"] }
+      { t: "common", label: "Common denominator (keep brackets)", fields: ["t", "b"] },
+      { t: "expand", label: "Expand the numerator (do not collect yet)", fields: ["t"] },
+      { t: "ans", label: "Simplify (final answer)", fields: ["t", "b"] }
     ];
   }
   function typed(str) { return parseExpr(String(str || "").replace(/−/g, "-")); }
@@ -752,7 +752,7 @@
       var st = pick(cands), first = st === it.steps[0];
       return {
         kind: st.kind, src: it, step: st, opts: st.opts, first: first,
-        show: (first ? "Simplify" : "Simplifying, the last line is") + "<span class=\"qdisp\">" + mh(sumStr(st.from)) + "</span>",
+        show: (first ? "Simplify:" : "Current line (simplifying):") + "<span class=\"qdisp\">" + mh(sumStr(st.from)) + "</span>",
         prompt: "What is the next line?"
       };
     }

@@ -265,17 +265,17 @@
 
   /* ---------- Wrong moves (names used on My progress; tips shown only there) ---------- */
   var TRAPS = {
-    addpow:   { name: "Adding the power to an index", tip: "Multiply each index in the bracket by the power. `(x^5)^6 = x^{30}`, not `x^{11}`." },
-    inner:    { name: "Not raising every letter in the bracket", tip: "The power goes to every letter inside. `(x^5y)^6 = x^{30}y^6`, not `x^{30}y`." },
+    addpow:   { name: "Adding the outside index instead of multiplying", tip: "Multiply each index in the bracket by the outside index. `(x^5)^6 = x^{30}`, not `x^{11}`." },
+    inner:    { name: "Not raising every letter in the bracket", tip: "The outside index applies to every letter inside. `(x^5y)^6 = x^{30}y^6`, not `x^{30}y`." },
     sign:     { name: "Losing a minus sign when multiplying", tip: "Negative × positive is negative. `(y^{−2})^3 = y^{−6}` and `(x^7)^{−6} = x^{−42}`." },
-    minus:    { name: "Subtracting the bottom index wrongly", tip: "Take the bottom index from the top one, with its sign. `[[y^{14}/y^{−6}]] = y^{14 − (−6)} = y^{20}`." },
-    wayround: { name: "Subtracting the wrong way round", tip: "Always top − bottom. `[[x^{20}/x^{30}]] = x^{20 − 30} = x^{−10}`, not `x^{10}`." },
-    zero:     { name: "Taking a letter with no index as index 0", tip: "A letter with no index has index 1. `[[x^{12}/x]] = x^{12 − 1} = x^{11}`." },
+    minus:    { name: "Subtracting the denominator index wrongly", tip: "Use top index − bottom index, keeping its sign. `[[y^{14}/y^{−6}]] = y^{14 − (−6)} = y^{20}`." },
+    wayround: { name: "Subtracting in the wrong order", tip: "Always top − bottom. `[[x^{20}/x^{30}]] = x^{20 − 30} = x^{−10}`, not `x^{10}`." },
+    zero:     { name: "Treating a letter with no index as index 0", tip: "A letter with no index has index 1. `[[x^{12}/x]] = x^{12 − 1} = x^{11}`." },
     prodsub:  { name: "Subtracting when multiplying", tip: "In a product, add the indices. `α × α^{−10} = α^{1 + (−10)} = α^{−9}`." },
     mult:     { name: "Multiplying the indices in a product", tip: "In a product, add the indices. `β^3 × β^{20} = β^{23}`, not `β^{60}`." },
-    drop:     { name: "Dropping a minus sign instead of moving the letter", tip: "`x^{−10}` is not `x^{10}`. `x^{−10} = [[1/x^{10}]]`, so the letter goes to the bottom." },
-    keepneg:  { name: "Moving a letter but keeping its minus sign", tip: "The minus sign goes when the letter moves. `x^{−10} = [[1/x^{10}]]`, not `[[1/x^{−10}]]`." },
-    alldown:  { name: "Moving every letter to the bottom", tip: "Only a letter with a negative index moves. `x^{−10}y^7 = [[y^7/x^{10}]]`." },
+    drop:     { name: "Dropping a minus sign instead of moving the letter", tip: "`x^{−10}` is not `x^{10}`. `x^{−10} = [[1/x^{10}]]`, so the letter moves to the denominator." },
+    keepneg:  { name: "Moving a letter but keeping its minus sign", tip: "Remove the minus sign when the letter moves down. `x^{−10} = [[1/x^{10}]]`, not `[[1/x^{−10}]]`." },
+    alldown:  { name: "Moving every letter to the denominator", tip: "Only a letter with a negative index moves. `x^{−10}y^7 = [[y^7/x^{10}]]`." },
     upside:   { name: "Moving the wrong letter", tip: "Move the letter with the negative index. `x^{−10}y^7 = [[y^7/x^{10}]]`." },
     notmoved: { name: "Leaving a negative index in the answer", tip: "The answer needs positive indices. `x^{−10}y^7 = [[y^7/x^{10}]]`." }
   };
@@ -352,14 +352,14 @@
   }
   function powersText(L) {
     var pw = poweredItems(L).map(function (q) { return q.pow; }).filter(function (v, i, a) { return a.indexOf(v) === i; });
-    return pw.length === 1 ? "`" + brk(pw[0]) + "`" : "its power";
+    return pw.length === 1 ? "`" + brk(pw[0]) + "`" : "the power outside its bracket";
   }
   function runSteps(q, order) {
     var steps = [], cur = q;
     if (hasPowered(q)) {
       var to = expandLine(q, RIGHT_BR);
       var bare = poweredItems(q).filter(function (p) { return p.b.bare; }).map(function (p) { return p.b.x; });
-      var move = "Remove the brackets.<br>Multiply each index inside by " + powersText(q) + "." + (bare.length ? "<br>`" + bare[0] + "` has no index, so its index is `1`." : "");
+      var move = "Remove the brackets.<br>Multiply each index by " + powersText(q) + "." + (bare.length ? "<br>`" + bare[0] + "` has no index, so its index is `1`." : "");
       steps.push({ kind: "bracket", from: q, to: to, move: move, note: "", how: "Remove the brackets:" });
       cur = to;
     }
@@ -412,7 +412,7 @@
       else bot.push(w.x + "^{" + ix(b) + " − " + brk(t) + "}");
     });
     var mid = "[[" + (top.join("") || "1") + "/" + bot.join("") + "]]";
-    return ["Put each letter straight on the side where its index is larger. Take the smaller index from the larger one. No negative index is left to move.",
+    return ["Move each letter directly to the side with the larger index. Subtract the smaller index from the larger one. No negative index is left to move.",
       "`" + lineStr(st.from) + " = " + mid + " = " + lineStr(it.answer) + "`"];
   }
   // checking the answer on the calculator with CALC (the students' calculators have no SOLVE); not a faster route (owner)
@@ -462,7 +462,7 @@
     var f = FORMS[key], q = parseLine(fillT(f.t, nums, L)), order = L.slice();
     var run = runSteps(q, order);
     var it = {
-      form: key, paper: f.paper, label: real ? f.paper : "Twin of " + f.paper, real: !!real, q: q, letters: order,
+      form: key, paper: f.paper, label: real ? f.paper : "Like DSE " + f.paper, real: !!real, q: q, letters: order,
       family: familyOf(q), steps: run.steps, answer: run.answer, nums: nums, L: L
     };
     it.kind = it.family; it.kindName = KINDS[it.family];
@@ -632,7 +632,7 @@
       if (!cands.length) continue;
       var st = pick(cands), first = st === it.steps[0];
       return { kind: st.kind, src: it, step: st, opts: st.opts, first: first,
-        show: (first ? "Simplify, with positive indices," : "Simplifying with positive indices, the last line is") + "<span class=\"qdisp\">" + mh(lineStr(st.from)) + "</span>",
+        show: (first ? "Simplify, with positive indices:" : "Current line (use positive indices):") + "<span class=\"qdisp\">" + mh(lineStr(st.from)) + "</span>",
         prompt: "What is the next line?" };
     }
     throw new Error("no step of kind " + kind);

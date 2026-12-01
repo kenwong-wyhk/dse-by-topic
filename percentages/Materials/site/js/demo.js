@@ -24,7 +24,7 @@
       { w: "A", show: ["A"], cap: "The sentence starts with " + v("A") + ", so the equation starts with " + v("A") + "." },
       { w: "is", show: ["eq"], cap: "“is” means “equals”: write " + m("=") + "." },
       { w: "r", show: ["r"], cap: "Write " + R + " for now.<br>The next words decide what it becomes: in “" + R + " of " + v("B") + "” it stays " + R + "." },
-      { w: "dir", show: ["open", "sign", "close"], cap: "“" + dir + " than” " + (dir === "more" ? "adds" : "takes") + " " + R + " " + (dir === "more" ? "to" : "from") + " the whole (1, the 100%), so " + R + " becomes " + m("(1 " + s + " <i>r</i>%)") + "." },
+      { w: "dir", show: ["open", "sign", "close"], cap: "“" + dir + " than” " + (dir === "more" ? "adds " + R + " to" : "subtracts " + R + " from") + " 1 (100%).<br>So " + R + " becomes " + m("(1 " + s + " <i>r</i>%)") + "." },
       { w: "B", show: ["B"], cap: v("B") + " comes after “than”.<br>It is the base (the 100%), so write it after the bracket." },
       { done: true, cap: "So “" + v("A") + " is " + R + " " + dir + " than " + v("B") + "” gives " + m("<i>A</i> = (1 " + s + " <i>r</i>%)<i>B</i>") + "." }
     ];

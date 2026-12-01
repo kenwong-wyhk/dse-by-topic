@@ -297,13 +297,14 @@ td.act .btn { font-size: .88rem; padding: .1rem .7rem; white-space: nowrap; }
         <div class="tbody">
         <p><strong>Let $C be the cost,<br>$M the marked price and<br>$S the selling price.</strong></p>
         <div class="eqs">
-          <span class="m"><i>C</i> × (1 + <span class="t">markup</span> %)</span><span class="m">=</span><span class="m"><i>M</i></span>
+          <span class="m"><i>C</i> × (1 + <span class="t">% above cost</span>)</span><span class="m">=</span><span class="m"><i>M</i></span>
           <span class="m"><i>M</i> × (1 − <span class="t">discount</span> %)</span><span class="m">=</span><span class="m"><i>S</i></span>
           <span class="m"><i>C</i> × (1 ± <span class="t">profit/loss</span> %)</span><span class="m">=</span><span class="m"><i>S</i></span>
           <span class="m"><i>C</i> × <span class="t">profit/loss</span> %</span><span class="m">=</span><span class="m"><span class="t">profit/loss</span></span>
         </div>
         <p>Use + for a profit and − for a loss.<br><span class="nw">Profit = S − C</span> and <span class="nw">loss = C − S</span>.</p>
-        <p>Write S and M in terms of C.</p>
+        <p>The base (100%) is the amount you multiply:<br>the cost, or the marked price.</p>
+        <p>Write M and S in terms of C.</p>
         <details class="more demo">
           <summary>Worked example (DSE 2024 Q6)</summary>
           <div class="body">
@@ -337,7 +338,7 @@ td.act .btn { font-size: .88rem; padding: .1rem .7rem; white-space: nowrap; }
         <div class="eqs">
           <span class="m"><i>A</i></span><span class="m">=</span><span class="m">(1 ± <i>r</i>%)<i>B</i></span>
         </div>
-        <p>Write it in the order of the words.<br>Use + for “more than” and − for “less than”.</p>
+        <p>B is the base (the 100%).<br>Write it in the order of the words.<br>Use + for “more than” and − for “less than”.</p>
         <details class="more demo">
           <summary>Worked example (DSE 2020 Q5)</summary>
           <div class="body">
@@ -418,9 +419,9 @@ td.act .btn { font-size: .88rem; padding: .1rem .7rem; white-space: nowrap; }
         <button type="button" data-src="real" aria-pressed="false">Real DSE</button>
         <button type="button" data-src="both" aria-pressed="true">Both</button>
       </div>
-      <div class="seg" role="group" aria-label="Family">
-        <span class="lab">Family</span>
-        <button type="button" data-fam="all" aria-pressed="true">Both</button>
+      <div class="seg" role="group" aria-label="Type">
+        <span class="lab">Type</span>
+        <button type="button" data-fam="all" aria-pressed="true">All</button>
         <button type="button" data-fam="price" aria-pressed="false">Price chain</button>
         <button type="button" data-fam="compare" aria-pressed="false">Comparison</button>
       </div>

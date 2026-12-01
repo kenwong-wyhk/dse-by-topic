@@ -23,7 +23,7 @@ const URL = "file://" + require("path").resolve(__dirname, "../../site/index.htm
   await p.keyboard.type("4/5");
   ok("value row typed with /", (await p.textContent(".fillrow >> nth=2 >> .box")).replace(/\s/g, "") === "4/5");
   await p.keyboard.press("Enter");
-  ok("last Enter checks: all right", /All right/.test(await p.textContent("#fillmsg")));
+  ok("last Enter checks: all correct", /All correct/.test(await p.textContent("#fillmsg")));
 
   // Next find DSE 2023 Q6 to test . in a value box (43/50 as 0.86)
   await p.click("[data-act=next]");
@@ -36,7 +36,7 @@ const URL = "file://" + require("path").resolve(__dirname, "../../site/index.htm
   await p.keyboard.type("0.86");
   ok("value row typed with .", (await p.textContent(".fillrow >> nth=2 >> .box")).replace(/\s/g, "") === "0.86");
   await p.keyboard.press("Enter");
-  ok("2023 Enter checks: all right", /All right/.test(await p.textContent("#fillmsg")));
+  ok("2023 Enter checks: all correct", /All correct/.test(await p.textContent("#fillmsg")));
 
   console.log(log.join("\n")); console.log("errors", errs);
   await b.close();

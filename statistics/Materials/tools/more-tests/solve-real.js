@@ -1,5 +1,5 @@
 // Stage 3 for every real question (2012–2026 and Mock 1), on a MacBook size with the keyboard only (digits, the
-// point, / for a fraction, Enter for the next box) and a click on the conclusion. Each question must end "All right".
+// point, / for a fraction, Enter for the next box) and a click on the conclusion. Each question must end "All correct".
 const { chromium } = require('playwright');
 const URL = 'file://' + require('path').resolve(__dirname, '../../site/index.html');
 (async () => {
@@ -21,7 +21,7 @@ const URL = 'file://' + require('path').resolve(__dirname, '../../site/index.htm
       }
       if (await p.locator('[data-act=checkfill]').count()) await p.click('[data-act=checkfill]');
       const v = await p.locator('#drill .verdict').first().textContent().catch(() => '');
-      const good = /All right/.test(v);
+      const good = /All correct/.test(v);
       console.log((good ? 'ok   ' : 'FAIL ') + tag + ' ' + v);
       if (!good) fails++;
       done.add(key);

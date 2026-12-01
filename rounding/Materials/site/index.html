@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>DSE Rounding and Errors Trainer</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="Round up, down and off, and measurements correct to the nearest unit: HKDSE Paper 1, one move at a time.">
+<meta name="description" content="Round up, down and off, and measurement errors: HKDSE Paper 1, one move at a time.">
 <link rel="stylesheet" href="css/fonts.css">
 <link rel="manifest" href="../../../manifest.webmanifest">
 <meta name="theme-color" content="#004898">
@@ -368,7 +368,7 @@ svg.rl .dim { opacity: .45; }
         <ol class="steps">
           <li><strong>Find the last digit you keep.</strong></li>
           <li><strong>Cut after it.</strong><br>Round down: keep it.<br>Round up: add 1 to it.<br>Round off: look at the next digit.<br>5 or more: add 1. 4 or less: keep it.</li>
-          <li><strong>Fill the cut places.</strong><br>Before the point: zeros.<br>After the point: leave them out.</li>
+          <li><strong>Fill the cut places.</strong><br>Before the decimal point: fill with zeros.<br>After the decimal point: leave them out.</li>
         </ol>
         <details class="more demo">
           <summary>Worked example (DSE 2020 Q3)</summary>
@@ -379,7 +379,7 @@ svg.rl .dim { opacity: .45; }
       <details class="card topic" open data-topic="place">
         <summary><h3>The last digit you keep</h3><span class="fold" aria-hidden="true"><span class="fh">Hide</span><span class="fs">Show</span></span></summary>
         <div class="tbody">
-        <p><strong>Decimal places</strong><br>Count the digits after the point.</p>
+        <p><strong>Decimal places</strong><br>Count the digits after the decimal point.</p>
         <p class="fm">`2` decimal places: <span class="m cutn"><span class="kp">534.76</span><span class="ct">98</span></span></p>
         <p><strong>Significant figures</strong><br>Start counting at the first non-zero digit.</p>
         <p class="fm">`2` significant figures: <span class="m cutn"><span class="kp">53</span><span class="ct">4.7698</span></span></p>
@@ -392,9 +392,9 @@ svg.rl .dim { opacity: .45; }
         </div>
       </details>
       <details class="card topic" open data-topic="err">
-        <summary><h3>Measured to the nearest unit</h3><span class="fold" aria-hidden="true"><span class="fh">Hide</span><span class="fs">Show</span></span></summary>
+        <summary><h3>Measurement errors</h3><span class="fold" aria-hidden="true"><span class="fh">Hide</span><span class="fs">Show</span></span></summary>
         <div class="tbody">
-        <p>The maximum absolute error is half the unit.</p>
+        <p>Maximum absolute error = half the scale interval.</p>
         <p class="fm">to the nearest `10` mL: `10 ÷ 2 = 5` mL</p>
         <p>Least possible value = measured value − error.</p>
         <p class="fm">`200 − 5 = 195` mL</p>
@@ -408,23 +408,23 @@ svg.rl .dim { opacity: .45; }
         <summary><h3>A claim about a total</h3><span class="fold" aria-hidden="true"><span class="fh">Hide</span><span class="fs">Show</span></span></summary>
         <div class="tbody">
         <ol class="steps">
-          <li><strong>Least possible total</strong><br>= number of items × least possible value.<br>Write it in the claim's unit.</li>
-          <li><strong>Upper limit of the claim</strong><br>= claim + half of its unit.</li>
-          <li><strong>Compare the least total with it.</strong><br>Above the upper limit: the claim is wrong.<br>Below it: check the other end too.</li>
+          <li><strong>Least possible total</strong><br>= number of items × least possible value.<br>Convert to the claim's unit.</li>
+          <li><strong>Upper limit of the claim</strong><br>= claim + half its scale interval.</li>
+          <li><strong>Compare with claim's upper limit.</strong><br>Least total ≥ upper limit: claim is wrong.<br>Least total &lt; upper limit: check other limits.</li>
           <li><strong>Upper limit of the total</strong><br>= number of items × (measured value + error).</li>
-          <li><strong>Lower limit of the claim</strong><br>= claim − half of its unit.</li>
-          <li><strong>Compare the two.</strong><br>Upper limit of the total above it: the claim can be right.<br>Below it: the claim is wrong.</li>
+          <li><strong>Lower limit of the claim</strong><br>= claim − half its scale interval.</li>
+          <li><strong>Compare total's upper &amp; claim's lower.</strong><br>Total's upper &gt; claim's lower: can be right.<br>Total's upper ≤ claim's lower: claim is wrong.</li>
         </ol>
         <details class="more demo">
           <summary>Worked example (DSE 2023 Q3)</summary>
           <div class="body" data-wx="2023"></div>
         </details>
         <details class="more demo">
-          <summary>Both ends (2017 Q9, claim `24.3` L)</summary>
+          <summary>Checking both limits (2017 Q9, `24.3` L)</summary>
           <div class="body" data-wx="2017" data-t="24.3"></div>
         </details>
         <details class="more demo">
-          <summary>Both ends (2017 Q9, claim `24.7` L)</summary>
+          <summary>Checking both limits (2017 Q9, `24.7` L)</summary>
           <div class="body" data-wx="2017" data-t="24.7"></div>
         </details>
         </div>
@@ -450,8 +450,8 @@ svg.rl .dim { opacity: .45; }
         </div>
         <div class="seg" role="group" aria-label="Question">
           <span class="lab">Question</span>
-          <button type="button" data-ex="2020" aria-pressed="true">rounding</button>
-          <button type="button" data-ex="2017" aria-pressed="false">measured</button>
+          <button type="button" data-ex="2020" aria-pressed="true">Rounding</button>
+          <button type="button" data-ex="2017" aria-pressed="false">Measurement errors</button>
         </div>
         <button type="button" class="btn s2e-hide" data-s2e="hide">I understand now</button>
       </div>
@@ -477,12 +477,12 @@ svg.rl .dim { opacity: .45; }
         <button type="button" data-sk="all" aria-pressed="true">All</button>
         <button type="button" data-sk="cut" aria-pressed="false">Last digit</button>
         <button type="button" data-sk="round" aria-pressed="false">Round</button>
-        <button type="button" data-sk="error" aria-pressed="false">Error</button>
+        <button type="button" data-sk="error" aria-pressed="false">Max. error</button>
         <button type="button" data-sk="least" aria-pressed="false">Least value</button>
-        <button type="button" data-sk="total" aria-pressed="false">Total</button>
-        <button type="button" data-sk="limit" aria-pressed="false">Upper limit</button>
+        <button type="button" data-sk="total" aria-pressed="false">Least total</button>
+        <button type="button" data-sk="limit" aria-pressed="false">Claim's upper limit</button>
         <button type="button" data-sk="great" aria-pressed="false">Total's upper limit</button>
-        <button type="button" data-sk="lower" aria-pressed="false">Lower limit</button>
+        <button type="button" data-sk="lower" aria-pressed="false">Claim's lower limit</button>
         <button type="button" data-sk="decide" aria-pressed="false">Decide</button>
       </div>
       <div class="seg" role="group" aria-label="Questions from" data-for="q">
@@ -491,11 +491,11 @@ svg.rl .dim { opacity: .45; }
         <button type="button" data-src="real" aria-pressed="false">Real DSE</button>
         <button type="button" data-src="both" aria-pressed="true">Both</button>
       </div>
-      <div class="seg" role="group" aria-label="Family" data-for="q">
-        <span class="lab">Family</span>
+      <div class="seg" role="group" aria-label="Type" data-for="q">
+        <span class="lab">Type</span>
         <button type="button" data-fam="all" aria-pressed="true">All</button>
         <button type="button" data-fam="round" aria-pressed="false">Rounding</button>
-        <button type="button" data-fam="err" aria-pressed="false">Measured</button>
+        <button type="button" data-fam="err" aria-pressed="false">Measurement errors</button>
       </div>
     </div>
 

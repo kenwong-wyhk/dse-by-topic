@@ -330,8 +330,8 @@ p.wpart { font-weight: 700; margin: .7rem 0 .1rem; }
           <li><strong>Clear the fractions.</strong><br>Multiply every term by every denominator.</li>
           <li><strong>Expand the brackets.</strong></li>
           <li><strong>Collect.</strong><br>Subject terms to the left, the rest to the right.</li>
-          <li><strong>Make the subject one term.</strong></li>
-          <li><strong>Divide</strong> by what is in front of it.</li>
+          <li><strong>Combine or factorize the subject.</strong></li>
+          <li><strong>Divide</strong> by what multiplies the subject.</li>
         </ol>
         <p>Skip a step when there is nothing to do.<br>A term that crosses = changes its sign.</p>
         <details class="more demo">
@@ -343,7 +343,7 @@ p.wpart { font-weight: 700; margin: .7rem 0 .1rem; }
       <details class="card topic" open data-topic="num">
         <summary><h3>Numbers in front</h3><span class="fold" aria-hidden="true"><span class="fh">Hide</span><span class="fs">Show</span></span></summary>
         <div class="tbody">
-        <p>Add the numbers in front of the subject.</p>
+        <p>Combine the coefficients of the subject.</p>
         <p class="fm">`9h − 7h = 2h`</p>
         <p>Divide by a negative number: every sign changes.</p>
         <p class="fm">`−7m = 6 − 2n` gives `m = [[2n − 6/7]]`</p>
@@ -356,11 +356,11 @@ p.wpart { font-weight: 700; margin: .7rem 0 .1rem; }
       <details class="card topic" open data-topic="let">
         <summary><h3>Letters in front</h3><span class="fold" aria-hidden="true"><span class="fh">Hide</span><span class="fs">Show</span></span></summary>
         <div class="tbody">
-        <p>Take the subject out as a common factor.<br>A subject term on its own leaves 1.</p>
+        <p>Factorize the subject as a common factor.<br>A subject term on its own leaves 1.</p>
         <p class="fm">`ky + y = y(k + 1)`</p>
         <p>Then divide by the whole bracket.</p>
         <p class="fm">`y = [[3x/k + 1]]`</p>
-        <p>Every term on top negative?<br>Change every sign, top and bottom.</p>
+        <p>Every term in the numerator negative?<br>Change every sign, top and bottom.</p>
         <details class="more demo">
           <summary>Worked example (DSE 2017 Q1)</summary>
           <div class="body" data-wx="2017"></div>
@@ -381,11 +381,11 @@ p.wpart { font-weight: 700; margin: .7rem 0 .1rem; }
         </div>
       </details>
       <details class="card topic" open data-topic="chg">
-        <summary><h3>Part (b): a change</h3><span class="fold" aria-hidden="true"><span class="fh">Hide</span><span class="fs">Show</span></span></summary>
+        <summary><h3>Part (b): change in value</h3><span class="fold" aria-hidden="true"><span class="fh">Hide</span><span class="fs">Show</span></span></summary>
         <div class="tbody">
         <p>Split the answer into its two parts.</p>
         <p class="fm">`n = [[7/2]] − [[5/2]]m`</p>
-        <p>`m` up by 2 changes `n` by `−[[5/2]] × 2 = −5`.</p>
+        <p>If `m` increases by 2:<br>`n` changes by `−[[5/2]] × 2 = −5`.</p>
         <details class="more demo">
           <summary>Worked example (DSE 2014 Q5)</summary>
           <div class="body" data-wx="2014"></div>
@@ -442,7 +442,7 @@ p.wpart { font-weight: 700; margin: .7rem 0 .1rem; }
         <button type="button" data-sk="clear" aria-pressed="false">Clear</button>
         <button type="button" data-sk="expand" aria-pressed="false">Expand</button>
         <button type="button" data-sk="collect" aria-pressed="false">Collect</button>
-        <button type="button" data-sk="factor" aria-pressed="false">One term</button>
+        <button type="button" data-sk="factor" aria-pressed="false">Combine / factorize</button>
         <button type="button" data-sk="divide" aria-pressed="false">Divide</button>
       </div>
       <div class="seg" role="group" aria-label="Questions from" data-for="q">
@@ -451,8 +451,8 @@ p.wpart { font-weight: 700; margin: .7rem 0 .1rem; }
         <button type="button" data-src="real" aria-pressed="false">Real DSE</button>
         <button type="button" data-src="both" aria-pressed="true">Both</button>
       </div>
-      <div class="seg" role="group" aria-label="Family" data-for="q">
-        <span class="lab">Family</span>
+      <div class="seg" role="group" aria-label="Type" data-for="q">
+        <span class="lab">Type</span>
         <button type="button" data-fam="all" aria-pressed="true">All</button>
         <button type="button" data-fam="one" aria-pressed="false">One term</button>
         <button type="button" data-fam="num" aria-pressed="false">Numbers in front</button>

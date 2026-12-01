@@ -164,7 +164,7 @@
         } else if (here === null) set(k, v);
       });
       render();
-      if (failed) msg("This browser would not save the progress.");
+      if (failed) msg("Could not save progress in this browser.");
       else msg(topics ? "Loaded " + answers + (answers === 1 ? " answer" : " answers") + " into " + topics + (topics === 1 ? " topic." : " topics.") : "Nothing new: this device already has that progress.");
     };
     r.onerror = function () { msg("Could not read that file."); };

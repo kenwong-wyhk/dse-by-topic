@@ -52,7 +52,7 @@
   function lines(arr) { return arr.map(mt).join("<br>"); }
   function sentences(t) { return String(t).replace(/([.?!”])\s+(?=[A-Z“`0-9−])/g, "$1\u0000").split("\u0000"); }
   function moveHtml(move) { return move.split("<br>").map(mt).join("<br>"); }
-  function trapHtml(t) { var tr = C.TRAPS[t]; return tr ? "<strong>" + esc(tr.name) + ".</strong><br>" + lines(sentences(tr.tip)) : ""; }
+  function trapHtml(t) { var tr = C.TRAPS[t]; return tr ? "<strong>" + mt(tr.name) + ".</strong><br>" + lines(sentences(tr.tip)) : ""; }
   function famOk(key) { return state.fam === "all" || C.real(key).family === state.fam; }
   function plain(html) { return String(html).replace(/<[^>]*>/g, ""); }
 
@@ -155,13 +155,13 @@
   }
   function focusBar(tab) {
     var f = state.focus; if (!f || f.tab !== tab) return "";
-    return "<div class=\"focusbar\"><p><strong>Practice:</strong> " + esc(f.label) + "<br>Question " + Math.max(1, Math.min(f.idx, f.n)) + " of " + f.n + "</p>" +
+    return "<div class=\"focusbar\"><p><strong>Practice:</strong> " + mt(f.label) + "<br>Question " + Math.max(1, Math.min(f.idx, f.n)) + " of " + f.n + "</p>" +
       "<button type=\"button\" class=\"btn\" data-act=\"focus-stop\">Stop practice</button></div>";
   }
   function focusOver() { var f = state.focus; return !!(f && f.tab === state.tab && f.idx >= f.n); }
   function renderFocusDone() {
     var f = state.focus; stopTimer();
-    drill.innerHTML = "<h2>Practice done</h2>" + (f.trap ? "" : "<p>" + esc(f.label) + "</p>") +
+    drill.innerHTML = "<h2>Practice done</h2>" + (f.trap ? "" : "<p>" + mt(f.label) + "</p>") +
       "<p class=\"verdict" + (f.right === f.done ? "" : " bad") + "\">" + f.right + " of " + f.done + " right first time.</p>" +
       (f.trap ? "<p class=\"trapline\">" + trapHtml(f.trap) + "</p>" : "") +
       "<div class=\"actions\"><button type=\"button\" class=\"btn primary\" data-act=\"focus-more\">Practise " + f.n + " more</button>" +
@@ -385,7 +385,7 @@
     var a = it.active, act = COARSE ? "Tap" : "Click";
     if (!a) return "<div class=\"tray\"><span class=\"tray-h\">" + act + " a box to change it.</span></div>";
     var isVal = it.rows[a.k].t === "val";
-    var tip = act + " the keys to fill the " + FIELD_NAME[a.f] + (COARSE ? "." : ", or type it.");
+    var tip = act + " the keys to fill the " + FIELD_NAME[a.f] + (COARSE ? "." : ", or type it.") + (isVal ? " Use / for a fraction." : "");
     var del = keyBtn("del", "⌫", "delete", "wd"), done = keyBtn("done", "Next", "next box", "wd");
     var rowsK = [
       "1 2 3 4 5 6 7 8 9 0".split(" ").map(function (c) { return keyBtn("key:" + c, c, c); }).join(""),
@@ -403,7 +403,7 @@
     drill.innerHTML = focusBar("fill") +
       "<div class=\"qmeta\">" + tagHtml(it) + timerHtml() + "</div>" +
       "<div class=\"stem\">" + it.stem + "</div>" +
-      "<p class=\"prompt\">Fill in each step of the working.</p>" +
+      "<p class=\"prompt\">Fill in each step in simplest form.</p>" +
       it.rows.map(function (r, k) { return fillRowHtml(it, k); }).join("") + trayHtml(it) +
       (it.allOk ? "" : "<div class=\"actions\"><button type=\"button\" class=\"btn primary\" data-act=\"checkfill\">Check</button><button type=\"button\" class=\"btn\" data-act=\"showfill\">Show the answers</button></div>") +
       "<div class=\"feed\" id=\"fillmsg\"" + (it.allOk ? "" : " hidden") + ">" + (it.allOk ? doneFeed(it) : "") + "</div>" +
@@ -412,7 +412,7 @@
     if (it.allOk) { var n = drill.querySelector("[data-act=next]"); n.classList.add("primary"); }
   }
   function doneFeed(it) {
-    return (it.shown ? "" : "<p class=\"verdict\">All right" + (it.ms ? ", in " + secs(it.ms) + " s" : "") + ".</p>") +
+    return (it.shown ? "" : "<p class=\"verdict\">All correct" + (it.ms ? ", in " + secs(it.ms) + " s" : "") + ".</p>") +
       typeLine(it) + solutionHtml(it, it.shown) + checkHtml(it) + otherHtml(it);
   }
   function putTray(v) {
@@ -510,7 +510,7 @@
     weak.sort(function (a, b) { return a.sc.r - b.sc.r; }); weak = weak.slice(0, 2);
     var items = traps.map(function (t) {
       var w = where[t], stage = ["fill", "step", "one"].reduce(function (a, d) { return w[d] > w[a] ? d : a; }, "one");
-      return "<li class=\"trap\"><p><strong>" + esc(C.TRAPS[t].name) + "</strong><br><span class=\"small\">" + counts[t] + " times in your last " + Math.min(RECENT, recent.length) + " answers</span></p>" +
+      return "<li class=\"trap\"><p><strong>" + mt(C.TRAPS[t].name) + "</strong><br><span class=\"small\">" + counts[t] + " times in your last " + Math.min(RECENT, recent.length) + " answers</span></p>" +
         "<p>" + lines(sentences(C.TRAPS[t].tip)) + "</p>" + practiseBtn(stage, null, null, t, "Practise this: " + FOCUS_N + " questions", true) + "</li>";
     }).concat(weak.map(function (x) {
       var name = x.k ? FAM_SHORT[x.k] : C.STEP_KINDS[x.sk];
@@ -518,7 +518,7 @@
         "<p>" + x.sc.text + ".</p>" + practiseBtn(x.d, x.k, x.sk, null, "Practise this: " + FOCUS_N + " questions", true) + "</li>";
     }));
     return items.length ? "<ul class=\"todo\">" + items.join("") + "</ul>"
-      : "<p class=\"empty\">Nothing stands out in your recent answers.<br>Keep going with Fill and solve, or try Real DSE questions.</p>";
+      : "<p class=\"empty\">No weak spots in your recent answers.<br>Keep going with Fill and solve, or try Real DSE questions.</p>";
   }
   function table(d) {
     var keys = d === "one" ? Object.keys(C.STEP_KINDS) : C.KIND_ORDER;
@@ -543,14 +543,14 @@
     function t(d) {
       var l = log.filter(function (e) { return e.d === d; });
       if (!l.length) return tile(DRILL_NAME[d], "–", ["no answers yet"]);
-      var ok = l.filter(function (e) { return e.ok; }).length, med = "median " + secs(median(l.map(function (e) { return e.ms; }))) + " s" + (d === "one" ? "" : " a question");
+      var ok = l.filter(function (e) { return e.ok; }).length, med = "median " + secs(median(l.map(function (e) { return e.ms; }))) + " s" + (d === "one" ? "" : " per question");
       return d === "one" ? tile(DRILL_NAME[d], pct(ok, l.length), ["right first time", ok + " of " + l.length, med])
         : tile(DRILL_NAME[d], pct(sum(l, "nok"), sum(l, "n")), ["of " + (d === "step" ? "steps" : "rows") + " right first time", ok + " of " + l.length + " all right", med]);
     }
     drill.innerHTML = "<h2>My progress</h2>" +
       "<h3>Practise next</h3>" + practiseNext() +
       "<h3 style=\"margin-top:1.4rem\">All your answers</h3><div class=\"tiles\">" + t("one") + t("step") + t("fill") + "</div>" +
-      "<h3 style=\"margin-top:1.2rem\">One step, by step</h3>" + table("one") +
+      "<h3 style=\"margin-top:1.2rem\">One step, by skill</h3>" + table("one") +
       "<h3 style=\"margin-top:1.2rem\">Step by step, by type</h3>" + table("step") +
       "<h3 style=\"margin-top:1.2rem\">Fill and solve, by type</h3>" + table("fill") +
       "<p class=\"small\" style=\"margin-top:1rem\">Saved on this device only.</p>" +

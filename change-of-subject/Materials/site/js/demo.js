@@ -25,7 +25,7 @@
     var n = it.steps.length, shown = Math.min(k, n), html = rowHtml(it.formula, "", false);
     for (var i = 0; i < shown; i++) html += rowHtml(it.steps[i].to, it.steps[i].note, i === k - 1 && k <= n);
     linesEl.innerHTML = "<div class=\"ieqs\">" + html + "</div>";
-    if (k === 0) cap.innerHTML = C.mt("Make `" + it.s + "` the subject.") + "<br>" + C.mt("Every term holding `" + it.s + "` is shaded.");
+    if (k === 0) cap.innerHTML = C.mt("Make `" + it.s + "` the subject.") + "<br>" + C.mt("Every term with `" + it.s + "` is shaded.");
     else if (k <= n) cap.innerHTML = moveHtml(it.steps[k - 1].move);
     else cap.innerHTML = C.mt("So " + it.answerText + ".") + "<br>" + C.mt("Type: " + C.KINDS[it.family].toLowerCase() + ".");
     var last = k === count() - 1;

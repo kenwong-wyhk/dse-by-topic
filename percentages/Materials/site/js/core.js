@@ -51,41 +51,41 @@
 
   /* ---------- The wrong first moves (same names as the review doc) ---------- */
   var TRAPS = {
-    base:   { name: "Percentage of the wrong base", tip: "Ask “of what?”. Markup and profit percentages are of the cost, a discount is of the marked price, and in “A is r% more than B” the base is B." },
-    undo:   { name: "Undoing a percentage by subtracting it", tip: "Going backward, divide by the same multiplier. If the selling price is 1.15 × the cost, then the cost is the selling price ÷ 1.15, not the selling price × 0.85." },
+    base:   { name: "Percentage of the wrong base", tip: "Ask “of what?”. Profit % and % above cost use the cost as the base. Discount % uses the marked price. In “A is r% more than B”, the base is B." },
+    undo:   { name: "Undoing a percentage by subtracting it", tip: "Going backwards, divide by the same percentage factor. If S = 1.15C, then C = S ÷ 1.15, not S × 0.85." },
     add:    { name: "Adding the percentages", tip: "Percentages in a chain multiply: 1.4 × 0.75 = 1.05, not 1 + 0.4 − 0.25." },
     disc:   { name: "Discount taken on the cost", tip: "A discount is always a percentage of the marked price: selling price = (1 − discount %) × marked price." },
     loss:   { name: "A loss written as a profit", tip: "Profit = selling price − cost, and loss = cost − selling price. If your answer comes out negative, check the sign." },
-    sp:     { name: "Percentage profit over the selling price", tip: "Percentage profit = profit ÷ cost × 100%. The cost is the base." },
-    change: { name: "Applying the percentage before the change", tip: "Do the change first (leave, take out, join), then apply the percentage to the new amounts." },
-    less:   { name: "Flipping “less than”", tip: "“A is r% less than B” means A = (1 − r%)B. B is still the base." },
+    sp:     { name: "Dividing profit by the selling price", tip: "Percentage profit = profit ÷ cost × 100%. The cost is always the base." },
+    change: { name: "Applying the percentage before the change", tip: "Subtract or add the change first. Then apply the percentage to the new amount." },
+    less:   { name: "Swapping A and B in “less than”", tip: "“A is r% less than B” means A = (1 − r%)B. B is still the base." },
     above:  { name: "Reversing “above”", tip: "“The marked price is $80 above the cost” means marked price = cost + 80, so the cost is the smaller one." },
-    sign:   { name: "Using the wrong sign", tip: "Above, more, markup and profit mean (1 + r%). Below, less, discount and loss mean (1 − r%)." },
+    sign:   { name: "Using the wrong sign", tip: "Higher, more, above and profit mean (1 + r%). Lower, less, discount and loss mean (1 − r%)." },
     one:    { name: "Forgetting the 1", tip: "C × r% is only the change. The new amount is C × (1 + r%) for an increase, or C × (1 − r%) for a decrease." },
-    which:  { name: "Giving the amount to the wrong quantity", tip: "Reread the sentence and match the amount to the quantity it names. For prices, C is the cost, M the marked price and S the selling price." },
+    which:  { name: "Matching a number to the wrong quantity", tip: "Match each number to the quantity named. C is the cost, M the marked price and S the selling price." },
     amount: { name: "Mixing up the profit and the selling price", tip: "C × (1 + r%) is the selling price. The profit itself is C × r%." },
     mp:     { name: "Using the marked price for profit or loss", tip: "Profit and loss compare the selling price with the cost: profit = S − C and loss = C − S. The marked price is not what the buyer pays." },
     dollar: { name: "Treating an amount as a percentage", tip: "A dollar amount is added, not used as a percentage: “$80 above the cost” means C + 80 = M." },
-    order:  { name: "Subtracting the wrong way round", tip: "A difference is the larger quantity minus the smaller one. The quantity that is r% more is the larger." },
+    order:  { name: "Subtracting in the wrong order", tip: "A difference is the larger quantity minus the smaller one. The quantity that is r% more is larger." },
     total:  { name: "Mixing up a total and a difference", tip: "A total or sum adds the two quantities. A difference subtracts them." },
     whole:  { name: "Leaving out one group", tip: "The total counts both groups, so add them." },
-    asked:  { name: "Answering the unknown, not the question", tip: "Your unknown is usually the cost or the base. Reread what is asked and convert it in the last line." }
+    asked:  { name: "Stopping at the unknown", tip: "Your unknown is often the cost or base. Check what is asked and find it in the last step." }
   };
 
   var KINDS = {
     given: "A price is given",
     both: "Profit in $ and as a %",
-    rates: "Markup and discount",
-    diff: "Marked price $ above cost",
+    rates: "% above cost and discount",
+    diff: "Marked price in $ above cost",
     chain: "A chain of comparisons",
     total: "A total or a difference",
-    change: "Something changes first"
+    change: "Quantity changes first"
   };
 
   // shown after "Universal start:" once a question is done; kept to one line on a MacBook or iPad (owner, 2026-11-29).
   // The Let line for prices is already shown in grey under every price question.
   var START = {
-    price: "write S and M in terms of C.",
+    price: "write M and S in terms of C.",
     compare: "A = (1 ± r%)B, in the order of the words."
   };
 
@@ -130,7 +130,7 @@
         solution: [L("CMS", it) + " M = " + p.M + ".", "(a) S = (1 − " + p.d + "%)M = " + p.M + "(1 − " + p.d + "%) = " + money(S),   // all three letters, as in the rows the student fills (owner)
           "(b) (1 + " + p.p + "%)C = " + dec(S), "C = " + dec(S) + " ÷ " + dec(up(p.p)) + " = " + dec(C),
           "The cost is " + money(C) + "."],
-        faster: "A price is given, so you can walk the chain without letting a variable: cost = " + p.M + " × " + dec(down(p.d)) + " ÷ " + dec(up(p.p)) + " = " + dec(C) + ", in one line on the calculator.",
+        faster: "A price is given, so calculate directly without an unknown. Cost = " + p.M + " × " + dec(down(p.d)) + " ÷ " + dec(up(p.p)) + " = " + dec(C) + ".",
         traps: [{ v: mul(S, down(p.p)), t: "undo" }, { v: div(p.M, down(p.d)), t: "disc" }, { v: div(p.M, add(sub(1, pc(p.d)), pc(p.p))), t: "add" }, { v: S, t: "asked" }]
       };
     },
@@ -161,7 +161,7 @@
         ],
         solution: [L("CMS", it) + " C = " + p.C + ".", "(a) S = (1 + " + p.p + "%)C = " + p.C + "(1 + " + p.p + "%) = " + money(S), "(b) (1 − " + p.d + "%)M = " + dec(S),
           "M = " + dec(S) + " ÷ " + dec(down(p.d)) + " = " + dec(M), "The marked price is " + money(M) + "."],
-        faster: "Walk the chain in one line on the calculator: marked price = " + p.C + " × " + dec(up(p.p)) + " ÷ " + dec(down(p.d)) + " = " + dec(M) + ".",
+        faster: "Calculate directly in one line. Marked price = " + p.C + " × " + dec(up(p.p)) + " ÷ " + dec(down(p.d)) + " = " + dec(M) + ".",
         traps: [{ v: mul(S, up(p.d)), t: "undo" }, { v: div(p.C, down(p.d)), t: "disc" }, { v: mul(p.C, add(add(1, pc(p.p)), pc(p.d))), t: "add" }, { v: S, t: "asked" }]
       };
     },
@@ -226,9 +226,9 @@
           wrong(L("CMS") + " M = " + dec(up(p.m)) + "C and S = " + dec(down(p.d)) + "C = " + p.S + ".", "disc")
         ],
         solution: [L("CMS", it), "M = (1 + " + p.m + "%)C = " + dec(up(p.m)) + "C", "S = (1 − " + p.d + "%)M = " + dec(k) + "C = " + p.S,
-          "C = " + p.S + " ÷ " + dec(k) + " = " + dec(C), "(a) M = " + dec(up(p.m)) + " × " + dec(C) + " = " + money(M) + "   (b) the cost is " + money(C),
+          "C = " + p.S + " ÷ " + dec(k) + " = " + dec(C), "(a) M = " + dec(up(p.m)) + " × " + dec(C) + " = " + money(M), "(b) The cost is " + money(C) + ".",
           "(c) The selling price (" + money(p.S) + ") is " + (gain ? "greater" : "less") + " than the cost (" + money(C) + "), so there is a " + (gain ? "gain" : "loss") + "."],
-        faster: "A price is given, so you can walk the chain without letting a variable: cost = " + p.S + " ÷ " + dec(down(p.d)) + " ÷ " + dec(up(p.m)) + " = " + dec(C) + ", in one line on the calculator.",
+        faster: "A price is given, so calculate directly without an unknown. Cost = " + p.S + " ÷ " + dec(down(p.d)) + " ÷ " + dec(up(p.m)) + " = " + dec(C) + ".",
         traps: traps
       };
     },
@@ -301,7 +301,7 @@
         solution: [L("CMS", it), "M = (1 + " + p.m + "%)C = " + dec(up(p.m)) + "C", "S = (1 − " + p.d + "%)M = " + dec(k) + "C",
           gain ? dec(k) + "C − C = " + p.A : "C − " + dec(k) + "C = " + p.A, "C = " + p.A + " ÷ " + dec(abs(sub(k, 1))) + " = " + dec(C),
           "M = " + dec(up(p.m)) + " × " + dec(C) + " = " + dec(M), "The marked price is " + money(M) + "."],
-        faster: "Multiply the multipliers first: " + dec(up(p.m)) + " × " + dec(down(p.d)) + " = " + dec(k) + ", so the " + kind + " is " + dec(mul(abs(sub(k, 1)), 100)) + "% of the cost. Cost = " + p.A + " ÷ " + dec(abs(sub(k, 1))) + " = " + dec(C) + ", then marked price = " + dec(up(p.m)) + " × " + dec(C) + " = " + dec(M) + ".",
+        faster: "Multiply the two percentage factors: " + dec(up(p.m)) + " × " + dec(down(p.d)) + " = " + dec(k) + ". So the " + kind + " is " + dec(mul(abs(sub(k, 1)), 100)) + "% of the cost. Cost = " + p.A + " ÷ " + dec(abs(sub(k, 1))) + " = " + dec(C) + ". Marked price = " + dec(up(p.m)) + " × " + dec(C) + " = " + dec(M) + ".",
         traps: traps
       };
     },
@@ -406,7 +406,7 @@
         solution: ["(a) " + a + " = (1 + " + p.r1 + "%)" + b + " = " + dec(up(p.r1)) + " × " + p.Bv + " = " + dec(Av) + ". So " + A + "’s daily wage is " + money(Av) + ".",
           "(b) " + b + " = (1 − " + p.r2 + "%)" + c, p.Bv + " = " + dec(down(p.r2)) + c, c + " = " + p.Bv + " ÷ " + dec(down(p.r2)) + " = " + dec(Cv),
           high + " has the highest daily wage (" + money(hv) + "). " + B + " earns less than both."],
-        faster: "Walk the chain without letting a variable: " + C + "’s wage = " + p.Bv + " ÷ " + dec(down(p.r2)) + " = " + dec(Cv) + ", one division.",
+        faster: "Calculate directly without an unknown. " + C + "’s wage = " + p.Bv + " ÷ " + dec(down(p.r2)) + " = " + dec(Cv) + ".",
         traps: [{ v: mul(p.Bv, up(p.r2)), t: "undo" }, { v: Av, t: p.r1 === p.r2 ? "add" : "asked" }]
       };
     },
@@ -670,7 +670,7 @@
   }
   // the formula from the universal start that a sentence's equation comes from, shown after a wrong pick (owner:
   // "just mention the formula"); null for a plain value such as C = 390, where there is no formula to show
-  var PRICE_MUL = { "C,M,1": "C × (1 + markup %) = M", "M,S,-1": "M × (1 − discount %) = S", "C,S,1": "C × (1 + profit %) = S", "C,S,-1": "C × (1 − loss %) = S" };
+  var PRICE_MUL = { "C,M,1": "C × (1 + % above cost) = M", "M,S,-1": "M × (1 − discount %) = S", "C,S,1": "C × (1 + profit %) = S", "C,S,-1": "C × (1 − loss %) = S" };
   function formulaOf(family, e, clause) {
     var loss = /loss/.test(clause || "");
     if (family === "compare") {
@@ -682,7 +682,7 @@
     if (e.t === "mul") return PRICE_MUL[[e.a, e.b, e.s].join(",")] || null;
     if (e.t === "diff") return e.a === "S" ? "S − C = profit" : "C − S = loss";
     if (e.t === "pct") return loss ? "C × loss % = loss" : "C × profit % = profit";
-    if (e.t === "plus") return "C + amount above the cost = M";
+    if (e.t === "plus") return "C + amount above cost = M";
     return null;
   }
   // does the equation hold for the question's true values?
@@ -912,7 +912,7 @@
       if (!p) continue;
       var item = f.build(p);
       if (!item.valid) continue;
-      item = finish(formKey, item, "Twin of " + f.paper, false, p);
+      item = finish(formKey, item, "Like DSE " + f.paper, false, p);
       var texts = item.lines.map(function (l) { return l.text; });
       if (new Set(texts).size !== 4) continue;
       if (!item.steps.every(function (s) { return s.at >= 0 && s.opts.length >= 3; })) continue;
@@ -935,7 +935,7 @@
     function () {
       var r = pick([20, 25, 30, 40, 60, 75, 80]), it = pick(ITEMS);
       return { s: "The marked price of " + art(it) + " " + it + " is " + r + "% above its cost.", base: "the cost",
-        w: ["C × (1 + markup %) = M", "C × (1 + " + r + "%) = M"],
+        w: ["C × (1 + % above cost) = M", "C × (1 + " + r + "%) = M"],
         o: [["C × " + m4(up(r)) + " = M"], ["M × " + m4(down(r)) + " = C", "undo"], ["C × " + m4(pc(r)) + " = M", "one"], ["M × " + m4(up(r)) + " = C", "base"]] };
     },
     function () {
@@ -984,7 +984,7 @@
     function () {
       var m = pick([20, 25, 40, 50, 60, 80]), d = pick([10, 15, 20, 25, 30, 40]), it = pick(ITEMS);
       return { s: "The marked price of " + art(it) + " " + it + " is " + m + "% above its cost, and it is sold at a discount of " + d + "% on its marked price.", base: "the cost, then the marked price",
-        w: ["C × (1 + markup %) × (1 − discount %) = S", "C × (1 + " + m + "%) × (1 − " + d + "%) = S"],
+        w: ["C × (1 + % above cost) × (1 − discount %) = S", "C × (1 + " + m + "%) × (1 − " + d + "%) = S"],
         o: [["C × " + m4(up(m)) + " × " + m4(down(d)) + " = S"], ["C × (1 + " + m4(pc(m)) + " − " + m4(pc(d)) + ") = S", "add"], ["C × " + m4(down(d)) + " = S", "disc"], ["S × " + m4(up(m)) + " × " + m4(down(d)) + " = C", "base"]] };
     },
     function () {

@@ -20,7 +20,7 @@ const URL = "file://" + require("path").resolve(__dirname, "../../site/index.htm
   await p.keyboard.press("Backspace");
   ok("^2 types ² and / moves to bottom", (await p.$$eval(".fillrow >> nth=2 >> .box", bs => bs.map(x => x.textContent.replace(/\s/g, "")))).join("|") === "x|35x²−58x+24");
   await p.keyboard.press("Enter");
-  ok("last Enter checks: all right", /All right/.test(await p.textContent("#fillmsg")));
+  ok("last Enter checks: all correct", /All correct/.test(await p.textContent("#fillmsg")));
   console.log(log.join("\n")); console.log("errors", errs);
   await b.close();
   process.exit(log.some(l => l.startsWith("FAIL")) || errs.length ? 1 : 0);

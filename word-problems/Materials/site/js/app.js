@@ -460,7 +460,7 @@
     var s = it.fs[k][f], on = isActive(it, k, f);
     return "<button type=\"button\" class=\"sign" + (s ? "" : " unset") + (on ? " on" : "") + "\" data-act=\"box\" data-k=\"" + k + "\" data-f=\"" + f + "\"" +
       " aria-label=\"" + (f === "s" ? "First" : "Second") + " plus or minus, sentence " + (k + 1) + ": " + (s > 0 ? "plus" : s < 0 ? "minus" : "empty") + (on ? ", selected" : "") + "\"" +
-      (it.setupOk ? " disabled" : "") + ">" + (s > 0 ? "+" : s < 0 ? "−" : "±") + "</button>";
+      (it.setupOk ? " disabled" : "") + ">" + (s > 0 ? "+" : s < 0 ? "−" : "?") + "</button>";
   }
   // a red tick or cross, as a teacher marks (owner, 2026-11-29)
   function markHtml(ok) {
@@ -500,7 +500,7 @@
       "<div class=\"qmeta\">" + tagHtml(it) + timerHtml("") + "</div>" +
       "<div class=\"stem\">" + mxHtml(stemColoursHtml(it)) + "</div>" +
       legendHtml(it) +
-      "<p class=\"prompt\">Fill in the equation for each highlighted sentence, in the row of the same colour.</p>" +
+      "<p class=\"prompt\">Fill in each equation in the matching coloured row.</p>" +
       it.steps.map(function (s, k) { return fillRowHtml(it, s, k); }).join("") + trayHtml(it) +
       (it.setupOk ? "" : "<div class=\"actions\"><button type=\"button\" class=\"btn primary\" data-act=\"checkfill\">Check</button><button type=\"button\" class=\"btn\" data-act=\"showfill\">Show the equations</button></div>") +
       (it.setupOk
@@ -556,7 +556,7 @@
     var it = state.cur.fill; if (it.fillDone) return;
     var input = drill.querySelector("#ans"), f = drill.querySelector(".feed"), v = parseNum(input.value);
     f.hidden = false;
-    if (v === null) { f.innerHTML = "<p class=\"verdict bad\">Type a number</p><p>For example 54. You can leave out the $ sign.</p>"; input.focus(); return; }
+    if (v === null) { f.innerHTML = "<p class=\"verdict bad\">Type a number</p><p>For example 54." + (it.unit === "$" ? " You can leave out the $ sign." : "") + "</p>"; input.focus(); return; }
     var ok = Math.abs(v - C.val(it.answer)) < 0.005, trap = null;
     if (!ok) for (var i = 0; i < it.traps.length; i++) if (near(v, it.traps[i].v)) { trap = it.traps[i].t; break; }
     recordFill(it, ok, trap);
@@ -629,7 +629,7 @@
     }));
     return items.length
       ? "<ul class=\"todo\">" + items.join("") + "</ul>"
-      : "<p class=\"empty\">Nothing stands out in your recent answers.<br>Keep going with Fill and solve, or try Real DSE questions.</p>";
+      : "<p class=\"empty\">No weak spots in your recent answers.<br>Keep going with Fill and solve, or try Real DSE questions.</p>";
   }
   function kindTable(d) {
     var head = d === "step"
@@ -659,8 +659,8 @@
     var oOk = o.filter(function (e) { return e.ok; }).length;
     var tiles =
       (o.length ? tile(DRILL_NAME.ofwhat, pct(oOk, o.length), ["right first time", oOk + " of " + o.length, "median " + secs(median(o.map(function (e) { return e.ms; }))) + " s"]) : tile(DRILL_NAME.ofwhat, "–", ["no answers yet"])) +
-      (st.length ? tile(DRILL_NAME.step, pct(sum(st, "nok"), sum(st, "n")), ["sentences right first time", sum(st, "nok") + " of " + sum(st, "n"), "median " + secs(median(st.map(function (e) { return e.ms; }))) + " s a question"]) : tile(DRILL_NAME.step, "–", ["no answers yet"])) +
-      (fl.length ? tile(DRILL_NAME.fill, pct(fl.filter(function (e) { return e.ok; }).length, fl.length), ["answers right first time", pct(fl.filter(function (e) { return e.so; }).length, fl.length) + " all equations right", "median " + secs(median(fl.map(function (e) { return e.ms; }))) + " s a question"]) : tile(DRILL_NAME.fill, "–", ["no answers yet"]));
+      (st.length ? tile(DRILL_NAME.step, pct(sum(st, "nok"), sum(st, "n")), ["sentences right first time", sum(st, "nok") + " of " + sum(st, "n"), "median " + secs(median(st.map(function (e) { return e.ms; }))) + " s per question"]) : tile(DRILL_NAME.step, "–", ["no answers yet"])) +
+      (fl.length ? tile(DRILL_NAME.fill, pct(fl.filter(function (e) { return e.ok; }).length, fl.length), ["answers right first time", pct(fl.filter(function (e) { return e.so; }).length, fl.length) + " all equations right", "median " + secs(median(fl.map(function (e) { return e.ms; }))) + " s per question"]) : tile(DRILL_NAME.fill, "–", ["no answers yet"]));
     drill.innerHTML = "<h2>My progress</h2>" +
       "<h3>Practise next</h3>" + practiseNext() +
       "<h3 style=\"margin-top:1.4rem\">All your answers</h3><div class=\"tiles\">" + tiles + "</div>" +

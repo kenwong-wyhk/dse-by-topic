@@ -52,17 +52,17 @@
     function on(list) { var o = {}; list.forEach(function (j) { o[j] = true; }); return o; }
     return [
       { on: on([]), rows: 0, cap: ["Part " + d.pt.label + " has " + d.nTerms + " terms, so group them."] },
-      { on: on([iSrc]), rows: 1, upto: 0, cap: ["These " + d.nSrc + " terms are the expression of " + srcName + ".", "Write them as the answer of " + srcName + "."] },
+      { on: on([iSrc]), rows: 1, upto: 0, cap: ["These " + d.nSrc + " terms match part " + srcName + ".", "Replace them with the answer from " + srcName + "."] },
       { on: on([iSrc, iOther]), rows: 1, upto: 1, cap: ["Take out `" + d.hcf + "` from the other terms.", "`" + C.printPoly(d.other.p, d.V) + " = " + C.fStr(d.other.f, d.V) + "`"] },
       { on: on([iSrc, iOther]), rows: 2, upto: 1, cb: true, cap: ["Both groups have the bracket `" + d.B + "`.", "Take out this common bracket."] },
       { on: on([iSrc, iOther]), rows: 3, upto: 1, cb: true, cap: ["Simplify the square bracket."] },
-      { on: on([iSrc, iOther]), rows: 3, upto: 1, cb: true, done: true, cap: ["No bracket can be factorised again.", "So the answer is `" + ans + "`."] }
+      { on: on([iSrc, iOther]), rows: 3, upto: 1, cb: true, done: true, cap: ["No bracket can be factorized further.", "So the answer is `" + ans + "`."] }
     ];
   }
 
   function render() {
     var d = data(), list = steps(d), st = list[k];
-    ctx.innerHTML = mt(d.prev.label + " gave `" + d.prev.q.s + " = " + d.prev.answer.s + "`.");
+    ctx.innerHTML = mt("From " + d.prev.label + ": `" + d.prev.q.s + " = " + d.prev.answer.s + "`.");
     // the working: the expression, then each "= line" as it appears
     var mid = d.br.spec.mid || d.br.to.s;
     var g = st.upto === undefined ? "" : groupHtml(d, st.upto, st.cb);

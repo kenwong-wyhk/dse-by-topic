@@ -261,7 +261,7 @@
     var f = drill.querySelector(".feed"); f.hidden = false;
     var then = q.step
       ? "<p class=\"rule\">" + sl(C.stepHow(q.src, q.step)) + "</p>" + workHtml([[q.line.s, ""], [q.step.to.s, ""]], true)
-      : "<p class=\"rule\">" + lines(["No bracket can be factorised again.", "This is the answer."]) + "</p>";
+      : "<p class=\"rule\">" + lines(["No bracket can be factorized further.", "This is the answer."]) + "</p>";
     f.innerHTML = (ok ? "<p class=\"verdict\">Right, in " + secs(ms) + " s.</p>" : "<p class=\"verdict bad\">Not this one: " + esc(moveName(q.right).toLowerCase()) + ".</p>") + then;
     finishFoot("one");
   }
@@ -387,11 +387,12 @@
     return "<span class=\"mark\" role=\"img\" aria-label=\"" + (ok ? "Right" : "Wrong") + "\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\">" +
       (ok ? "<path d=\"M3.5 13.5 L9 19 L20.5 4.5\"/>" : "<path d=\"M5 5 L19 19 M19 5 L5 19\"/>") + "</svg></span>";
   }
+  var COARSE = window.matchMedia && window.matchMedia("(pointer: coarse)").matches;
   // what the student typed, with a space each side of + and − between terms, as on the papers
   function pretty(s) { return s.replace(/\s+/g, "").replace(/([0-9A-Za-zα)\]])([+−-])/g, "$1 $2 ").replace(/-/g, "−"); }
   function typedHtml(s, on) {
     var body = s ? mh(pretty(s)) : "";
-    return body + (on ? "<span class=\"caret\" aria-hidden=\"true\"></span>" : "") + (!s && !on ? "<span class=\"ph3\">tap to write</span>" : "");
+    return body + (on ? "<span class=\"caret\" aria-hidden=\"true\"></span>" : "") + (!s && !on ? "<span class=\"ph3\">" + (COARSE ? "tap" : "click") + " to write</span>" : "");
   }
   function fillRowHtml(it, k) {
     var r = it.rows3[k], st = it.st3[k], on = !it.fillDone && it.active === k;
@@ -403,16 +404,15 @@
       "<button type=\"button\" class=\"box ans" + (on ? " on" : "") + "\" data-act=\"row\" data-k=\"" + k + "\" aria-label=\"" + esc(aria) + "\"" + (it.fillDone ? " disabled" : "") + ">" + typedHtml(it.ins[k], on) + "</button>" +
       "</div>" + mark + "</div></div>";
   }
-  var COARSE = window.matchMedia && window.matchMedia("(pointer: coarse)").matches;
   function trayHtml(it) {
     if (it.fillDone) return "";
     var act = COARSE ? "Tap" : "Click";
     if (it.active === null) return "<div class=\"tray\"><span class=\"tray-h\">" + act + " a box to change it.</span></div>";
-    var tip = act + " the keys to write the answer" + (COARSE ? "." : ", or type it.") + "<br>" + (COARSE ? "" : "Type ^ for a power.");
+    var tip = act + " the keys to write the answer" + (COARSE ? "." : ", or type it.") + "<br>" + (COARSE ? "" : "Type ^ for a power." + (it.vars === "α" ? " Type a for α." : ""));
     function key(x) { return "<button type=\"button\" class=\"tl " + x[3] + "\" data-act=\"tray\" data-v=\"" + esc(x[0]) + "\" aria-label=\"" + esc(x[2]) + "\">" + x[1] + "</button>"; }
     // three rows: letters and brackets, the digits, then signs, delete and Next
     var r1 = it.vars.split("").map(function (v) { return ["key:" + v, "<i>" + esc(v) + "</i>", v, "var"]; })
-      .concat([["key:(", "(", "open bracket", "op"], ["key:)", ")", "close bracket", "op"], ["key:^2", "<i>a</i><sup>2</sup>", "squared", "op sq"]]);
+      .concat([["key:(", "(", "open bracket", "op"], ["key:)", ")", "close bracket", "op"], ["key:^2", "²", "squared", "op sq"]]);
     var r2 = "1 2 3 4 5 6 7 8 9 0".split(" ").map(function (c) { return ["key:" + c, c, c, "dg"]; });
     var r3 = [["key:+", "+", "plus", "op"], ["key:−", "−", "minus", "op"], ["del", "⌫", "delete", "wd"], ["done", "Next", "next row", "wd nx"]];
     return "<div class=\"tray keys\" role=\"group\" aria-label=\"Keys\"><span class=\"tray-h\">" + tip.replace(/<br>$/, "") + "</span>" +
@@ -426,7 +426,7 @@
     drill.innerHTML = focusBar("fill") +
       "<div class=\"qmeta\">" + tagHtml(it) + timerHtml() + "</div>" +
       "<div class=\"stem\">" + stemHtml(it, fillMarks(it)) + "</div>" +
-      "<p class=\"prompt\">Write each row fully factorised.</p>" + (hasChunks ? "<p class=\"legend\">In the last part, write the other terms first, so the bracket shows.</p>" : "") +
+      "<p class=\"prompt\">Write each row fully factorized.</p>" + (hasChunks ? "<p class=\"legend\">In the last part, factorize the other terms first.<br>This reveals the common bracket.</p>" : "") +
       it.rows3.map(function (r, k) { return fillRowHtml(it, k); }).join("") + trayHtml(it) +
       (it.allOk ? "" : "<div class=\"actions\"><button type=\"button\" class=\"btn primary\" data-act=\"checkfill\">Check</button><button type=\"button\" class=\"btn\" data-act=\"showfill\">Show the answers</button></div>") +
       "<div class=\"feed\" id=\"fillmsg\"" + (it.allOk ? "" : " hidden") + ">" + (it.allOk ? doneFeed(it) : "") + "</div>" +
@@ -434,7 +434,7 @@
     runTimer(it, it.allOk, it.ms);
     if (it.allOk) { var n = drill.querySelector("[data-act=next]"); n.classList.add("primary"); }
   }
-  function doneFeed(it) { return (it.shown ? "" : "<p class=\"verdict\">All right" + (it.ms ? ", in " + secs(it.ms) + " s" : "") + ".</p>") + typeLine(it) + solutionHtml(it, it.shown) + checkHtml(it) + fasterHtml(it); }
+  function doneFeed(it) { return (it.shown ? "" : "<p class=\"verdict\">All correct" + (it.ms ? ", in " + secs(it.ms) + " s" : "") + ".</p>") + typeLine(it) + solutionHtml(it, it.shown) + checkHtml(it) + fasterHtml(it); }
   function nextRow(it, from) {
     for (var j = 1; j <= it.rows3.length; j++) { var k = (from + j) % it.rows3.length; if (it.st3[k] !== "right" && !it.ins[k]) return k; }
     for (j = 1; j <= it.rows3.length; j++) { k = (from + j) % it.rows3.length; if (it.st3[k] !== "right") return k; }
@@ -546,7 +546,7 @@
         "<p>" + x.sc.text + ".</p>" + practiseBtn(x.d, x.k, x.sk, null, "Practise this: " + FOCUS_N + " questions", true) + "</li>";
     }));
     return items.length ? "<ul class=\"todo\">" + items.join("") + "</ul>"
-      : "<p class=\"empty\">Nothing stands out in your recent answers.<br>Keep going with Write it out, or try Real DSE questions.</p>";
+      : "<p class=\"empty\">No weak spots in your recent answers.<br>Keep going with Write it out, or try Real DSE questions.</p>";
   }
   function table(d) {
     var keys = d === "one" ? Object.keys(C.STEP_KINDS) : C.KIND_ORDER;
@@ -571,19 +571,19 @@
     function t(d) {
       var l = log.filter(function (e) { return e.d === d; });
       if (!l.length) return tile(DRILL_NAME[d], "–", ["no answers yet"]);
-      var ok = l.filter(function (e) { return e.ok; }).length, med = "median " + secs(median(l.map(function (e) { return e.ms; }))) + " s" + (d === "one" ? "" : " a question");
+      var ok = l.filter(function (e) { return e.ok; }).length, med = "median " + secs(median(l.map(function (e) { return e.ms; }))) + " s" + (d === "one" ? "" : " per question");
       return d === "one" ? tile(DRILL_NAME[d], pct(ok, l.length), ["right first time, " + ok + " of " + l.length, med])
         : tile(DRILL_NAME[d], pct(sum(l, "nok"), sum(l, "n")), ["of " + (d === "step" ? "steps" : "rows") + " right first time", ok + " of " + l.length + " questions all right", med]);
     }
     drill.innerHTML = "<h2>My progress</h2>" +
       "<h3>Practise next</h3>" + practiseNext() +
       "<h3 style=\"margin-top:1.4rem\">All your answers</h3><div class=\"tiles\">" + t("one") + t("step") + t("fill") + "</div>" +
-      "<h3 style=\"margin-top:1.2rem\">First move, by line</h3>" + table("one") +
+      "<h3 style=\"margin-top:1.2rem\">First move, by form</h3>" + table("one") +
       "<h3 style=\"margin-top:1.2rem\">Step by step, by type</h3>" + table("step") +
       "<h3 style=\"margin-top:1.2rem\">Write it out, by type</h3>" + table("fill") +
       "<p class=\"small\" style=\"margin-top:1rem\">Saved on this device only.</p>" +
       (state.confirmReset
-        ? "<div class=\"confirm\" role=\"alert\"><span>Clear every saved answer on this device? This cannot be undone.</span><button type=\"button\" class=\"btn primary\" data-act=\"reset-yes\">Clear progress</button><button type=\"button\" class=\"btn\" data-act=\"reset-no\">Keep it</button></div>"
+        ? "<div class=\"confirm\" role=\"alert\"><span>Clear every saved answer on this device?<br>This cannot be undone.</span><button type=\"button\" class=\"btn primary\" data-act=\"reset-yes\">Clear progress</button><button type=\"button\" class=\"btn\" data-act=\"reset-no\">Keep it</button></div>"
         : "<div class=\"actions\"><button type=\"button\" class=\"btn\" data-act=\"reset\">Clear my progress</button></div>");
   }
 
