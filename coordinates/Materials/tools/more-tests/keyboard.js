@@ -24,7 +24,7 @@ const URL = "file://" + require("path").resolve(__dirname, "../../site/index.htm
   await p.keyboard.press("Enter");
   await p.keyboard.type("20");
   await p.keyboard.press("Enter");
-  ok("2026 Q3 Enter checks: all right", /All right/.test(await p.textContent("#fillmsg")));
+  ok("2026 Q3 Enter checks: all correct", /All correct/.test(await p.textContent("#fillmsg")));
 
   // Find DSE 2022 Q7 (tests decimal 0.625)
   for (let i = 0; i < 15 && !/2022 Q7/.test(await p.textContent("#drill .tag")); i++) await p.click("[data-act=next]");
@@ -35,7 +35,7 @@ const URL = "file://" + require("path").resolve(__dirname, "../../site/index.htm
   await p.keyboard.press("Enter");
   await p.keyboard.type("0.625");
   await p.keyboard.press("Enter");
-  ok("2022 Q7 accepts decimal 0.625", /All right/.test(await p.textContent("#fillmsg")));
+  ok("2022 Q7 accepts decimal 0.625", /All correct/.test(await p.textContent("#fillmsg")));
 
   console.log(log.join("\n")); console.log("errors", errs);
   await b.close();

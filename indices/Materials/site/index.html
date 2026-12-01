@@ -334,9 +334,9 @@ ol.steps li { margin: .2rem 0; padding-left: .1rem; }
         <summary><h3>Every question</h3><span class="fold" aria-hidden="true"><span class="fh">Hide</span><span class="fs">Show</span></span></summary>
         <div class="tbody">
         <ol class="steps">
-          <li><strong>Remove the brackets.</strong><br>Multiply each index inside by the power.</li>
-          <li><strong>Combine each letter.</strong><br>Index on top − index on bottom.</li>
-          <li><strong>Make every index positive.</strong><br>A negative index goes to the bottom.</li>
+          <li><strong>Remove the brackets.</strong><br>Multiply each index by the outside index.</li>
+          <li><strong>Combine each letter.</strong><br>Top (numerator) − bottom (denominator).</li>
+          <li><strong>Make every index positive.</strong><br>Move a negative index to the denominator.</li>
         </ol>
         <p class="fm">`(a^mb^n)^k = a^{mk}b^{nk}`</p>
         <p class="fm">`[[a^m/a^n]] = a^{m − n}`&nbsp;&nbsp;&nbsp;`a^{−n} = [[1/a^n]]`</p>
@@ -364,7 +364,7 @@ ol.steps li { margin: .2rem 0; padding-left: .1rem; }
         <div class="tbody">
         <p>Keep its minus sign when you multiply.</p>
         <p class="fm">`(b^{−2})^4 = b^{−8}`</p>
-        <p>Taking away a negative index adds it.</p>
+        <p>Subtracting a negative index becomes adding.</p>
         <p class="fm">`[[a^{12}/a^{−5}]] = a^{12 − (−5)} = a^{17}`</p>
         <details class="more demo">
           <summary>Worked example (DSE 2022 Q1)</summary>
@@ -373,11 +373,11 @@ ol.steps li { margin: .2rem 0; padding-left: .1rem; }
         </div>
       </details>
       <details class="card topic" open data-topic="out">
-        <summary><h3>A negative power outside</h3><span class="fold" aria-hidden="true"><span class="fh">Hide</span><span class="fs">Show</span></span></summary>
+        <summary><h3>A negative outside index</h3><span class="fold" aria-hidden="true"><span class="fh">Hide</span><span class="fs">Show</span></span></summary>
         <div class="tbody">
-        <p>Multiply every index inside by it.</p>
+        <p>Multiply every index by the negative index.</p>
         <p class="fm">`(x^7y^9)^{−6} = x^{−42}y^{−54}`</p>
-        <p>All indices positive at the end?<br>Then there is no bottom.</p>
+        <p>All indices positive at the end?<br>Then there is no denominator.</p>
         <details class="more demo">
           <summary>Worked example (DSE 2023 Q2)</summary>
           <div class="body" data-wx="2023"></div>
@@ -451,8 +451,8 @@ ol.steps li { margin: .2rem 0; padding-left: .1rem; }
         <button type="button" data-src="real" aria-pressed="false">Real DSE</button>
         <button type="button" data-src="both" aria-pressed="true">Both</button>
       </div>
-      <div class="seg" role="group" aria-label="Family" data-for="q">
-        <span class="lab">Family</span>
+      <div class="seg" role="group" aria-label="Type" data-for="q">
+        <span class="lab">Type</span>
         <button type="button" data-fam="all" aria-pressed="true">All</button>
         <button type="button" data-fam="top" aria-pressed="false">Bracket on top</button>
         <button type="button" data-fam="bot" aria-pressed="false">Bracket on the bottom</button>

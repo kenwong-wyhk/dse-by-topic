@@ -621,7 +621,7 @@
     }));
     return items.length
       ? "<ul class=\"todo\">" + items.join("") + "</ul>"
-      : "<p class=\"empty\">Nothing stands out in your recent answers.<br>Keep going with Fill and solve, or try Real DSE questions.</p>";
+      : "<p class=\"empty\">No weak spots in your recent answers.<br>Keep going with Fill and solve, or try Real DSE questions.</p>";
   }
   function kindTable(d) {
     var head = d === "step"
@@ -651,8 +651,8 @@
     var oOk = o.filter(function (e) { return e.ok; }).length;
     var tiles =
       (o.length ? tile(DRILL_NAME.ofwhat, pct(oOk, o.length), ["right first time", oOk + " of " + o.length, "median " + secs(median(o.map(function (e) { return e.ms; }))) + " s"]) : tile(DRILL_NAME.ofwhat, "–", ["no answers yet"])) +
-      (st.length ? tile(DRILL_NAME.step, pct(sum(st, "nok"), sum(st, "n")), ["sentences right first time", sum(st, "nok") + " of " + sum(st, "n"), "median " + secs(median(st.map(function (e) { return e.ms; }))) + " s a question"]) : tile(DRILL_NAME.step, "–", ["no answers yet"])) +
-      (fl.length ? tile(DRILL_NAME.fill, pct(fl.filter(function (e) { return e.ok; }).length, fl.length), ["answers right first time", pct(fl.filter(function (e) { return e.so; }).length, fl.length) + " all equations right", "median " + secs(median(fl.map(function (e) { return e.ms; }))) + " s a question"]) : tile(DRILL_NAME.fill, "–", ["no answers yet"]));
+      (st.length ? tile(DRILL_NAME.step, pct(sum(st, "nok"), sum(st, "n")), ["sentences right first time", sum(st, "nok") + " of " + sum(st, "n"), "median " + secs(median(st.map(function (e) { return e.ms; }))) + " s per question"]) : tile(DRILL_NAME.step, "–", ["no answers yet"])) +
+      (fl.length ? tile(DRILL_NAME.fill, pct(fl.filter(function (e) { return e.ok; }).length, fl.length), ["answers right first time", pct(fl.filter(function (e) { return e.so; }).length, fl.length) + " all equations right", "median " + secs(median(fl.map(function (e) { return e.ms; }))) + " s per question"]) : tile(DRILL_NAME.fill, "–", ["no answers yet"]));
     drill.innerHTML = "<h2>My progress</h2>" +
       "<h3>Practise next</h3>" + practiseNext() +
       "<h3 style=\"margin-top:1.4rem\">All your answers</h3><div class=\"tiles\">" + tiles + "</div>" +

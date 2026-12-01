@@ -135,7 +135,7 @@
     leaflimit:  { name: "Forgetting the limits of a leaf", tip: "A leaf is a whole number from 0 to 9. The leaves in a row are in order, so an unknown leaf lies between its neighbours." },
     position:   { name: "Counting to the wrong position", tip: "Count the data first. With 20 data, the median is the mean of the 10th and 11th, Q₁ of the 5th and 6th, and Q₃ of the 15th and 16th." },
     wrongend:   { name: "Using the wrong end", tip: "Range = largest − smallest. Check which datum is really the smallest and which is the largest." },
-    backwards:  { name: "Subtracting the wrong way round", tip: "Range = largest − smallest, and IQR = Q₃ − Q₁. The larger value comes first." },
+    backwards:  { name: "Subtracting in the wrong order", tip: "Range = largest − smallest, and IQR = Q₃ − Q₁. The larger value comes first." },
     rangeiqr:   { name: "Mixing up the range and the inter-quartile range", tip: "Range = largest − smallest. Inter-quartile range = Q₃ − Q₁." },
     halfiqr:    { name: "Using the median for a quartile", tip: "Inter-quartile range = Q₃ − Q₁. The median is Q₂." },
     rangeend:   { name: "Giving one end, not the range", tip: "Range = largest value − smallest value." },
@@ -146,7 +146,7 @@
     meansum:    { name: "Using the mean as the sum", tip: "Sum of the data = mean × number of data." },
     wrongn:     { name: "Using the wrong number of data", tip: "Count the data again: the number of data changes when data are added or removed." },
     count:      { name: "Counting a repeated leaf once", tip: "A leaf written three times is three data: 3(20 + a)." },
-    sumknown:   { name: "Not taking away the old sum", tip: "Sum of the new data = new sum − old sum." },
+    sumknown:   { name: "Not subtracting the old sum", tip: "Sum of the new data = new sum − old sum." },
     pairmean:   { name: "Taking each new datum as the mean", tip: "The new data need not equal the mean. Only their sum is fixed." },
     partial:    { name: "Leaving out some of the data", tip: "Use every datum: the new sum is the old sum + all the data added − all the data removed." },
     oldn:       { name: "Dividing by the old number of data", tip: "New mean = new sum ÷ new number of data." },
@@ -159,7 +159,7 @@
     notleast:   { name: "Not the least (or greatest) value", tip: "Test the value just below or above your answer: it must fail." },
     boundary:   { name: "Reading “more than”, “exceeds” or “not less than” wrongly", tip: "“Exceeds 70” and “more than 70” leave out 70. “Not less than 38” and “at least 38” keep 38." },
     complement: { name: "Counting the other event", tip: "Count only the favourable outcomes: the data the question asks about." },
-    odds:       { name: "Dividing by the other outcomes", tip: "Probability = number of favourable outcomes ÷ number of all possible outcomes." },
+    odds:       { name: "Dividing by unfavourable outcomes", tip: "Probability = number of favourable outcomes ÷ number of all possible outcomes." },
     mixmeasure: { name: "Mixing up the mean, median and mode", tip: "Mode: the most frequent datum. Median: the middle datum. Mean: sum of the data ÷ number of data." },
     modefreq:   { name: "Giving the highest frequency as the mode", tip: "The mode is the datum that occurs most often, not how often it occurs." },
     tiemode:    { name: "Allowing a tie for the mode", tip: "The mode's frequency must be greater than every other frequency. Equal frequencies give no single mode." },
@@ -169,34 +169,34 @@
     meanfreq:   { name: "Averaging the frequencies", tip: "Mean = sum of (value × frequency) ÷ sum of the frequencies." },
     nofreq:     { name: "Leaving out a frequency", tip: "Each value counts as many times as its frequency: 3 calculators owned by n students add 3n." },
     medianrule: { name: "Using ≤ for the median condition", tip: "The data below the median must be fewer than all the rest, not equal to them." },
-    mediansplit:{ name: "Splitting the data at the wrong place", tip: "A median of 7.5 is halfway between 7 and 8: the number of data up to 7 equals the number from 8." },
+    mediansplit:{ name: "Splitting the data at the wrong place", tip: "A median of 7.5 lies halfway between 7 and 8. Count data ≤ 7 equal to count ≥ 8." },
     halfway:    { name: "Using < when the median is halfway", tip: "A median halfway between two values splits the data into two equal halves." },
     column:     { name: "Leaving out a column", tip: "Count every column on each side of the median." },
     medianside: { name: "Putting the new data on the wrong side", tip: "For the median to stay the same, the new data must not push the middle position up." },
     sumrule:    { name: "Turning the median condition into a sum", tip: "The median depends on where the data are, not on their sum." },
-    toostrict:  { name: "Asking for more than is needed", tip: "Find the weakest condition that keeps the median: each new datum at most the median is enough." },
+    toostrict:  { name: "Making the condition too strict", tip: "Each new datum only needs to be ≤ the median. They do not have to equal it." },
     decide:     { name: "Drawing the wrong conclusion", tip: "Say what your values show: if the condition cannot hold, the answer is no." },
     compare:    { name: "Comparing the wrong things", tip: "Compare the measure the question asks about, before and after. Spread: compare the range and the inter-quartile range." },
     cantfind:   { name: "Saying it cannot be found", tip: "The given measures are enough: use them with the data you know." },
-    shift:      { name: "Assuming a measure always moves", tip: "Work the measure out again with the new data. It may stay the same." },
-    countleft:  { name: "Not counting what is left", tip: "After one datum leaves, count again: 3 is still more than 2." },
-    nochange:   { name: "Assuming nothing changes", tip: "Work the measure out again with the new data, then compare." },
+    shift:      { name: "Assuming a measure always moves", tip: "Find the measure again with the new data. It may stay the same." },
+    countleft:  { name: "Not counting what is left", tip: "After one datum leaves, count each frequency again. The mode may stay highest." },
+    nochange:   { name: "Assuming nothing changes", tip: "Find the measure again with the new data, then compare." },
     changedir:  { name: "Getting the direction of the change wrong", tip: "Change = new value − old value. A smaller new value is a decrease." },
     newvalue:   { name: "Giving the new value, not the change", tip: "The change is the difference between the new and the old value." },
     addrange:   { name: "Adding the two ranges", tip: "The range of the combined data = its largest − its smallest. Find the possible ends." },
     different:  { name: "Forgetting the ages are all different", tip: "Four different ages: no age can be used twice." },
     keeprange:  { name: "Changing the range", tip: "The range stays the same: every new datum lies between the old smallest and largest." },
     nozero:     { name: "Using a value that is not possible", tip: "Each student owns 1 to 4 calculators. A value of 0 is not in the data." },
-    sample:     { name: "Reading sx, not σx", tip: "The DSE uses σx on the calculator, the population standard deviation." },
-    variance:   { name: "Giving the variance, not the standard deviation", tip: "σx² is the variance. The standard deviation is σx." },
-    sdforvar:   { name: "Giving the standard deviation, not the variance", tip: "The variance is σx², the square of the standard deviation." },
+    sample:     { name: "Reading xσn-1 (sx), not xσn (σx)", tip: "The DSE uses the population standard deviation. Read xσn (or σx) on the calculator." },
+    variance:   { name: "Giving the variance, not the standard deviation", tip: "xσn² (or σx²) is the variance. The standard deviation is xσn (or σx)." },
+    sdforvar:   { name: "Giving the standard deviation, not the variance", tip: "The variance is xσn² (or σx²). Square the standard deviation to find it." },
     divrows:    { name: "Dividing by the number of rows", tip: "Divide the sum by the number of data (count the leaves), not by the number of stems." },
     wholesum:   { name: "Using the whole sum", tip: "The data that leave have sum = old sum − new sum." },
     addpairs:   { name: "Adding instead of multiplying", tip: "One from each group: number of pairs = size of one group × size of the other." },
     onegroup:   { name: "Putting the two groups together", tip: "One from each group: pair each member of one group with each member of the other." },
     ordered:    { name: "Counting each pair twice", tip: "Two from one group of n: n × (n − 1) counts each pair twice, so divide by 2." },
     samepick:   { name: "Choosing the same person twice", tip: "Two different people: n × (n − 1) ÷ 2 pairs, not n × n." },
-    onesided:   { name: "Counting one way round only", tip: "A difference can go either way: check the older one in each group." },
+    onesided:   { name: "Checking one order only", tip: "A difference can go either way. Check both orders (A older and B older)." },
     people:     { name: "Counting people, not pairs", tip: "Count every favourable pair: one person can be in several pairs." }
   };
 
@@ -205,9 +205,9 @@
   var STEP_KINDS = { mean: "Mean and sum", median: "Median", mode: "Mode", spread: "Range, IQR and SD", unknown: "Find the unknown", cases: "Least, greatest and cases", change: "Data added or removed", claim: "Agree? Explain", prob: "Probability" };
   var STEP_ORDER = ["mean", "median", "mode", "spread", "unknown", "cases", "change", "claim", "prob"];
   var START = {
-    rangeiqr: ["Count the data, then find where Q₁, Q₃ and the ends are.", "Write the measure with the unknown in it, then solve.", "A leaf is a whole number from 0 to 9, in order."],
+    rangeiqr: ["Count the data, then find Q₁, Q₃, smallest and largest.", "Write the measure with the unknown in it, then solve.", "A leaf is a single digit from 0 to 9, in order."],
     mean: ["Count the data: sum of the data = mean × number of data.", "Write the sum with the unknowns in it.", "Two conditions: use the one with one unknown first."],
-    median: ["Median given: count the data below it and above it.", "Number below < number of all the rest; the same for above.", "Halfway between two values: below = above."],
+    median: ["Median given: count the data below it and above it.", "Count below < count of all the rest; same for above.", "Halfway between two values: count below = count above."],
     change: ["New sum = old sum + data added − data removed.", "Count the new number of data, then the new measure.", "List the cases, and check each one against the condition."]
   };
 
@@ -329,7 +329,7 @@
     var good = o.cands.filter(function (c) { return c && okV(c.v, acc) && keyV(c.v, acc) !== rk; });
     good.forEach(function (c) { var h = showV(c.v, acc); if (out.length < 4 && seen.indexOf(h) < 0) { seen.push(h); out.push({ html: h, ok: false, trap: c.trap }); } });
     addStep(Q, { kind: o.kind, part: o.part, hl: o.hl || [], prompt: o.prompt, opts: out, move: o.move, right: rightH, so: { l: o.so, r: rightH } });
-    if (o.row) addRow(Q, { t: "num", part: o.part, label: o.row, acc: acc, ans: o.right, wrong: good.concat(o.wrong || []) });
+    if (o.row) addRow(Q, { t: "num", part: o.part, label: o.row, unit: o.unit, acc: acc, ans: o.right, wrong: good.concat(o.wrong || []) });
     if (o.ans) ansLine(Q, o.part, o.ans, rightH);
     return rightH;
   }
@@ -420,9 +420,9 @@
     var D = distOf(data);
     ask(Q, { kind: "spread", part: o.part, hl: o.hl || [], prompt: o.prompt || "What is the standard deviation?", acc: "sd", right: sdStr(D.sd),
       cands: (o.cands || []).concat([{ v: sdStr(D.sx), trap: "sample" }, { v: fnum(D.vr).toPrecision(3), trap: "variance" }, { v: sdStr(distOf(data.slice(1)).sd), trap: "partial" }]),
-      move: (o.pre ? o.pre + "<br>" : "") + "Calculator, SD mode: enter the `" + data.length + "` data, then read `σx`.<br>`σx ≈ " + sdLong(D.sd) + "`",
+      move: (o.pre ? o.pre + "<br>" : "") + "Calculator, SD mode: enter the `" + data.length + "` data.<br>Read xσn (or σx) `≈ " + sdLong(D.sd) + "`.",
       so: o.so || "Standard deviation", row: o.row || "Standard deviation", ans: o.ans || "The standard deviation" });
-    Q.sol.push({ how: "Calculator, SD mode: enter the data, then read σx." });
+    Q.sol.push({ how: "Calculator, SD mode. Enter the data, then read xσn (or σx)." });
     Q.sol.push({ eqs: [[o.ans || "The standard deviation", "≈", mh(sdStr(D.sd))]] });
     return D.sd;
   }
@@ -469,7 +469,7 @@
     var S = o.M * o.N;
     ask(Q, { kind: "mean", part: o.part, hl: o.hl, prompt: "What is the sum of all the data?", right: F(S),
       cands: [{ v: F(o.M), trap: "meansum" }, { v: F(o.M * (o.N - 1)), trap: "wrongn" }, { v: F(o.M * (o.N + 1)), trap: "wrongn" }, o.alt ? { v: F(o.alt * o.N), trap: "mixmeasure" } : null],
-      move: "Sum of the data = mean × number of data.<br>`" + o.N + " × " + o.M + " = " + S + "`", so: "Sum", row: o.row || null });
+      move: "Sum of the data = mean × number of data.<br>`" + o.N + " × " + o.M + " = " + S + "`", so: "Sum", row: o.row || null, unit: o.unit });
     Q.sol.push({ how: "Sum of the data = mean × number of data = `" + o.N + " × " + o.M + " = " + S + "`." });
     return S;
   }
@@ -496,15 +496,15 @@
     ask(Q, { kind: "change", part: o.part, hl: o.hl, prompt: "Let `" + x + "` and `" + y + "` be the two new data, `" + x + " ≤ " + y + "`. What is `" + x + " + " + y + "`?", right: F(S2),
       cands: [{ v: F((N + 2) * o.M2), trap: "sumknown" }, { v: F(2 * o.M2), trap: "pairmean" }, { v: F((N + 1) * o.M2 - N * o.M), trap: "wrongn" }, o.M2 !== o.M ? { v: F(2 * o.M), trap: "target" } : { v: F(S2 + o.inc), trap: "target" }],
       move: "New sum: `" + (N + 2) + " × " + o.M2 + " = " + (N + 2) * o.M2 + "`. Old sum: `" + N + " × " + o.M + " = " + N * o.M + "`.<br>`" + x + " + " + y + " = " + (N + 2) * o.M2 + " − " + N * o.M + " = " + S2 + "`",
-      so: "`" + x + " + " + y + "`", row: "`" + x + " + " + y + "`" });
+      so: "`" + x + " + " + y + "`", row: "Sum of the two new " + o.noun + "s" });
     var half = S2 / 2;
     choose(Q, { kind: "cases", part: o.part, hl: o.hl.concat(["d1", "d" + N]), prompt: "The new range is `" + R2 + "`. Which case works?", right: mt(good.text),
       cands: [{ html: mt(bad.text), trap: "nocheck" }, half % 1 === 0 ? { html: mt("`" + x + " = " + y + " = " + half + "`."), trap: "pairmean" } : null,
         { html: mt("`" + x + " = " + (mn - 1) + "` and `" + y + " = " + (mx + 1) + "`."), trap: "nocheck" }],
       move: cs.map(function (c) { return (c.k === "max" ? "New largest `" + y + " = " + mn + " + " + R2 + " = " + y1 + "`, so `" + x + " = " + x1 + "`: " : "New smallest `" + x + " = " + mx + " − " + R2 + " = " + x2 + "`, so `" + y + " = " + y2 + "`: ") + (c.ok ? "accepted." : "rejected."); }).join("<br>"),
       so: { l: "`" + x + "`, `" + y + "`", r: mh(good.x + ", " + good.y) } });
-    addRow(Q, { t: "num", part: o.part, label: "The smaller one, `" + x + "`", acc: "val", ans: F(good.x), wrong: [{ v: F(bad.x), trap: "nocheck" }] });
-    addRow(Q, { t: "num", part: o.part, label: "The larger one, `" + y + "`", acc: "val", ans: F(good.y), wrong: [{ v: F(bad.y), trap: "nocheck" }] });
+    addRow(Q, { t: "num", part: o.part, label: "Smaller new " + o.noun, acc: "val", ans: F(good.x), wrong: [{ v: F(bad.x), trap: "nocheck" }] });
+    addRow(Q, { t: "num", part: o.part, label: "Larger new " + o.noun, acc: "val", ans: F(good.y), wrong: [{ v: F(bad.y), trap: "nocheck" }] });
     Q.answers.push(PL(Q, o.part) + mt("`" + good.x + "` " + o.unit + " and `" + good.y + "` " + o.unit));
     Q.sol.push({ how: "Let `" + x + "` " + o.unit + " and `" + y + "` " + o.unit + " be the two new data, where `" + x + " ≤ " + y + "`." });
     Q.sol.push({ eqs: [[mh("{" + x + " + " + y + " + " + o.M + "(" + N + ")|" + (N + 2) + "}"), "=", mh(String(o.M2))], [mh(x + " + " + y), "=", mh(S2)]] });
@@ -531,7 +531,7 @@
   }
   function finish(key, real, nm, Q, stem, extra) {
     var f = FORMS[key];
-    var it = { form: key, paper: f.paper, label: real ? f.paper : "Twin of " + f.paper, real: !!real, family: f.fam, nums: nm,
+    var it = { form: key, paper: f.paper, label: real ? f.paper : "Like DSE " + f.paper, real: !!real, family: f.fam, nums: nm,
       stem: stem, steps: Q.steps, solution: Q.sol, rows: Q.rows, answers: Q.answers, check: Q.check, faster: Q.faster, start: START[f.fam] };
     for (var k in extra || {}) it[k] = extra[k];
     return it;
@@ -562,7 +562,7 @@
     var S = S4 - k1 - k2, two = fmul(Md, F(2)), P = qpos(N + 4);
     ask(Q, { kind: "change", part: 2, hl: ["g1", "g2"], prompt: "Let `a` and `b` be the other two numbers of hours.<br>What is `a + b`?", right: F(S),
       cands: [{ v: F(S4), trap: "partial" }, { v: F(2 * m4), trap: "pairmean" }, { v: F(S4 - k1), trap: "partial" }],
-      move: "Sum of the four: `4 × " + m4 + " = " + S4 + "`.<br>`a + b = " + S4 + " − " + k1 + " − " + k2 + " = " + S + "`", so: "`a + b`", row: "`a + b`" });
+      move: "Sum of the four: `4 × " + m4 + " = " + S4 + "`.<br>`a + b = " + S4 + " − " + k1 + " − " + k2 + " = " + S + "`", so: "`a + b`", row: "Sum of the other two questionnaires" });
     var need = mt("`a ≤ " + md + "` and `b ≤ " + md + "`");
     choose(Q, { kind: "claim", part: 2, hl: ["g2"].concat(dIds(qpos(N).med)), prompt: "For the median to stay `" + md + "`, what must be true?", right: need,
       cands: [{ html: mt("`a ≥ " + md + "` and `b ≥ " + md + "`"), trap: "medianside" }, { html: mt("`a + b = " + fs(two) + "`"), trap: "sumrule" }, { html: mt("`a = " + md + "` and `b = " + md + "`"), trap: "toostrict" }],
@@ -646,16 +646,16 @@
     var R = v[4] - v[0], I = v[3] - v[1];
     Q.sol.push({ part: "(a)" });
     ask(Q, { kind: "spread", part: 0, hl: ["b0", "b4"], prompt: "What is the range?", right: F(R), cands: [{ v: F(I), trap: "rangeiqr" }, { v: F(v[4]), trap: "rangeend" }, { v: F(v[4] - v[1]), trap: "wrongend" }],
-      move: "Range = largest − smallest.<br>`" + v[4] + " − " + v[0] + " = " + R + "`", so: "Range", row: "Range", ans: "The range" });
+      move: "Range = largest − smallest.<br>`" + v[4] + " − " + v[0] + " = " + R + "`", so: "Range", row: "Range", unit: "thousand dollars", ans: "The range" });
     ask(Q, { kind: "spread", part: 0, hl: ["b1", "b3"], prompt: "What is the inter-quartile range?", right: F(I), cands: [{ v: F(R), trap: "rangeiqr" }, { v: F(v[3] - v[2]), trap: "halfiqr" }, { v: F(v[2] - v[1]), trap: "halfiqr" }],
-      move: "IQR = `Q₃ − Q₁`.<br>`" + v[3] + " − " + v[1] + " = " + I + "`", so: "Inter-quartile range", row: "Inter-quartile range", ans: "The inter-quartile range" });
+      move: "IQR = `Q₃ − Q₁`.<br>`" + v[3] + " − " + v[1] + " = " + I + "`", so: "Inter-quartile range", row: "Inter-quartile range", unit: "thousand dollars", ans: "The inter-quartile range" });
     Q.sol.push({ eqs: [["The range", "=", mh(v[4] + " − " + v[0])], ["", "=", mh(R)], ["The inter-quartile range", "=", mh(v[3] + " − " + v[1])], ["", "=", mh(I)]] });
     Q.sol.push({ part: "(b)" });
-    sumStep(Q, { part: 1, hl: ["g1"], M: M, N: N, row: "Sum of the " + N + " prices", alt: v[2] });
+    sumStep(Q, { part: 1, hl: ["g1"], M: M, N: N, row: "Sum of the " + N + " prices", unit: "thousand dollars", alt: v[2] });
     ask(Q, { kind: "change", part: 1, hl: ["g1", "g2"], prompt: "What is the new mean?", right: M2,
       cands: [{ v: F(S - sr, N), trap: "oldn" }, { v: F(S, N - 4), trap: "partial" }, { v: F(M), trap: "nochange" }, { v: F(S - sr, N - 2), trap: "wrongn" }],
       move: "New sum = old sum − the four removed.<br>`" + S + " − " + sr + " = " + (S - sr) + "`, and `" + (N - 4) + "` paintings are left.<br>`{" + (S - sr) + "|" + (N - 4) + "} = " + showNum(M2) + "`",
-      so: "New mean", row: "New mean", ans: "The new mean" });
+      so: "New mean", row: "New mean", unit: "thousand dollars", ans: "The new mean" });
     Q.sol.push({ eqs: [["The new mean", "=", mh("{(" + N + ")(" + M + ") − " + rem.join(" − ") + "|" + N + " − 4}")], ["", "=", mh(showNum(M2))]] });
     var below = rem.filter(function (x) { return x < v[2]; }), above = rem.filter(function (x) { return x > v[2]; });
     choose(Q, { kind: "median", part: 1, hl: ["g2", "b2"], prompt: "What is the new median?",
@@ -663,7 +663,7 @@
       cands: [{ html: mt("Less than `" + v[2] + "`: four data are removed."), trap: "shift" }, { html: mt("`" + showNum(M2) + "`, the same as the new mean."), trap: "mixmeasure" }, { html: mt("It cannot be found: the data are not all given."), trap: "cantfind" }],
       move: "The median was the `17`th datum, `" + v[2] + "`.<br>`" + below.join("` and `") + "` are below `" + v[2] + "`. `" + above.join("` and `") + "` are above.<br>Two leave from each side, so the median is still `" + v[2] + "`.",
       so: { l: "New median", r: mh(v[2]) } });
-    addRow(Q, { t: "num", part: 1, label: "New median", acc: "val", ans: F(v[2]), wrong: [{ v: M2, trap: "mixmeasure" }] });
+    addRow(Q, { t: "num", part: 1, label: "New median", unit: "thousand dollars", acc: "val", ans: F(v[2]), wrong: [{ v: M2, trap: "mixmeasure" }] });
     Q.answers.push("(b) " + mt("The new median is `" + v[2] + "`."));
     Q.sol.push({ how: "`" + below.join("` and `") + "` are less than `" + v[2] + "`. `" + above.join("` and `") + "` are greater than `" + v[2] + "`." });
     Q.sol.push({ eqs: [["The new median", "=", mh(v[2])]] });
@@ -680,7 +680,7 @@
     lMean(Q, data, { part: 0, stems: nm.stems, rows: nm.rows }); lMedian(Q, data, { part: 0 }); lRange(Q, data, { part: 0 });
     Q.facts.push("the mean is `" + M + "`, the range `" + (data[data.length - 1] - data[0]) + "`");
     Q.sol.push({ part: "(b)" });
-    twoNew(Q, { part: 1, data: data, M: M, M2: M + 1, inc: 1, x: "a", y: "b", unit: "kg", hl: ["g1"] });
+    twoNew(Q, { part: 1, data: data, M: M, M2: M + 1, inc: 1, x: "a", y: "b", unit: "kg", noun: "weight", hl: ["g1"] });
     return finish("2015", real, nm, Q, stem, { data: data });
   }
 
@@ -806,7 +806,7 @@
       cands: [{ html: mt("The range of team `Y` is `" + yr + " < " + R + "`. I agree."), trap: "compare" }, { html: mt("The ages in team `Y` are near `" + y + "`. I agree."), trap: "nocheck" },
         { html: mt("The range can be `" + gr + "`, not `" + R + "`. I agree."), trap: "decide" }],
       move: "The range of the section can be `" + gr + "`.<br>`" + gr + " ≠ " + R + "`, so the ranges need not be the same: I disagree." });
-    verdictRow(Q, 1, "So", "I agree", "I disagree", "no");
+    verdictRow(Q, 1, "Do you agree?", "I agree", "I disagree", "no");
     Q.answers.push("(b) " + mt("The range can be `" + v[4] + " − " + low + " = " + gr + " ≠ " + R + "`: I disagree."));
     Q.sol.push({ how: "Find the youngest possible clerk in team `Y`." });
     Q.sol.push({ p: ["`" + y + " − " + yr + " = " + low + "`, so the least possible age in team `Y` is `" + low + "`.", "The greatest possible range of the section is `" + v[4] + " − " + low + " = " + gr + " ≠ " + R + "`.", "Thus, I disagree with the claim."] });
@@ -903,7 +903,7 @@
     Q.sol.push({ part: "(b)(ii)" });
     var sds = pairs.map(function (p) { var d = dataOf(st, fillRows(st, rows, { a: p[0], b: p[1], c: c })); return { p: p, D: distOf(d), d: d }; });
     var best = sds.reduce(function (a, b) { return b.D.sd < a.D.sd ? b : a; });
-    var lines = sds.map(function (x) { return "`(a, b) = (" + x.p[0] + ", " + x.p[1] + ")`: `σx ≈ " + sdLong(x.D.sd) + "`"; });
+    var lines = sds.map(function (x) { return "`(a, b) = (" + x.p[0] + ", " + x.p[1] + ")`: xσn (or σx) `≈ " + sdLong(x.D.sd) + "`"; });
     ask(Q, { kind: "spread", part: 2, hl: ["g2", "g3"], prompt: "What is the least possible standard deviation?", acc: "sd", right: sdStr(best.D.sd),
       cands: sds.filter(function (x) { return x !== best; }).map(function (x) { return { v: sdStr(x.D.sd), trap: "onecase" }; }).concat([{ v: sdStr(best.D.sx), trap: "sample" }, { v: fnum(best.D.vr).toPrecision(3), trap: "variance" }]),
       move: "Try each pair on the calculator, SD mode.<br>" + lines.join("<br>") + "<br>The least is `" + sdStr(best.D.sd) + "`.", so: "Least SD", row: "Least possible standard deviation", ans: "The least possible standard deviation" });
@@ -959,7 +959,7 @@
     Q.sol.push({ eqs: [["The mean", "=", mh("{" + top.join(" + ") + "|" + f.join(" + ") + "}")], ["", "=", mh("{" + Sm + "|" + N + "}")], ["", "=", mh(showNum(D.mean))]] });
     Q.check.push("On the calculator, SD mode: enter each value with its frequency.<br>`x̄` shows `" + showNum(D.mean) + "`.");
     Q.sol.push({ part: "(b)" });
-    var P = qpos(N), run = "Running totals: `" + D.cum.join(", ") + "`.";
+    var P = qpos(N), run = "Cumulative frequencies: `" + D.cum.join(", ") + "`.";
     ask(Q, { kind: "median", part: 1, hl: cols, prompt: "What is the median?", right: D.median,
       cands: [{ v: D.mean, trap: "mixmeasure" }, { v: D.mode, trap: "mixmeasure" }, { v: F(xs[Math.floor(xs.length / 2)]), trap: "position" }, { v: F(f[Math.floor(f.length / 2)]), trap: "position" }],
       move: "`N = " + N + "`. The median is " + posText(P.med) + ".<br>" + run, so: "Median", row: "Median" });
@@ -987,13 +987,13 @@
     ask(Q, { kind: "cases", part: 3, hl: ["g1", "g3"].concat(cols), prompt: "The new median is `" + T + "`. What is the least `n`?", right: F(nMed),
       cands: [{ v: F(nMed - 1), trap: "medianrule" }, { v: F(nMed + 1), trap: "notleast" }, { v: F(2), trap: "target" }, { v: F(nMed + 2), trap: "notleast" }],
       move: cntT + "<br>Below must be fewer than all the rest: `" + bT + " < " + atT + " + " + aT + " + n`.<br>So `n > " + (bT - atT - aT) + "`, and the least is `" + nMed + "`.",
-      so: "Least `n`", row: "Least `n`", ans: "(c)(ii) The least `n`" });
+      so: "Least `n`", row: "Least `n`", ans: "The least `n`" });
     Q.sol.push({ p: ["The new median is `" + md + " + 2 = " + T + "`.", cntT, "Below must be fewer than all the rest: `" + bT + " < " + (atT + aT) + " + n`, so `n > " + (bT - atT - aT) + "`.", "The least value of `n` is `" + nMed + "`."] });
     Q.sol.push({ part: "(c)(iii)" });
     ask(Q, { kind: "cases", part: 4, hl: ["g1", "g4", "c" + (mo - x0), "c" + iv], prompt: "What is the greatest `n`?", right: F(nMode),
       cands: [{ v: F(nMode + 1), trap: "tiemode" }, { v: F(fm), trap: "modefreq" }, { v: F(nMode - 1), trap: "notleast" }],
       move: "The mode stays `" + mo + "`: its frequency `" + fm + "` must stay the greatest.<br>The frequency of `" + v + "` becomes `" + f[iv] + " + n`.<br>`" + f[iv] + " + n < " + fm + "`, so `n < " + (fm - f[iv]) + "`, and the greatest is `" + nMode + "`.",
-      so: "Greatest `n`", row: "Greatest `n`", ans: "(c)(iii) The greatest `n`" });
+      so: "Greatest `n`", row: "Greatest `n`", ans: "The greatest `n`" });
     Q.sol.push({ p: ["The frequency of `" + v + "` must stay less than `" + fm + "`: `" + f[iv] + " + n < " + fm + "`.", "The greatest value of `n` is `" + nMode + "`."] });
     return finish("2021", real, nm, Q, stem, { D: D, nMean: nMean, nMed: nMed, nMode: nMode });
   }
@@ -1036,13 +1036,13 @@
     Q.sol.push({ part: "(b)(ii)" });
     choose(Q, { kind: "cases", part: 2, hl: ["g4", "d1", "d" + N], prompt: "The range decreases. Who can leave?", right: mt("The youngest (`" + data[0] + "`) or the oldest (`" + data[N - 1] + "`)."),
       cands: [{ html: mt("The youngest (`" + data[0] + "`) only."), trap: "onecase" }, { html: mt("Any player."), trap: "nocheck" }, { html: mt("A player aged `" + mo + "`, the mode."), trap: "mixmeasure" }],
-      move: "The range = largest − smallest decreases only if an end leaves.<br>`" + data[0] + "` and `" + data[N - 1] + "` each occur once: either can leave." });
+      move: "The range decreases only if the smallest or largest leaves.<br>`" + data[0] + "` and `" + data[N - 1] + "` each occur once: either can leave." });
     var lo = distOf(data.slice(1)), hiD = distOf(data.slice(0, N - 1)), best = lo.sd > hiD.sd ? lo : hiD, other = best === lo ? hiD : lo;
-    var lines = ["`" + data[0] + "` leaves: `σx ≈ " + sdLong(lo.sd) + "`", "`" + data[N - 1] + "` leaves: `σx ≈ " + sdLong(hiD.sd) + "`"];
+    var lines = ["`" + data[0] + "` leaves: xσn (or σx) `≈ " + sdLong(lo.sd) + "`", "`" + data[N - 1] + "` leaves: xσn (or σx) `≈ " + sdLong(hiD.sd) + "`"];
     ask(Q, { kind: "spread", part: 2, hl: ["g4", "d1", "d" + N], prompt: "What is the greatest possible standard deviation?", acc: "sd", right: sdStr(best.sd),
       cands: [{ v: sdStr(other.sd), trap: "onecase" }, { v: sdStr(D.sd), trap: "nochange" }, { v: sdStr(best.sx), trap: "sample" }, { v: fnum(best.vr).toPrecision(3), trap: "variance" }],
       move: "Try both cases on the calculator, SD mode.<br>" + lines.join("<br>") + "<br>The greatest is `" + sdStr(best.sd) + "`.", so: "Greatest SD", row: "Greatest possible standard deviation", ans: "The greatest possible standard deviation" });
-    Q.sol.push({ how: "The range decreases only if an end leaves. Try both." });
+    Q.sol.push({ how: "The range decreases only if the<br>smallest or largest leaves. Try both." });
     Q.sol.push({ p: lines.map(function (l) { return l + "."; }).concat(["The greatest possible standard deviation is `" + sdStr(best.sd) + "`."]) });
     return finish("2022", real, nm, Q, stem, { data: data, cntMo: cntMo, second: second });
   }
@@ -1064,7 +1064,7 @@
     addRow(Q, { t: "num", part: 0, label: "`n`", acc: "val", ans: F(n0), wrong: [] });
     Q.sol.push({ eqs: [[mh("{" + top + "|" + bot + "}"), "=", mh(M)], [mh("n"), "=", mh(n0)]] });
     Q.facts.push("`n = " + n0 + "`");
-    var P = qpos(N), run = "Running totals: `" + D.cum.join(", ") + "`.";
+    var P = qpos(N), run = "Cumulative frequencies: `" + D.cum.join(", ") + "`.";
     ask(Q, { kind: "median", part: 0, hl: ["c0", "c1", "c2", "c3"], prompt: "What is the median?", right: D.median,
       cands: [{ v: F(5, 2), trap: "position" }, { v: D.mode, trap: "mixmeasure" }, { v: F(n0), trap: "position" }, { v: F(M + 1), trap: "position" }],
       move: "`N = " + N + "`. The median is " + posText(P.med) + ".<br>" + run, so: "Median", row: "Median", ans: "The median" });
@@ -1073,13 +1073,13 @@
       move: "`Q₁` is " + posText(P.q1) + ": `" + fs(D.q1) + "`.<br>`Q₃` is " + posText(P.q3) + ": `" + fs(D.q3) + "`.<br>`" + fs(D.q3) + " − " + fs(D.q1) + " = " + fs(D.iqr) + "`", so: "IQR", row: "Inter-quartile range", ans: "The inter-quartile range" });
     ask(Q, { kind: "spread", part: 0, hl: ["c0", "c1", "c2", "c3"], prompt: "What is the variance?", right: D.vr,
       cands: [{ v: toF(sdStr(D.sd)), trap: "sdforvar" }, { v: toF(Number(D.sx * D.sx).toPrecision(3)), trap: "sample" }, { v: toF(sdStr(D.sx)), trap: "sdforvar" }],
-      move: "Calculator, SD mode: enter each value with its frequency.<br>`σx ≈ " + sdLong(D.sd) + "`, and the variance is `σx² = " + showNum(D.vr) + "`.", so: "Variance", row: "Variance", ans: "The variance" });
+      move: "Calculator, SD mode: enter each value with its frequency.<br>xσn (or σx) `≈ " + sdLong(D.sd) + "`.<br>The variance is xσn² (or σx²) `= " + showNum(D.vr) + "`.", so: "Variance", row: "Variance", ans: "The variance" });
     Q.sol.push({ p: [run, "The median is `" + fs(D.median) + "`."] });
-    Q.sol.push({ eqs: [["The inter-quartile range", "=", mh(fs(D.q3) + " − " + fs(D.q1))], ["", "=", mh(fs(D.iqr))], ["The variance", "=", mh("σx²")], ["", "=", mh(showNum(D.vr))]] });
+    Q.sol.push({ eqs: [["The inter-quartile range", "=", mh(fs(D.q3) + " − " + fs(D.q1))], ["", "=", mh(fs(D.iqr))], ["The variance", "=", "xσn² (or σx²)"], ["", "=", mh(showNum(D.vr))]] });
     Q.sol.push({ part: "(b)" });
     ask(Q, { kind: "change", part: 1, hl: ["g2"], prompt: "What is the total number of calculators of the two students?", right: F(2 * M),
       cands: [{ v: F(M), trap: "meansum" }, { v: F((N - 2) * M), trap: "newvalue" }, { v: F(N * M), trap: "wholesum" }],
-      move: "Old sum: `" + N + " × " + M + " = " + N * M + "`. New sum: `" + (N - 2) + " × " + M + " = " + (N - 2) * M + "`.<br>The two own `" + N * M + " − " + (N - 2) * M + " = " + 2 * M + "` calculators.", so: "The two own", row: "Total of the two students" });
+      move: "Old sum: `" + N + " × " + M + " = " + N * M + "`. New sum: `" + (N - 2) + " × " + M + " = " + (N - 2) * M + "`.<br>The two own `" + N * M + " − " + (N - 2) * M + " = " + 2 * M + "` calculators.", so: "The two own", row: "Total calculators of the two students" });
     var ok = [[2, 2], [1, 3]].filter(function (p) { return fq[p[0] - 1] >= (p[0] === p[1] ? 2 : 1) && fq[p[1] - 1] >= 1; });
     function pr(p) { return p[0] === p[1] ? "two owning `" + p[0] + "` each" : "one owning `" + p[0] + "` and one owning `" + p[1] + "`"; }
     choose(Q, { kind: "cases", part: 1, hl: ["g2"], prompt: "Which two students can withdraw?", right: mt(cap(listJoin(ok.map(pr), "or")) + "."),
@@ -1170,7 +1170,7 @@
     var dq = q3 - v2[3];
     choose(Q, { kind: "change", part: 1, hl: dIds(P.q3).concat(["a3"]), prompt: "What is the change in the upper quartile?", right: mt("It decreases by `" + dq + "`."),
       cands: [{ html: mt("It increases by `" + dq + "`."), trap: "changedir" }, { html: mt("It does not change."), trap: "nochange" }, { html: mt("It decreases by `" + v2[3] + "`."), trap: "newvalue" }],
-      move: "Before: `Q₃ = " + q3 + "`. After: `Q₃ = " + v2[3] + "`.<br>`" + v2[3] + " − " + q3 + " = −" + dq + "`: a decrease of `" + dq + "`.", so: { l: "`Q₃`", r: mt("down `" + dq + "`") } });
+      move: "Before: `Q₃ = " + q3 + "`. After: `Q₃ = " + v2[3] + "`.<br>`" + v2[3] + " − " + q3 + " = −" + dq + "`: a decrease of `" + dq + "`.", so: { l: "`Q₃`", r: mt("decreases by `" + dq + "`") } });
     addRow(Q, { t: "num", part: 1, label: "Decrease in the upper quartile", acc: "val", ans: F(dq), wrong: [{ v: F(v2[3]), trap: "newvalue" }] });
     Q.answers.push("(b)(i) " + mt("The upper quartile decreases by `" + dq + "` kg."));
     Q.sol.push({ p: ["Before the training, the upper quartile is `" + q3 + "` kg. After, it is `" + v2[3] + "` kg.", "The upper quartile decreases by `" + q3 + " − " + v2[3] + " = " + dq + "` kg."] });
@@ -1181,9 +1181,9 @@
     ask(Q, { kind: "spread", part: 2, hl: ["a1", "a3"], prompt: "What is the inter-quartile range after the training?", right: F(I2),
       cands: [{ v: F(R2), trap: "rangeiqr" }, { v: F(v2[3] - v2[2]), trap: "halfiqr" }, { v: F(I), trap: "nochange" }],
       move: "`" + v2[3] + " − " + v2[1] + " = " + I2 + "`", so: "IQR after", row: "IQR after the training" });
-    choose(Q, { kind: "claim", part: 2, hl: ["a0", "a1", "a3", "a4"], prompt: "Is it less dispersed after the training?",
+    choose(Q, { kind: "claim", part: 2, hl: ["a0", "a1", "a3", "a4"], prompt: "Is the distribution less dispersed after training?",
       right: mt("Range `" + R2 + " < " + R + "` and IQR `" + I2 + " < " + I + "`. Yes."),
-      cands: [{ html: mt("The upper quartile went down by `" + dq + "`. Yes."), trap: "compare" }, { html: mt("The data after are not all given. It cannot be told."), trap: "cantfind" },
+      cands: [{ html: mt("The upper quartile went down by `" + dq + "`. Yes."), trap: "compare" }, { html: mt("The data after are not all given. It cannot be determined."), trap: "cantfind" },
         { html: mt("Range `" + R2 + " < " + R + "` and IQR `" + I2 + " < " + I + "`. No."), trap: "decide" }],
       move: "Compare the spread: the range and the IQR.<br>After: range `" + v2[4] + " − " + v2[0] + " = " + R2 + " < " + R + "`, IQR `" + I2 + " < " + I + "`.<br>Both are smaller: less dispersed." });
     verdictRow(Q, 2, "Less dispersed?", "Yes", "No", "yes");
@@ -1257,7 +1257,7 @@
     Q.sol.push({ part: "(b)" });
     lMedian(Q, data, { part: 1 }); lIQR(Q, data, { part: 1 });
     Q.sol.push({ part: "(c)" });
-    twoNew(Q, { part: 2, data: data, M: M, M2: M, inc: nm.inc, x: "x", y: "y", unit: "marks", hl: ["g3"] });
+    twoNew(Q, { part: 2, data: data, M: M, M2: M, inc: nm.inc, x: "x", y: "y", unit: "marks", noun: "score", hl: ["g3"] });
     return finish("Mock", real, nm, Q, stem, { data: data });
   }
 

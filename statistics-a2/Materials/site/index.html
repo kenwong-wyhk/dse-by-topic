@@ -377,17 +377,17 @@ p.rightline { margin: .3rem 0 0 .9rem; font-size: 1.05rem; }
       <details class="card topic" open data-topic="facts">
         <summary><h3>Key facts</h3><span class="fold" aria-hidden="true"><span class="fh">Hide</span><span class="fs">Show</span></span></summary>
         <div class="tbody">
-        <p class="lead"><strong>First count the data, `N`.</strong><br>Then write each given fact as maths.</p>
+        <p class="lead"><strong>First count the data, `N`.</strong><br>Then write each given fact as an equation.</p>
         <div class="facts">
           <span class="fk">Mean</span><span>sum of the data ÷ `N`<br>so the sum = mean × `N`</span>
           <span class="fk">Median</span><span>the middle datum<br>`N` even: the mean of the two middle data</span>
           <span class="fk">Q₁, Q₃</span><span>the medians of the lower and upper halves</span>
           <span class="fk">Range</span><span>largest − smallest</span>
           <span class="fk">IQR</span><span>Q₃ − Q₁</span>
-          <span class="fk">SD</span><span>calculator, SD mode: read σx<br>the variance is σx²</span>
+          <span class="fk">SD</span><span>calculator, SD mode: read xσn (or σx)<br>the variance is xσn² (or σx²)</span>
           <span class="fk">Probability</span><span>number of favourable outcomes ÷<br>number of all possible outcomes</span>
           <span class="fk">Two chosen</span><span>count the favourable pairs<br>one from each group: m × n pairs<br>two from one group: n × (n − 1) ÷ 2 pairs</span>
-          <span class="fk">A leaf</span><span>a whole number from 0 to 9, in order</span>
+          <span class="fk">Leaf</span><span>a single digit (0 to 9), in order</span>
         </div>
         </div>
       </details>
@@ -395,9 +395,9 @@ p.rightline { margin: .3rem 0 0 .9rem; font-size: 1.05rem; }
         <summary><h3>What the question gives</h3><span class="fold" aria-hidden="true"><span class="fh">Hide</span><span class="fs">Show</span></span></summary>
         <div class="tbody">
         <div class="facts">
-          <span class="fk">Range or IQR</span><span>find the ends, or Q₁ and Q₃, by position<br>then write the equation</span>
+          <span class="fk">Range or IQR</span><span>find smallest/largest, or `Q₁` and `Q₃`<br>then write the equation</span>
           <span class="fk">Mean</span><span>write the sum with the unknown in it</span>
-          <span class="fk">Median</span><span>number below it &lt; number of all the rest<br>number above it &lt; number of all the rest<br>halfway between two values: below = above</span>
+          <span class="fk">Median</span><span>count below &lt; count of all the rest<br>count above &lt; count of all the rest<br>halfway between two values: below = above</span>
           <span class="fk">Added or removed</span><span>new sum = old sum + added − removed<br>count the new `N`, then list the cases</span>
         </div>
         </div>
@@ -440,10 +440,10 @@ p.rightline { margin: .3rem 0 0 .9rem; font-size: 1.05rem; }
         </div>
         <div class="seg" role="group" aria-label="Question">
           <span class="lab">Question</span>
-          <button type="button" data-ex="2018a" aria-pressed="true">box plot</button>
-          <button type="button" data-ex="2024" aria-pressed="false">stem and leaf</button>
-          <button type="button" data-ex="2016" aria-pressed="false">bar chart</button>
-          <button type="button" data-ex="2021" aria-pressed="false">table</button>
+          <button type="button" data-ex="2018a" aria-pressed="true">Box-and-whisker</button>
+          <button type="button" data-ex="2024" aria-pressed="false">Stem-and-leaf</button>
+          <button type="button" data-ex="2016" aria-pressed="false">Bar chart</button>
+          <button type="button" data-ex="2021" aria-pressed="false">Table</button>
         </div>
         <button type="button" class="btn s2e-hide" data-s2e="hide">I understand now</button>
       </div>
@@ -470,7 +470,7 @@ p.rightline { margin: .3rem 0 0 .9rem; font-size: 1.05rem; }
         <button type="button" data-sk="mean" aria-pressed="false">Mean</button>
         <button type="button" data-sk="median" aria-pressed="false">Median</button>
         <button type="button" data-sk="mode" aria-pressed="false">Mode</button>
-        <button type="button" data-sk="spread" aria-pressed="false">Spread</button>
+        <button type="button" data-sk="spread" aria-pressed="false">Range, IQR &amp; SD</button>
         <button type="button" data-sk="unknown" aria-pressed="false">Unknown</button>
         <button type="button" data-sk="cases" aria-pressed="false">Cases</button>
         <button type="button" data-sk="change" aria-pressed="false">Changes</button>
@@ -483,8 +483,8 @@ p.rightline { margin: .3rem 0 0 .9rem; font-size: 1.05rem; }
         <button type="button" data-src="real" aria-pressed="false">Real DSE</button>
         <button type="button" data-src="both" aria-pressed="true">Both</button>
       </div>
-      <div class="seg" role="group" aria-label="Family" data-for="q">
-        <span class="lab">Family</span>
+      <div class="seg" role="group" aria-label="Type" data-for="q">
+        <span class="lab">Type</span>
         <button type="button" data-fam="all" aria-pressed="true">All</button>
         <button type="button" data-fam="rangeiqr" aria-pressed="false">Range or IQR</button>
         <button type="button" data-fam="mean" aria-pressed="false">Mean given</button>

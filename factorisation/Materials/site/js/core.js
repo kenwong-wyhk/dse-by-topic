@@ -229,42 +229,42 @@
     stopEarly:    { name: "Stopping too early", tip: "Check every bracket again. `x^2 − 1` is a difference of two squares. `(x + y − 7)(x^2 − 1) = (x + y − 7)(x + 1)(x − 1)`" },
     count:        { name: "Choosing a method without counting the terms", tip: "Count the terms after taking out the common factor. 2 terms, `A^2 − B^2`, use the difference of two squares. 3 terms, `ax^2 + bx + c`, use the cross-method." },
     noCommon:     { name: "Taking out a factor that is not common", tip: "A common factor must be in every term. `(4c + d)^2 − (3c − 1)^2` has no common bracket. It is a difference of two squares." },
-    noGroup:      { name: "Not using the part before", tip: "The last part holds the terms of the part before. Find them, then group the other terms." },
+    noGroup:      { name: "Not using the earlier part", tip: "The last part contains the terms of an earlier part. Find them, then group the other terms." },
     bracketNext:  { name: "Not taking out the common bracket", tip: "After grouping, both groups share a bracket. Take it out. `(x − 3y)^2 + 7(x − 3y) = (x − 3y)(x − 3y + 7)`" },
-    notDone:      { name: "Going on after it is fully factorised", tip: "Stop when no bracket can be factorised again. `x + y − 7` and `x − 3y + 7` cannot be factorised." },
-    hcfPart:      { name: "Not taking out the whole common factor", tip: "Take out the biggest number and every common letter. `9r^3 − 18r^2s = 9r^2(r − 2s)`, not `9r(r^2 − 2rs)`." },
+    notDone:      { name: "Going on after it is fully factorized", tip: "Stop when no bracket can be factorized further. `x + y − 7` and `x − 3y + 7` cannot be factorized." },
+    hcfPart:      { name: "Not taking out the full HCF", tip: "Take out the HCF of the numbers and common letters (lowest power). `9r^3 − 18r^2s = 9r^2(r − 2s)`, not `9r(r^2 − 2rs)`." },
     hcfDivide:    { name: "Dividing a term wrongly", tip: "Divide every term by the common factor. Expand your line to check it. `7x − 21y = 7(x − 3y)`" },
     sign:         { name: "A sign slip in a bracket", tip: "Expand your line in your head. Compare every sign with the line before." },
     negOut:       { name: "Taking out a negative factor wrongly", tip: "A negative factor changes the sign of every term inside. `−10x + 6 = −2(5x − 3)`" },
-    groupSign:    { name: "Losing the minus in front of the part before", tip: "The terms of the part before may all have the other sign. Then put a minus in front of its answer. `−6x^2 − xy + 2y^2 = −(2x − y)(3x + 2y)`" },
-    dosSq:        { name: "Writing a square for a difference of two squares", tip: "`A^2 − B^2 = (A + B)(A − B)`, not `(A − B)^2`." },
+    groupSign:    { name: "Losing the minus in front of the earlier part", tip: "The terms of the earlier part may all have opposite signs. Put a minus in front of its answer. `−6x^2 − xy + 2y^2 = −(2x − y)(3x + 2y)`" },
+    dosSq:        { name: "Writing a perfect square for a difference of two squares", tip: "`A^2 − B^2 = (A + B)(A − B)`, not `(A − B)^2`." },
     dosRoot:      { name: "Not taking the square roots", tip: "In `4m^2 − 25n^2`, `A = 2m` and `B = 5n`. `4m^2 − 25n^2 = (2m + 5n)(2m − 5n)`" },
     cross:        { name: "Cross-method: the middle term is wrong", tip: "Expand the two brackets and check the middle term. `(2r − 7s)(3r + 4s)` gives `8rs − 21rs = −13rs`." },
     one:          { name: "Forgetting the 1", tip: "A bracket on its own is 1 × the bracket. `x^2(x + y − 7) − (x + y − 7) = (x + y − 7)(x^2 − 1)`" },
     times:        { name: "Multiplying instead of adding", tip: "Taking out the bracket leaves a sum. `(x − 3y)^2 + 7(x − 3y) = (x − 3y)(x − 3y + 7)`" },
     wrongBracket: { name: "Taking out the wrong bracket", tip: "Take out the bracket that is in both groups. In `(x − y)(x − 3y) + 11(x − 3y)`, it is `(x − 3y)`." },
-    expand:       { name: "Factorising what is left wrongly", tip: "`y(x + 4) − 2` has no common factor. Expand it to `xy + 4y − 2`. It is not `(x + 4)(y − 2)`." },
-    minusBracket: { name: "Not giving the minus to every term", tip: "A minus in front of a bracket changes every sign inside. `(4c + d) − (3c − 1) = 4c + d − 3c + 1 = c + d + 1`" },
-    notProduct:   { name: "Answer not written as a product", tip: "A factorised answer is one product. No + or − may stand outside the brackets. `x^2(x + y − 7) − (x + y − 7)` is only halfway." }
+    expand:       { name: "Factorizing the remaining terms wrongly", tip: "`y(x + 4) − 2` has no common factor. Expand it to `xy + 4y − 2`. It is not `(x + 4)(y − 2)`." },
+    minusBracket: { name: "Forgetting the minus changes every sign", tip: "A minus in front of a bracket changes every sign inside. `(4c + d) − (3c − 1) = 4c + d − 3c + 1 = c + d + 1`" },
+    notProduct:   { name: "Answer not written as a product", tip: "A factorized answer is one product. No + or − may stand outside the brackets. `x^2(x + y − 7) − (x + y − 7)` is not finished." }
   };
 
   // question types for stages 2 and 3, by what the last part needs
   var KINDS = {
     plus: "Same bracket, plus",
     minus: "Same bracket, minus",
-    again: "Factorise again",
+    again: "Factorize again",
     squares: "Two squares",
     hcf: "Common factor first"
   };
   var KIND_ORDER = ["plus", "minus", "again", "squares", "hcf"];
   // stage 1 situations
-  var STEP_KINDS = { two: "Two terms", three: "Three terms", long: "Long last part", half: "Half-done line" };
+  var STEP_KINDS = { two: "Two terms", three: "Three terms", long: "Long last part", half: "Partly factorized" };
   // stage 1 buttons, always in this order
-  var MOVES = [["hcf", "Common factor"], ["dos", "Difference of two squares"], ["cross", "Cross-method"], ["group", "Group the terms"], ["done", "Fully factorised"]];
+  var MOVES = [["hcf", "Common factor"], ["dos", "Difference of two squares"], ["cross", "Cross-method"], ["group", "Group the terms"], ["done", "Fully factorized"]];
   var MOVE_OF = { hcf: "hcf", bracket: "hcf", dos: "dos", again: "dos", cross: "cross", group: "group", done: "done" };
-  var NOTE = { hcf: "common factor", cross: "cross-method", dos: "difference of two squares", group: "group the terms", bracket: "common bracket", again: "factorise again" };
+  var NOTE = { hcf: "common factor", cross: "cross-method", dos: "difference of two squares", group: "group the terms", bracket: "common bracket", again: "factorize again" };
   // the universal start, one sentence a line (the same words as the left column of the page)
-  var START = ["Common factor first, then count the terms.", "In the last part, find the terms of a part before.", "Write them as that part's answer.",
+  var START = ["Common factor first, then count the terms.", "In the last part, find the terms from an earlier part.", "Write them as that part's answer.",
     "Take out a common factor from the rest.", "Then take out the common bracket.", "Check every bracket again."];
   var START_SHORT = ["Common factor first, then count the terms.", "Check every bracket again."];
   var PARTS = ["(a)", "(b)", "(c)"];
@@ -648,7 +648,7 @@
   function hencePlan(item, i) {   // the "how" lines for the group step of part i
     var pt = item.parts[i], V = item.vars, out = [];
     pt.chunks.forEach(function (ch) {
-      if (ch.src >= 0) out.push("The terms of " + srcWords(ch) + (ch.sign < 0 ? ", with every sign the other way," : "") + " give `" + fStr(ch.f, V) + "`.");
+      if (ch.src >= 0) out.push("The terms of " + srcWords(ch) + (ch.sign < 0 ? ", with opposite signs," : "") + " give `" + fStr(ch.f, V) + "`.");
       else if (ch.show === "f") out.push("`" + fStr(ch.f, V) + "` is already a square.");
       else out.push("Take out `" + (ch.f.c === -1 && !edeg(ch.f.e) ? "−1" : mstr(ch.f.c, ch.f.e, V)) + "` from the other terms.", "`" + printPoly(ch.p, V) + " = " + fStr(ch.f, V) + "`");
     });
@@ -688,7 +688,7 @@
     return [st.how];
   }
   // optional faster routes, behind "Show a faster route"
-  var CALC_SETS = [[2, 1, 3], [3, 1, 2], [2, 3, 1], [3, 2, 5], [5, 2, 3], [4, 3, 2]];
+  var CALC_SETS = [[2, 3, 5], [3, 2, 5], [2, 5, 3], [3, 5, 2], [5, 2, 3], [4, 3, 2]];
   function calcLetters(V) {
     if (V === "xy") return ["X", "Y"]; if (V === "ab") return ["A", "B"]; if (V === "cd") return ["C", "D"];
     return ["X", "Y", "A"].slice(0, V.length);
@@ -712,9 +712,9 @@
           out.push("Two numbers with product `" + ns(sp.c) + "` and sum `" + ns(sp.b) + "`: `" + ns(sp.q1) + "` and `" + ns(sp.q2) + "`. So `" + quad + " = (" + printPoly(b1, V) + ")(" + printPoly(b2, V) + ")`.");
         } else {
           function root(p, q) { var g = gcd(p, q), n = -q / g, d = p / g; return d === 1 ? ns(n) : (n < 0 ? "−" : "") + "[[" + Math.abs(n) + "/" + d + "]]"; }
-          var one = sp.v >= 0 ? " Put `" + V[sp.v] + " = 1`." : "";
+          var one = sp.v >= 0 ? " Substitute `" + V[sp.v] + " = 1`." : "";
           var eqn = sp.v >= 0 ? printPoly(padd(padd(pscale(pv(sp.u, 2), sp.a), pscale(pv(sp.u), sp.b)), pc(sp.c)), V) : quad;
-          out.push("Quadratic formula on the calculator." + one + " `" + eqn + " = 0` gives `" + u + " = " + root(sp.p1, sp.q1) + "` or `" + u + " = " + root(sp.p2, sp.q2) + "`. So the brackets are `(" + printPoly(b1, V) + ")` and `(" + printPoly(b2, V) + ")`.");
+          out.push("Quadratic formula program on the calculator." + one + " `" + eqn + " = 0` gives `" + u + " = " + root(sp.p1, sp.q1) + "` or `" + u + " = " + root(sp.p2, sp.q2) + "`. So the brackets are `(" + printPoly(b1, V) + ")` and `(" + printPoly(b2, V) + ")`.");
         }
       });
     });
@@ -734,7 +734,7 @@
 
   function build(key, v, real) {
     var f = FORMS[key], V = f.vars, parts = f.build(v, V);
-    var item = { form: key, paper: f.paper, label: real ? f.paper : "Twin of " + f.paper, real: !!real, kind: f.kind, kindName: KINDS[f.kind],
+    var item = { form: key, paper: f.paper, label: real ? f.paper : "Like DSE " + f.paper, real: !!real, kind: f.kind, kindName: KINDS[f.kind],
       vars: V, v: v, parts: parts, start: parts.some(function (pt) { return pt.chunks; }) ? START : START_SHORT };
     parts.forEach(function (pt, i) {
       pt.i = i; pt.label = PARTS[i]; pt.col = COLS[i];
@@ -796,7 +796,7 @@
   }
   function context(item, i) {   // what the parts before give, shown when part i uses them
     if (!item.parts[i].hence) return [];
-    return item.parts.slice(0, i).map(function (pt) { return pt.label + " gave `" + pt.q.s + " = " + pt.answer.s + "`."; });
+    return item.parts.slice(0, i).map(function (pt) { return "From " + pt.label + ": `" + pt.q.s + " = " + pt.answer.s + "`."; });
   }
   function oneStep(sk, key) {
     key = key || pick(REAL_ORDER);

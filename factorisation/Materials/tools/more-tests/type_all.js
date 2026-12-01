@@ -60,7 +60,7 @@ function keysFor(s) {   // "(3c − 1)^2" -> tray keys
       }
       await p.tap('[data-act=checkfill]');
       const ticks = await p.locator('.mark[aria-label=Right]').count();
-      ok('stage 3 by tap ' + k + ': ' + ticks + ' of ' + rows.length + ' rows right', ticks === rows.length && /All right/.test(await p.textContent('#drill .feed')));
+      ok('stage 3 by tap ' + k + ': ' + ticks + ' of ' + rows.length + ' rows right', ticks === rows.length && /All correct/.test(await p.textContent('#drill .feed')));
       await p.tap('#drill [data-act=next]');
     }
     ok('stage 3 went through all 15 real questions (' + seen3.size + ')', seen3.size === 15);

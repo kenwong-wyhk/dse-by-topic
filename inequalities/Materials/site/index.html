@@ -368,12 +368,12 @@ svg.rgn .rgk { fill: none; stroke: var(--blue); stroke-width: 3; }
         <summary><h3>Each inequality</h3><span class="fold" aria-hidden="true"><span class="fh">Hide</span><span class="fs">Show</span></span></summary>
         <div class="tbody">
         <ol class="steps">
-          <li>Multiply every term by the denominator.</li>
+          <li>If there is a fraction,<br>multiply every term by its denominator.</li>
           <li>Expand the brackets.</li>
           <li>Move `x` terms to the left, numbers to the right.</li>
-          <li>Divide by the number in front of `x`.</li>
+          <li>Divide by the coefficient of `x`.</li>
         </ol>
-        <p><strong>Reverse the sign only if it is negative.</strong></p>
+        <p><strong>Reverse the inequality sign only</strong><br><strong>if you divide by a negative.</strong></p>
         <details class="more demo">
           <summary>Worked example (DSE 2021 Q4)</summary>
           <div class="body" data-wx="2021" data-only="0"></div>
@@ -383,7 +383,7 @@ svg.rgn .rgk { fill: none; stroke: var(--blue); stroke-width: 3; }
       <details class="card topic" open data-topic="and">
         <summary><h3>And (both)</h3><span class="fold" aria-hidden="true"><span class="fh">Hide</span><span class="fs">Show</span></span></summary>
         <div class="tbody">
-        <p>Solve each inequality.<br>Keep only the numbers that satisfy both.<br>On a number line, that is where the lines cross.</p>
+        <p>Solve each inequality.<br>Keep only the numbers that satisfy both.<br>On a number line, that is the overlapping region.</p>
         <p>Read `−2 < x ≤ 3` as `x > −2` and `x ≤ 3`.</p>
         <details class="more demo">
           <summary>Worked example (DSE 2023 Q4)</summary>
@@ -404,8 +404,8 @@ svg.rgn .rgk { fill: none; stroke: var(--blue); stroke-width: 3; }
       <details class="card topic" open data-topic="ints">
         <summary><h3>Part (b): integers</h3><span class="fold" aria-hidden="true"><span class="fh">Hide</span><span class="fs">Show</span></span></summary>
         <div class="tbody">
-        <p>List the integers inside the range.<br>Start from the end that part (b) asks about.</p>
-        <p>`<` and `>` leave the end out.<br>`≤` and `≥` keep it in.<br>Positive integers start at 1.<br>Negative integers end at −1.</p>
+        <p>List the integers inside the range.<br>Start from the endpoint that part (b) asks about.</p>
+        <p>`<` and `>` exclude the endpoint.<br>`≤` and `≥` include it.<br>Positive integers start at 1.<br>Negative integers end at −1.</p>
         <details class="more demo">
           <summary>Worked example (DSE 2018 Q6)</summary>
           <div class="body" data-wx="2018" data-only="b"></div>
@@ -421,7 +421,7 @@ svg.rgn .rgk { fill: none; stroke: var(--blue); stroke-width: 3; }
   <div>
     <h2 id="s2e-h">From two ranges to one</h2>
     <div class="s2e-body">
-    <p>Each inequality shades a region of the number line.<br>The first uses / lines, the second \ lines.<br>“and” keeps the overlap, where the lines cross.<br>“or” keeps every number that is shaded.</p>
+    <p>Each inequality shades a region of the number line.<br>The first uses / lines, the second \ lines.<br>“and” keeps only the overlap (shaded both ways).<br>“or” keeps every number that is shaded.</p>
     <div class="s2e-box" id="s2e">
       <p class="s2e-sent">
         <span class="w" data-w="r1"></span>
@@ -443,8 +443,8 @@ svg.rgn .rgk { fill: none; stroke: var(--blue); stroke-width: 3; }
         </div>
         <div class="seg" role="group" aria-label="Ranges">
           <span class="lab">Ranges</span>
-          <button type="button" data-pair="0" aria-pressed="true">opposite ways</button>
-          <button type="button" data-pair="1" aria-pressed="false">the same way</button>
+          <button type="button" data-pair="0" aria-pressed="true">Opposite directions</button>
+          <button type="button" data-pair="1" aria-pressed="false">Same direction</button>
         </div>
         <button type="button" class="btn s2e-hide" data-s2e="hide">I understand now</button>
       </div>
@@ -478,9 +478,9 @@ svg.rgn .rgk { fill: none; stroke: var(--blue); stroke-width: 3; }
         <button type="button" data-src="real" aria-pressed="false">Real DSE</button>
         <button type="button" data-src="both" aria-pressed="true">Both</button>
       </div>
-      <div class="seg" role="group" aria-label="Family" data-for="q">
-        <span class="lab">Family</span>
-        <button type="button" data-fam="all" aria-pressed="true">Both</button>
+      <div class="seg" role="group" aria-label="Type" data-for="q">
+        <span class="lab">Type</span>
+        <button type="button" data-fam="all" aria-pressed="true">All</button>
         <button type="button" data-fam="and" aria-pressed="false">And</button>
         <button type="button" data-fam="or" aria-pressed="false">Or</button>
       </div>

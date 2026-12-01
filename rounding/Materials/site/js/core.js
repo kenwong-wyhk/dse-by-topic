@@ -100,32 +100,32 @@
 
   /* ---------- Wrong moves (each a name, and a tip shown on My progress only) ---------- */
   var TRAPS = {
-    place:   { name: "Cutting at the wrong place", tip: "Count decimal places from the point. Count significant figures from the first non-zero digit." },
+    place:   { name: "Cutting at the wrong place", tip: "Count decimal places from the decimal point. Count significant figures from the first non-zero digit." },
     sfdp:    { name: "Mixing up significant figures and decimal places", tip: "`2` decimal places: `534.76`. `2` significant figures: `530`." },
     dir:     { name: "Rounding the wrong way", tip: "Round down keeps the last digit. Round up adds `1` to it. Round off adds `1` only if the next digit is `5` or more." },
     chain:   { name: "Rounding one digit at a time", tip: "Look only at the first digit after the cut. `534.7698` to `2` significant figures is `530`, not `540`." },
-    zeros:   { name: "Leaving out the zeros", tip: "Cut digits before the point become `0`. `534.7698` rounded up to the nearest hundred is `600`, not `6`." },
-    whole:   { name: "Using the whole unit as the error", tip: "The maximum absolute error is half the unit. To the nearest `10` mL, it is `5` mL." },
-    half:    { name: "Halving the wrong unit", tip: "Halve the unit in the question. To the nearest `10` mL, the error is `10 ÷ 2 = 5` mL." },
+    zeros:   { name: "Leaving out the zeros", tip: "Cut digits before the decimal point become `0`. `534.7698` rounded up to the nearest hundred is `600`, not `6`." },
+    whole:   { name: "Using the whole scale interval", tip: "Max. abs. error = half the scale interval. To the nearest `10` mL, it is `5` mL." },
+    half:    { name: "Halving the wrong scale interval", tip: "Halve the scale interval in the question. To the nearest `10` mL, the error is `10 ÷ 2 = 5` mL." },
     greatest:{ name: "Adding the error", tip: "The least possible value is the measured value minus the error: `200 − 5 = 195` mL." },
-    once:    { name: "Taking off the error only once", tip: "Every item can be short by the error. `120` bottles can be short by `120 × 5` mL." },
+    once:    { name: "Subtracting the error only once", tip: "Every item can be less by the error. `120` bottles can be less by `120 × 5` mL." },
     noerr:   { name: "Using the measured value for the total", tip: "Use the least possible value of each item: `120 × 195` mL, not `120 × 200` mL." },
     unit:    { name: "Changing units wrongly", tip: "`1` kg `= 1000` g and `1` L `= 1000` mL." },
-    lower:   { name: "Using the wrong limit of the claim", tip: "The claim plus half its unit is the upper limit: `23.3 + 0.05 = 23.35` L. The claim minus half its unit is the lower limit: `23.3 − 0.05 = 23.25` L." },
+    lower:   { name: "Using the wrong limit of the claim", tip: "Claim + half its scale interval is the upper limit: `23.3 + 0.05 = 23.35` L. Claim − half its scale interval is the lower limit: `23.3 − 0.05 = 23.25` L." },
     limit:   { name: "Comparing with the claim itself", tip: "Compare the least possible total with the upper limit of the claim, not with the claim." },
-    decide:  { name: "Drawing the wrong conclusion", tip: "Least possible total above the upper limit: the claim is wrong. Below it: compare the upper limit of the total with the lower limit of the claim." },
-    ends:    { name: "Mixing up the two ends", tip: "The least possible total uses measured value − error. The upper limit of the total uses measured value + error." },
-    oneend:  { name: "Checking only one end", tip: "A least total below the upper limit is not enough. The upper limit of the total must also be above the lower limit of the claim." },
+    decide:  { name: "Drawing the wrong conclusion", tip: "Least total ≥ claim's upper limit: the claim is wrong. Below it: total's upper limit must be > claim's lower limit." },
+    ends:    { name: "Mixing up the two limits", tip: "Least possible total uses measured value − error. Upper limit of the total uses measured value + error." },
+    oneend:  { name: "Checking only one limit", tip: "A least total below the claim's upper limit is not enough. The total's upper limit must also be > claim's lower limit." },
     decimal: { name: "Comparing decimals wrongly", tip: "Line up the decimal points. `23.4` is `23.40`, which is more than `23.35`." }
   };
 
-  var KINDS = { round: "Rounding a number", err: "Measured to the nearest unit" };
+  var KINDS = { round: "Rounding a number", err: "Measurement errors" };
   var KIND_ORDER = ["round", "err"];
   var STEP_KINDS = { cut: "Find the last digit kept", round: "Round up, down or off", error: "Maximum absolute error", least: "Least possible value", total: "Least possible total", limit: "Upper limit of the claim", great: "Upper limit of the total", lower: "Lower limit of the claim", decide: "Decide" };
   var STEP_ORDER = ["cut", "round", "error", "least", "total", "limit", "great", "lower", "decide"];
   var START = {
-    round: ["Find the last digit you keep and cut after it.", "Round down keeps it. Round up adds 1 to it.", "Round off adds 1 if the next digit is 5 or more.", "Cut digits before the point become 0."],
-    err: ["Maximum absolute error = half the unit.", "Least possible total = number × (measured value − error).", "Above the claim's upper limit: the claim is wrong.", "Below it: find the upper limit of the total.", "It must be above the claim's lower limit."]
+    round: ["Find the last digit you keep and cut after it.", "Round down keeps it. Round up adds 1 to it.", "Round off adds 1 if the next digit is 5 or more.", "Cut digits before the decimal point become 0."],
+    err: ["Max. abs. error = half the scale interval.", "Least possible total = number × (measured value − error).", "Least total ≥ claim's upper limit: the claim is wrong.", "Below it: find the upper limit of the total.", "Total's upper limit must be > claim's lower limit."]
   };
 
   /* ---------- The 6 question forms (the paper's own numbers) ---------- */
@@ -161,7 +161,7 @@
     var text = DIR_WORD[dir] + " `" + x.s + "` to " + placeText(pl) + ".";
     var next = digitAt(x, idx + 1);
     // where to cut, in words
-    var cutMove = pl.t === "dp" ? placeText(pl) + ".<br>Count `" + pl.n + "` digit" + (pl.n > 1 ? "s" : "") + " after the point."
+    var cutMove = pl.t === "dp" ? placeText(pl) + ".<br>Count `" + pl.n + "` digit" + (pl.n > 1 ? "s" : "") + " after the decimal point."
       : pl.t === "sf" ? placeText(pl) + ".<br>Count `" + pl.n + "` digit" + (pl.n > 1 ? "s" : "") + " from the first non-zero digit."
       : pl.t === "int" ? "Nearest integer: keep the units digit."
       : "Nearest " + POW[pl.n] + ": keep the " + PLACE_NAME[String(-p)] + " digit.";
@@ -171,7 +171,7 @@
       : dir === "up" ? "Round up: add `1` to it, so `" + last + "` becomes `" + (+last + 1) + "`."
       : +next >= 5 ? "Round off: the next digit is `" + next + "`, so add `1` to `" + last + "`."
       : "Round off: the next digit is `" + next + "`, so keep `" + last + "`.";
-    var fill = p < 0 ? "Cut digits before the point become `0`." : p === 0 ? "Leave out the point and the digits after it." : "Leave out the cut digits.";
+    var fill = p < 0 ? "Cut digits before the decimal point become `0`." : p === 0 ? "Leave out the decimal point and digits after it." : "Leave out the cut digits.";
     // wrong cuts: decimal places for significant figures (and the other way), a digit either side
     var cuts = [];
     function addCut(j, trap) { if (j >= 0 && j <= x.digits.length - 2 && j !== idx && !cuts.some(function (c) { return c.j === j; })) cuts.push({ j: j, trap: trap }); }
@@ -236,7 +236,7 @@
     });
     if (offs.length) check.push("Set the calculator back to Norm afterwards.");
     return {
-      form: key, paper: f.paper, label: real ? f.paper : "Twin of " + f.paper, real: !!real, family: "round", x: x, parts: parts,
+      form: key, paper: f.paper, label: real ? f.paper : "Like DSE " + f.paper, real: !!real, family: "round", x: x, parts: parts,
       stem: stem, steps: steps, solution: solution, start: START.round, faster: [], check: check,
       answers: parts.map(function (pt, i) { return partLetter(i) + " " + mh(pt.ans); }),
       rows: parts.map(function (pt, i) { return { t: "rnd", part: i, label: partLetter(i) + " " + DIR_WORD[pt.dir] + " to " + placeText(pt.pl) + "." }; }),
@@ -310,12 +310,12 @@
     ];
     var hlLeast = f.a ? ["m", "a"] : ["m"];
     var bothSteps = [
-      { kind: "great", part: f.a ? 1 : 0, hl: ["m", "n"], prompt: Bp + "The least total is below the upper limit. What is the upper limit of the total?", opts: opts(greatB, gW, B),
+      { kind: "great", part: f.a ? 1 : 0, hl: ["m", "n"], prompt: Bp + "The least total is below the claim's upper limit. What is the upper limit of the total?", opts: opts(greatB, gW, B),
         move: "Each item is less than measured value + error.<br>Upper limit of the total `= " + N + " × " + up1 + " = " + great + "` " + U + " `=` " + q(greatB, B) + ".",
         right: mt(q(greatB, B)), so: { l: "Upper limit of the total", r: mt(q(greatB, B)) },
-        show: mt("Each " + f.item.split(" ")[0] + " is measured as " + q(M, U) + " correct to " + nearest + ".") + "<br>" + mt("The least possible total is " + q(totB, B) + ", below the upper limit " + q(lim, B) + ".") },
+        show: mt("Each " + f.item.split(" ")[0] + " is measured as " + q(M, U) + " correct to " + nearest + ".") + "<br>" + mt("The least possible total is " + q(totB, B) + ", below the claim's upper limit " + q(lim, B) + ".") },
       { kind: "lower", part: f.a ? 1 : 0, hl: ["t"], prompt: Bp + "What is the lower limit of the claim?", opts: opts(low, oW, B),
-        move: "Lower limit = claim − half of its unit.<br>`" + Ts + " − " + fmt(v10 / 2, 4, null) + " = " + low + "` " + B + ".", right: mt(q(low, B)),
+        move: "Lower limit = claim − half its scale interval.<br>`" + Ts + " − " + fmt(v10 / 2, 4, null) + " = " + low + "` " + B + ".", right: mt(q(low, B)),
         so: { l: "Lower limit of the claim", r: mt(q(low, B)) },
         show: mt("The claim: the total " + f.qty + " is " + q(Ts, B) + " correct to the nearest `" + vs + "` " + B + ".") }
     ];
@@ -333,15 +333,15 @@
         right: mt(q(totB, B)), so: { l: "Least possible total " + f.qty, r: mt(q(totB, B)) },
         show: mt("Each " + f.item.split(" ")[0] + " is measured as " + q(M, U) + " correct to " + nearest + ".") + "<br>" + mt("Its least possible " + f.qty + " is " + q(least, U) + ".") },
       { kind: "limit", part: f.a ? 1 : 0, hl: ["t"], prompt: Bp + "What is the upper limit of the claim?", opts: opts(lim, mW, B),
-        move: "Upper limit = claim + half of its unit.<br>`" + Ts + " + " + fmt(v10 / 2, 4, null) + " = " + lim + "` " + B + ".", right: mt(q(lim, B)),
+        move: "Upper limit = claim + half its scale interval.<br>`" + Ts + " + " + fmt(v10 / 2, 4, null) + " = " + lim + "` " + B + ".", right: mt(q(lim, B)),
         so: { l: "Upper limit of the claim", r: mt(q(lim, B)) },
         show: mt("The claim: the total " + f.qty + " is " + q(Ts, B) + " correct to the nearest `" + vs + "` " + B + ".") },
       { kind: "decide", part: f.a ? 1 : 0, hl: ["k"], prompt: Bp + ask.q, opts: dOpts,
-        move: !both ? "The least possible total is above the upper limit.<br>So no possible total rounds to the claim."
-          : yes ? "The least possible total is below the upper limit.<br>The upper limit of the total is above the lower limit.<br>So some possible totals round to the claim."
-          : "The upper limit of the total is below the lower limit.<br>So every possible total is below the claim's range.",
+        move: !both ? "The least total is ≥ the claim's upper limit.<br>So no possible total rounds to the claim."
+          : yes ? "The least total is < the claim's upper limit.<br>The total's upper limit is > the claim's lower limit.<br>So some possible totals round to the claim."
+          : "The total's upper limit is ≤ the claim's lower limit.<br>So every possible total is below the claim's range.",
         right: dOpts[0].html, so: null,
-        show: mt("Someone claims that the total " + f.qty + " of `" + N + "` " + f.items + " can be measured as " + q(Ts, B) + " correct to the nearest `" + vs + "` " + B + ".") + "<br>" +
+        show: mt((f.ask === "possible" ? "Check if the total " + f.qty + " of `" + N + "` " + f.items + " can be measured as " : "Someone claims that the total " + f.qty + " of `" + N + "` " + f.items + " can be measured as ") + q(Ts, B) + " correct to the nearest `" + vs + "` " + B + ".") + "<br>" +
           mt("The least possible total " + f.qty + " is " + q(totB, B) + ".") + "<br>" + mt("The upper limit of the claim is " + q(lim, B) + ".") +
           (both ? "<br>" + mt("The upper limit of the total is " + q(greatB, B) + ".") + "<br>" + mt("The lower limit of the claim is " + q(low, B) + ".") : "") }
     ];
@@ -358,31 +358,31 @@
     solution.push({ eqs: [["The least possible total " + f.qty, "=", mt("`" + N + " × " + least + "` " + U)], ["", "=", mt(q(tot, U))], ["", "=", mt(q(totB, B))]] });
     solution.push({ how: "The claim is to the nearest `" + vs + "` " + B + ".<br>Add half of `" + vs + "` " + B + "." });
     solution.push({ eqs: [["The upper limit of the claim", "=", mt("`" + Ts + " + " + fmt(v10 / 2, 4, null) + "` " + B)], ["", "=", mt(q(lim, B))]] });
-    solution.push({ how: "Compare the least total with the upper limit." });
+    solution.push({ how: "Compare the least total with the claim's upper limit." });
     solution.push({ eqs: [[mt(q(totB, B)), op, mt(q(lim, B))]] });
     if (both) {
-      solution.push({ how: "It is below, so check the other end too.<br>Each " + f.item.split(" ")[0] + " is less than `" + M + " + " + e + " = " + up1 + "` " + U + "." });
+      solution.push({ how: "It is below, so check the other limits too.<br>Each " + f.item.split(" ")[0] + " is less than `" + M + " + " + e + " = " + up1 + "` " + U + "." });
       solution.push({ eqs: [["The upper limit of the total", "=", mt("`" + N + " × " + up1 + "` " + U)], ["", "=", mt(q(great, U))], ["", "=", mt(q(greatB, B))]] });
-      solution.push({ how: "Take off half of `" + vs + "` " + B + " from the claim." });
+      solution.push({ how: "Subtract half of `" + vs + "` " + B + " from the claim." });
       solution.push({ eqs: [["The lower limit of the claim", "=", mt("`" + Ts + " − " + fmt(v10 / 2, 4, null) + "` " + B)], ["", "=", mt(q(low, B))]] });
       solution.push({ how: "Compare the two limits." });
       solution.push({ eqs: [[mt(q(greatB, B)), op2, mt(q(low, B))]] });
     }
-    solution.push({ p: yes ? ["The two ranges meet.", "The total can be measured as " + q(Ts, B) + ".", "So " + vY + "."] : ["No possible total is measured as " + q(Ts, B) + ".", "So " + vN + "."] });
+    solution.push({ p: yes ? ["The two ranges overlap.", "The total can be measured as " + q(Ts, B) + ".", "So " + vY + "."] : ["No possible total is measured as " + q(Ts, B) + ".", "So " + vN + "."] });
     // another route: round the least possible total to the claim's unit (the 2013 paper does this)
     var R10 = Math.floor((tot10 + v10 / 2) / v10) * v10, R = inBig(R10);
     var g2 = great10 + v10 / 2, R2 = inBig(g2 % v10 === 0 ? g2 - v10 : g2 - g2 % v10);   // what a total just under the upper limit rounds to
     var faster = [
-      !both ? "Round the least possible total instead (the 2013 paper does this). `" + totB + "` " + B + " to the nearest `" + vs + "` " + B + " is `" + R + "` " + B + ". " +
+      !both ? "Round the least possible total instead (as in the 2013 marking scheme). `" + totB + "` " + B + " to the nearest `" + vs + "` " + B + " is `" + R + "` " + B + ". " +
         "Every possible total rounds to `" + R + "` " + B + " or more, never to `" + Ts + "` " + B + "."
-        : "Round both ends instead. To the nearest `" + vs + "` " + B + ", the possible totals round to `" + R + "` " + B + " up to `" + R2 + "` " + B + ". " +
+        : "Round both limits instead. To the nearest `" + vs + "` " + B + ", the possible totals round to `" + R + "` " + B + " up to `" + R2 + "` " + B + ". " +
         (yes ? "`" + Ts + "` " + B + " is one of them, so the claim can be right." : "`" + Ts + "` " + B + " is not one of them, so the claim is wrong."),
-      "Or change to " + B + " first (the 2023 paper does this): `(" + inBig(M10) + " − " + inBig(e10) + ") × " + N + " = " + totB + "` " + B + "."
+      "Or convert to " + B + " first (as in the 2023 marking scheme): `(" + inBig(M10) + " − " + inBig(e10) + ") × " + N + " = " + totB + "` " + B + "."
     ];
     var check = [
       "The least possible " + f.qty + " rounds back to the measurement: `" + least + "` " + U + " to " + nearest + " is `" + M + "` " + U + ".",
       "The total of `" + N + "` " + f.items + " can be from `" + totB + "` " + B + " to just under `" + inBig(great10) + "` " + B + ".",
-      "The claim covers totals from `" + inBig(T10 - v10 / 2) + "` " + B + " to just under `" + lim + "` " + B + ". " + (yes ? "The two ranges meet." : "The two ranges do not meet.")
+      "The claim covers totals from `" + inBig(T10 - v10 / 2) + "` " + B + " to just under `" + lim + "` " + B + ". " + (yes ? "The two ranges overlap." : "The two ranges do not overlap.")
     ];
     var rows = [];
     rows.push({ t: "num", f: "error", label: A + "Maximum absolute error", unit: U, ans: e });
@@ -395,7 +395,7 @@
     }
     rows.push({ t: "verdict", f: "decide", label: Bp + "So", ans: yes ? "yes" : "no", yes: ask.Yes, no: ask.No });
     return {
-      form: key, paper: f.paper, label: real ? f.paper : "Twin of " + f.paper, real: !!real, family: "err", nums: nums, yes: yes,
+      form: key, paper: f.paper, label: real ? f.paper : "Like DSE " + f.paper, real: !!real, family: "err", nums: nums, yes: yes,
       stem: stem, steps: steps, solution: solution, start: START.err, faster: faster, check: check,
       answers: f.a ? ["(a) " + mt(q(least, U)), "(b) " + cap(yes ? vY : vN) + "."] : [cap(yes ? vY : vN) + "."], rows: rows,
       wrong: { error: eW, least: lW, total: tW, limit: mW, great: gW, lower: oW }, both: both,

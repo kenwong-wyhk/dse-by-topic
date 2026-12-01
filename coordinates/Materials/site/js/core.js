@@ -239,13 +239,13 @@
 
   /* ---------- Wrong moves (names used on My progress; tips shown only there) ---------- */
   var TRAPS = {
-    noswap:     { name: "Not swapping x and y in a rotation", tip: "A 90° or 270° rotation swaps |x| and |y|. Sketch the legs from O and check the quadrant." },
+    noswap:     { name: "Not swapping x and y in a rotation", tip: "A 90° or 270° turn swaps the x and y numbers. Sketch the point from O and check the quadrant." },
     rotdir:     { name: "Rotating the wrong way", tip: "Check anticlockwise vs clockwise from the axes. Remember 270° anticlockwise is 90° clockwise." },
     wrongaxis:  { name: "Changing the wrong coordinate", tip: "Left/right or the y-axis changes x. Up/down or the x-axis changes y." },
     shiftdir:   { name: "Shifting in the wrong direction", tip: "Right and up add to the coordinate. Left and down subtract from it." },
-    lineflip:   { name: "Wrong reflection across x = k", tip: "Keep equal distance on both sides of x = k. Use x' = 2k − x, not k − x or −x." },
-    slopeinv:   { name: "Swapping run and rise in slope", tip: "Slope is vertical rise over horizontal run. Put y₂ − y₁ on top and x₂ − x₁ below." },
-    slopesign:  { name: "Sign slip in slope or solving", tip: "Keep the same point order on top and bottom. Watch double negatives like 5 − (−3)." },
+    lineflip:   { name: "Wrong reflection across x = k", tip: "Keep equal distance from x = k. Use x′ = 2k − x, not k − x or −x." },
+    slopeinv:   { name: "Swapping x and y in the slope formula", tip: "Slope is (y₂ − y₁) ÷ (x₂ − x₁). Put y₂ − y₁ on top and x₂ − x₁ on the bottom." },
+    slopesign:  { name: "Sign slip in slope or solving", tip: "Subtract in the same order on top and bottom. Watch double negatives like 5 − (−3)." },
     perpcond:   { name: "Mixing up perpendicular and collinear", tip: "Perpendicular lines satisfy m₁ × m₂ = −1. Collinear points have equal slopes m₁ = m₂." }
   };
 
@@ -302,7 +302,7 @@
     var move = (tf.deg === 270
       ? "`270°` " + rotWord(tf.dir) + " = `90°` " + (acw90 ? "anticlockwise" : "clockwise") + ".<br>"
       : "Rotate `90°` " + rotWord(tf.dir) + " about `O`.<br>") +
-      "Swap legs: `" + H1 + Math.abs(x0) + HC + "` → vertical, `" + HO + Math.abs(y0) + HC + "` → horizontal.<br>" +
+      "Swap numbers: `" + H1 + Math.abs(x0) + HC + "` → vertical, `" + HO + Math.abs(y0) + HC + "` → horizontal.<br>" +
       "Read quadrant signs: `" + toName + ptHlStr(R, HO, H1) + "`.";
     var showName = fromName === "point" ? "The point is `" + ptStr(P) + "`." : "The coordinates of `" + fromName + "` are `" + ptStr(P) + "`.";
     return {
@@ -313,7 +313,7 @@
       hlFrom: fromName + ptHlStr(P, H1, HO),
       hlTo: toName + ptHlStr(R, HO, H1),
       hlOp: "→",
-      how: "Rotate `" + fromName + ptStr(P) + "` `" + tf.deg + "°` " + (tf.dir === "acw" ? "ACW" : "CW") + " about `O`:",
+      how: "Rotate `" + fromName + ptStr(P) + "` `" + tf.deg + "°` " + rotWord(tf.dir) + " about `O`:",
       move: move,
       s1show: showName + "<br>" + tfSentence(fromName, toName, tf, withO),
       s1prompt: "What are the coordinates of `" + toName + "`?",
@@ -351,7 +351,7 @@
         var symV = tf.dir === "down" ? "−" : "+";
         move = "Translate " + dirWord(tf.dir) + " by `" + dStr + "` units.<br>Only `y` changes: `" + HO + linStr(P.y) + " " + symV + " " + dStr + HC + (isZero(R.y.k) ? " = " + HO + linStr(R.y) + HC : "") + "`.";
       }
-      how = "Translate `" + fromName + ptStr(P) + "` " + tf.dir + " by `" + dStr + "`:";
+      how = "Translate `" + fromName + ptStr(P) + "` " + dirWord(tf.dir) + " by `" + dStr + "` units:";
     } else if (tf.axis === "x") {
       wrongs.push({ ok: false, pt: pt(linNeg(P.x), P.y), trap: "wrongaxis" });
       wrongs.push({ ok: false, pt: pt(linNeg(P.x), linNeg(P.y)), trap: "wrongaxis" });
@@ -359,7 +359,7 @@
       wrongs.push({ ok: false, pt: pt(P.x, P.y), trap: "shiftdir" });
       hlFrom = fromName + ptHlStr(P, null, HO);
       hlTo = toName + ptHlStr(R, null, HO);
-      move = "Reflect in the `x`-axis.<br>Keep `x = " + linStr(P.x) + "`; flip `y` to `" + HO + linStr(R.y) + HC + "`.";
+      move = "Reflect in the `x`-axis.<br>Keep `x = " + linStr(P.x) + "`; change the sign of `y` to `" + HO + linStr(R.y) + HC + "`.";
       how = "Reflect `" + fromName + ptStr(P) + "` in the `x`-axis:";
     } else if (tf.axis === "y") {
       wrongs.push({ ok: false, pt: pt(P.x, linNeg(P.y)), trap: "wrongaxis" });
@@ -368,7 +368,7 @@
       wrongs.push({ ok: false, pt: pt(P.x, P.y), trap: "shiftdir" });
       hlFrom = fromName + ptHlStr(P, H1, null);
       hlTo = toName + ptHlStr(R, H1, null);
-      move = "Reflect in the `y`-axis.<br>Flip `x` to `" + H1 + linStr(R.x) + HC + "`; keep `y = " + linStr(P.y) + "`.";
+      move = "Reflect in the `y`-axis.<br>Change the sign of `x` to `" + H1 + linStr(R.x) + HC + "`; keep `y = " + linStr(P.y) + "`.";
       how = "Reflect `" + fromName + ptStr(P) + "` in the `y`-axis:";
     } else {
       // reflect in x = k
@@ -445,7 +445,7 @@
       hlTo: fml + " = " + ansS,
       hlOp: "=",
       how: "Find the slope of `" + n1 + n2 + "`:",
-      move: "Slope `= " + HO + "Δy" + HC + " ÷ " + H1 + "Δx" + HC + "`.<br>`" + name + " = " + fml + " = " + ansS + "`.",
+      move: "Slope `= (" + HO + "y₂ − y₁" + HC + ") ÷ (" + H1 + "x₂ − x₁" + HC + ")`.<br>`" + name + " = " + fml + " = " + ansS + "`.",
       s1show: "`" + n1 + ptStr(P1) + "` and `" + n2 + ptStr(P2) + "`.",
       s1prompt: "What is the slope of `" + n1 + n2 + "`?",
       opts: opts,
@@ -486,7 +486,7 @@
     var prodLine = "`" + m1Name + " × " + mName + " = " + fracShow(m1) + " × " + (m2.n < 0 ? "(" + fracShow(m2) + ")" : fracShow(m2)) +
       " = " + fracShow(prod) + (isPerp ? "" : " ≠ −1") + "`";
     var move = "Slope `" + mName + " = " + fml + " = " + fracShow(m2) + "`.<br>" +
-      prodLine + (askYn ? (isPerp ? " → Yes, `⊥`." : " → No, not `⊥`.") : ".");
+      prodLine + (askYn ? (isPerp ? " → Yes, perpendicular." : " → No, not perpendicular.") : ".");
     return {
       kind: "slope",
       from: mName,
@@ -784,7 +784,7 @@
     var it = {
       form: key,
       paper: FORMS[key].paper,
-      label: real ? FORMS[key].paper : "Twin of " + FORMS[key].paper,
+      label: real ? FORMS[key].paper : "Like DSE " + FORMS[key].paper,
       real: !!real,
       spec: clone(spec),
       family: FORMS[key].family,
@@ -825,7 +825,7 @@
         hlTo: "m_{PQ} = " + fracShow(mPQ) + ", m_{QR} = [[" + HO + linStr(qrNum) + HC + "/" + H1 + ns(dx) + HC + "]]",
         hlOp: ":",
         how: "Find slopes `m_{PQ}` and `m_{QR}`:",
-        move: "Slope `= " + HO + "Δy" + HC + " ÷ " + H1 + "Δx" + HC + "`.<br>`m_{PQ} = " + fracShow(mPQ) + "`, `m_{QR} = " + mQRstr + "`.",
+        move: "Slope `= (" + HO + "y₂ − y₁" + HC + ") ÷ (" + H1 + "x₂ − x₁" + HC + ")`.<br>`m_{PQ} = " + fracShow(mPQ) + "`, `m_{QR} = " + mQRstr + "`.",
         s1show: "`P" + ptStr(P) + "`, `Q" + ptStr(Qp) + "`, `R" + ptStr(R) + "`.",
         s1prompt: "What are the slopes of `PQ` and `QR`?",
         opts: optsS2,
@@ -872,7 +872,7 @@
         ] } }
       ];
       solEqs = [
-        { how: "(a) Translate `P" + ptStr(P) + "` down by `" + v + "`:" },
+        { how: "(a) Translate `P" + ptStr(P) + "` " + dirWord(spec.dir) + " by `" + v + "` units:" },
         ["R", "=", "(" + ns(P.x.c.n) + ", " + HO + linStr(R.y) + HC + ")"],
         { how: "(b) Slopes of `PQ` and `QR`:" },
         ["m_{PQ}", "=", "[[" + HO + diffPair(P.y.c.n, Qp.y.c.n) + HC + "/" + H1 + diffPair(P.x.c.n, Qp.x.c.n) + HC + "]] = " + fracShow(mPQ)],
@@ -884,7 +884,7 @@
       ];
       var qrTopX = linStr(R.y).replace(v, "X") + (Qp.y.c.n < 0 ? " − (" + ns(Qp.y.c.n) + ")" : " − " + ns(Qp.y.c.n));
       check = [
-        "Replace `" + v + "` with `X`. Type the two slopes multiplied:",
+        "Replace `" + v + "` with `X`.<br>Enter the product of the two slopes:",
         "`((" + diffPair(P.y.c.n, Qp.y.c.n) + ") ÷ (" + diffPair(P.x.c.n, Qp.x.c.n) + ")) × ((" + qrTopX + ") ÷ (" + diffPair(P.x.c.n, Qp.x.c.n) + "))`",
         "Press CALC and enter `X = " + ns(rVal) + "`. It gives `−1`, so `∠PQR = 90°`."
       ];
@@ -977,9 +977,9 @@
         ] } }
       ];
       solEqs = [
-        { how: "(a) Rotate `A" + ptStr(A) + "` `90°` CW about `O`:" },
+        { how: "(a) Rotate `A" + ptStr(A) + "` `90°` clockwise about `O`:" },
         ["B", "=", "(" + HO + ns(xB) + HC + ", " + H1 + ns(yB) + HC + ")"],
-        { how: "(b) Translate `B` up by `" + v25 + "`:" },
+        { how: "(b) Translate `B` " + dirWord(spec.dir) + " by `" + v25 + "` units:" },
         ["C", "=", "(" + ns(xB) + ", " + HO + linStr(C.y) + HC + ")"],
         { how: "`A`, `O`, `C` collinear → `m_{OC} = m_{OA}`:" },
         ["[[" + HO + linStr(ocNum) + HC + "/" + H1 + ns(xB) + HC + "]]", "=", "[[" + HO + ns(yA) + HC + "/" + H1 + ns(xA) + HC + "]] = " + fracShow(mOA)],
@@ -1027,7 +1027,7 @@
           { t: "num", id: "m", label: "Part (b): slope of " + n1i + n2i, prefix: "m_{" + n1i + n2i + "} =", fields: ["v"], ans: { q: mAns, wrongs: st3p.wrongs } }
         ];
         solEqs = [
-          { how: "(a) Rotate `" + n1 + ptStr(P1) + "` `90°` ACW about `O`:" },
+          { how: "(a) Rotate `" + n1 + ptStr(P1) + "` `90°` anticlockwise about `O`:" },
           [n1i, "=", "(" + HO + ns(P1i.x.c.n) + HC + ", " + H1 + ns(P1i.y.c.n) + HC + ")"],
           { how: "Reflect `" + n2 + ptStr(P2) + "` in the `x`-axis:" },
           [n2i, "=", "(" + ns(P2i.x.c.n) + ", " + HO + ns(P2i.y.c.n) + HC + ")"],
@@ -1036,7 +1036,7 @@
           ["", "=", fracShow(mAns) + (dAns ? " = " + dAns : "")]
         ];
         check = [
-          "Type `(" + diffPair(P1i.y.c.n, P2i.y.c.n) + ") ÷ (" + diffPair(P1i.x.c.n, P2i.x.c.n) + ")` and press `=`.",
+          "Type `(" + diffPair(P1i.y.c.n, P2i.y.c.n) + ") ÷ (" + diffPair(P1i.x.c.n, P2i.x.c.n) + ")` and press `EXE` (or `=`).",
           "It gives `" + (dAns || fracShow(mAns)) + "`" + (dAns ? ", the same as `" + fracShow(mAns) + "`." : ".")
         ];
         var rb22 = rotSvgBits(P1.x.c.n, P1.y.c.n, P1i.x.c.n, P1i.y.c.n, spec.tf1, 1);
@@ -1092,20 +1092,20 @@
           ["m_{" + n1i + n2i + "}", "=", st4_ab.fml + " = " + fracShow(m2)],
           { how: "Multiply the slopes:" },
           ["m_{" + n1 + n2 + "} × m_{" + n1i + n2i + "}", "=", fracShow(prod) + (isPerp ? "" : " ≠ −1")],
-          { how: isPerp ? "Thus `" + n1 + n2 + " ⊥ " + n1i + n2i + "`." : "Thus `" + n1 + n2 + "` is not `⊥` to `" + n1i + n2i + "`." }
+          { how: isPerp ? "Thus `" + n1 + n2 + "` is perpendicular to `" + n1i + n2i + "`." : "Thus `" + n1 + n2 + "` is not perpendicular to `" + n1i + n2i + "`." }
         ];
         check = [
-          "Type the two slopes multiplied:",
+          "Enter the product of the two slopes:",
           "`((" + diffPair(P1.y.c.n, P2.y.c.n) + ") ÷ (" + diffPair(P1.x.c.n, P2.x.c.n) + ")) × ((" + diffPair(P1i.y.c.n, P2i.y.c.n) + ") ÷ (" + diffPair(P1i.x.c.n, P2i.x.c.n) + "))`",
-          "Press `=`. It gives `" + fracShow(prod) + "`" + (isPerp
-            ? ", so `" + n1 + n2 + " ⊥ " + n1i + n2i + "`."
-            : ", not `−1`, so `" + n1 + n2 + "` is not `⊥` to `" + n1i + n2i + "`.")
+          "Press `EXE` (or `=`).<br>It gives `" + fracShow(prod) + "`" + (isPerp
+            ? ", so `" + n1 + n2 + "` is perpendicular to `" + n1i + n2i + "`."
+            : " ≠ `−1`, so `" + n1 + n2 + "` is not perpendicular to `" + n1i + n2i + "`.")
         ];
         if (isPerp && (spec.kind === "2017" || spec.kind === "Mock")) {
           var sameNote = spec.kind === "2017"
-            ? "`" + n2 + ptStr(P2) + "` lies on `y = −x`, so reflecting in the `x`-axis equals `90°` ACW rotation."
-            : "`" + n2 + ptStr(P2) + "` lies on `y = x`, so reflecting in the `y`-axis equals `90°` ACW rotation.";
-          faster = [sameNote, "Both points rotated `90°` ACW about `O`, so `" + n1 + n2 + " ⊥ " + n1i + n2i + "`."];
+            ? "`" + n2 + ptStr(P2) + "` lies on `y = −x`. This reflection is a `90°` anticlockwise rotation."
+            : "`" + n2 + ptStr(P2) + "` lies on `y = x`. This reflection is a `90°` anticlockwise rotation.";
+          faster = [sameNote, "Both points rotated `90°` anticlockwise about `O`. So `" + n1 + n2 + "` is perpendicular to `" + n1i + n2i + "`."];
         }
         var rbP = rotSvgBits(P1.x.c.n, P1.y.c.n, P1i.x.c.n, P1i.y.c.n, spec.tf1, 1);
         var extraLeg = spec.tf2.type === "reflect"
@@ -1138,7 +1138,7 @@
     it.steps = steps;
     it.rows = rows;
     it.sig = key + "|" + (spec.dir || "") + "|" + (spec.ask || "");
-    it.start = "Sketch the point and its legs on `O`.<br>Blue is `x` (horizontal); amber is `y` (vertical).<br>Swap `|x|, |y|` on `90°`/`270°` turns; use `m₁ = m₂` or `m₁ × m₂ = −1`.";
+    it.start = "Sketch the point from `O`.<br>Blue is `x` (horizontal); orange / yellow is `y` (vertical).<br>Swap the `x` and `y` numbers on `90°`/`270°` turns.<br>Use `m₁ = m₂` or `m₁ × m₂ = −1`.";
     it.solution = [{ svg: coordSvg(staticCfg, "Coordinate sketch for " + it.paper), eqs: solEqs }];
     it.check = check;
     it.faster = faster;
@@ -1326,7 +1326,7 @@
     var s = it.steps;
     if (it.form === "2022") {
       return [
-        { on: 0, rows: [], cap: "Sketch `S(" + H1 + "12" + HC + ", " + HO + "−5" + HC + ")` and `T(−3, −7)` with legs from `O`." },
+        { on: 0, rows: [], cap: "Sketch `S(" + H1 + "12" + HC + ", " + HO + "−5" + HC + ")` and `T(−3, −7)` from `O`." },
         { on: 1, rows: [["S(" + H1 + "12" + HC + ", " + HO + "−5" + HC + ")", "→", "S'(" + HO + "5" + HC + ", " + H1 + "12" + HC + ")"]], cap: s[0].move },
         { on: 2, rows: [["S(" + H1 + "12" + HC + ", " + HO + "−5" + HC + ")", "→", "S'(" + HO + "5" + HC + ", " + H1 + "12" + HC + ")"], ["T(−3, " + HO + "−7" + HC + ")", "→", "T'(−3, " + HO + "7" + HC + ")"]], cap: s[1].move },
         { on: 3, rows: [["S'", "=", "(5, 12), T' = (−3, 7)"], ["m_{S'T'}", "=", s[2].hlTo]], cap: s[2].move },
@@ -1335,7 +1335,7 @@
     }
     if (it.form === "2025") {
       return [
-        { on: 0, rows: [], cap: "Plot `A(" + H1 + "4" + HC + ", " + HO + "−2" + HC + ")` with its horizontal and vertical legs from `O`." },
+        { on: 0, rows: [], cap: "Plot `A(" + H1 + "4" + HC + ", " + HO + "−2" + HC + ")` from `O` (blue `x`, orange `y`)." },
         { on: 1, rows: [["A(" + H1 + "4" + HC + ", " + HO + "−2" + HC + ")", "→", "B(" + HO + "−2" + HC + ", " + H1 + "−4" + HC + ")"]], cap: s[0].move },
         { on: 2, rows: [["A(" + H1 + "4" + HC + ", " + HO + "−2" + HC + ")", "→", "B(" + HO + "−2" + HC + ", " + H1 + "−4" + HC + ")"], ["B(−2, " + HO + "−4" + HC + ")", "→", "C(−2, " + HO + "−4 + t" + HC + ")"]], cap: s[1].move },
         { on: 3, rows: [["m_{OC}", "=", "[[" + HO + "−4 + t" + HC + "/" + H1 + "−2" + HC + "]]"], ["m_{OA}", "=", "[[" + HO + "−2" + HC + "/" + H1 + "4" + HC + "]] = −[[1/2]]"]], cap: s[3].move },
@@ -1346,12 +1346,12 @@
     function soFarRow(st) { var i = st.soFar.indexOf(" = "); return [st.soFar.slice(0, i), "=", st.soFar.slice(i + 3)]; }
     var both = [[s[0].hlFrom, "→", s[0].hlTo], [s[1].hlFrom, "→", s[1].hlTo]], imgs = [soFarRow(s[0]), soFarRow(s[1])], nmL = it.spec.names;
     return [
-      { on: 0, rows: [], cap: "Sketch `" + s[0].from + "` and `" + s[1].from + "` with their legs from `O`." },
+      { on: 0, rows: [], cap: "Sketch `" + s[0].from + "` and `" + s[1].from + "` from `O`." },
       { on: 1, rows: both.slice(0, 1), cap: s[0].move },
       { on: 2, rows: both, cap: s[1].move },
       { on: 3, rows: imgs.concat([[s[2].hlFrom, "=", s[2].hlTo]]), cap: s[2].move },
       { on: 3, rows: imgs.concat(s[2].soFarRows, [[s[3].hlFrom, "=", s[3].hlTo]]), cap: s[3].move },
-      { on: 3, rows: imgs.concat(s[2].soFarRows, s[3].soFarRows), cap: "So `" + s[0].soFar + "`, `" + s[1].soFar + "` and " + (s[3].isPerp ? "`" + nmL[0] + nmL[1] + " ⊥ " + nmL[2] + nmL[3] + "`" : "`" + nmL[0] + nmL[1] + "` is not `⊥` to `" + nmL[2] + nmL[3] + "`") + ".<br>Type: perpendicular / slope." }
+      { on: 3, rows: imgs.concat(s[2].soFarRows, s[3].soFarRows), cap: "So `" + s[0].soFar + "`, `" + s[1].soFar + "` and " + (s[3].isPerp ? "`" + nmL[0] + nmL[1] + "` is perpendicular to `" + nmL[2] + nmL[3] + "`" : "`" + nmL[0] + nmL[1] + "` is not perpendicular to `" + nmL[2] + nmL[3] + "`") + ".<br>Type: perpendicular / slope." }
     ];
   }
 

@@ -203,7 +203,8 @@ details.demo .body p.wlab { font-size: .8rem; letter-spacing: .06em; text-transf
 .tray .tray-h { display: block; color: var(--muted); font-size: .88rem; }
 .tray .krow { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .4rem; }
 .tray .tl { font-family: KaTeX_Main, "Times New Roman", serif; font-size: 1.2rem; min-width: 2.75rem; min-height: 2.6rem; padding: 0 .4rem; color: var(--blue); background: var(--card); border: 1px solid var(--blue); cursor: pointer; line-height: 1; }
-.tray .tl.var, .tray .tl.sq i { font-family: KaTeX_Math, "Times New Roman", serif; font-style: italic; }
+.tray .tl.var { font-family: KaTeX_Math, "Times New Roman", serif; font-style: italic; }
+.tray .tl.sq { font-size: 1.45rem; }
 .tray .tl.wd { font-family: var(--text); font-size: 1rem; padding: 0 .8rem; }
 .tray .tl.nx { background: var(--blue); color: var(--on-blue); }
 @media (hover: hover) { .tray .tl:hover { background: var(--blue); color: var(--on-blue); } .tray .tl.nx:hover { filter: brightness(1.12); } }
@@ -282,7 +283,7 @@ td.act .btn { font-size: .88rem; padding: .1rem .7rem; white-space: nowrap; }
       <details class="card topic" open data-topic="hcf">
         <summary><h3>Common factor first</h3><span class="fold" aria-hidden="true"><span class="fh">Hide</span><span class="fs">Show</span></span></summary>
         <div class="tbody">
-        <p>Take out the biggest common number.<br>Take out every letter in all the terms.<br>Then count the terms in the bracket.</p>
+        <p>Take out the HCF of the numbers.<br>Take out common letters (lowest power).<br>Then count the terms in the bracket.</p>
         <details class="more demo">
           <summary>Worked example (DSE 2026 Q4(a))</summary>
           <div class="body" data-wx="2026" data-only="0"></div>
@@ -312,8 +313,8 @@ td.act .btn { font-size: .88rem; padding: .1rem .7rem; white-space: nowrap; }
       <details class="card topic" open data-topic="group">
         <summary><h3>The last part</h3><span class="fold" aria-hidden="true"><span class="fh">Hide</span><span class="fs">Show</span></span></summary>
         <div class="tbody">
-        <p>It has 4 terms or more, so group them.<br>Find the terms of a part before.<br>Write them as that part's answer.<br>Take out a common factor from the rest.<br>Then take out the common bracket.<br>Check every bracket again.</p>
-        <p class="note">With every sign the other way, use a minus.<br>No common bracket: look for `A^2 − B^2`.</p>
+        <p>It has 4 terms or more, so group them.<br>Find the terms from an earlier part.<br>Write them as that part's answer.<br>Take out a common factor from the rest.<br>Then take out the common bracket.<br>Check every bracket again.</p>
+        <p class="note">If all signs are opposite, use a minus.<br>No common bracket: look for `A^2 − B^2`.</p>
         <details class="more demo">
           <summary>Worked example (DSE 2018 Q5)</summary>
           <div class="body" data-wx="2018"></div>
@@ -363,13 +364,13 @@ td.act .btn { font-size: .88rem; padding: .1rem .7rem; white-space: nowrap; }
     </nav>
 
     <div class="filters" id="filters">
-      <div class="seg" role="group" aria-label="Line" data-for="one">
-        <span class="lab">Line</span>
+      <div class="seg" role="group" aria-label="Form" data-for="one">
+        <span class="lab">Form</span>
         <button type="button" data-sk="all" aria-pressed="true">All</button>
         <button type="button" data-sk="two" aria-pressed="false">Two terms</button>
         <button type="button" data-sk="three" aria-pressed="false">Three terms</button>
         <button type="button" data-sk="long" aria-pressed="false">Last part</button>
-        <button type="button" data-sk="half" aria-pressed="false">Half-done</button>
+        <button type="button" data-sk="half" aria-pressed="false">Partly factorized</button>
       </div>
       <div class="seg" role="group" aria-label="Questions from" data-for="q">
         <span class="lab">Questions</span>

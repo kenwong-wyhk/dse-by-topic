@@ -375,14 +375,14 @@ p.rightline { margin: .3rem 0 0 .9rem; font-size: 1.05rem; }
       <details class="card topic" open data-topic="facts">
         <summary><h3>Key facts</h3><span class="fold" aria-hidden="true"><span class="fh">Hide</span><span class="fs">Show</span></span></summary>
         <div class="tbody">
-        <p class="lead"><strong>First write a frequency table, with the total.</strong><br>A pie chart: the angles are the frequencies.</p>
+        <p class="lead"><strong>First write a frequency table, with the total.</strong><br>Pie chart: use angles as frequencies<br>(total = 360°).</p>
         <div class="facts">
           <span class="fk">Mean</span><span>sum of (value × frequency) ÷ total</span>
-          <span class="fk">Median</span><span>the middle datum, the `{N + 1|2}` th<br>`N` even: the mean of the two middle data</span>
+          <span class="fk">Median</span><span>the middle datum (`{N + 1|2}`th)<br>`N` even: mean of the two middle data</span>
           <span class="fk">Mode</span><span>the value with the greatest frequency</span>
           <span class="fk">Range</span><span>largest − smallest</span>
-          <span class="fk">IQR</span><span>Q₃ − Q₁ (the medians of the two halves)</span>
-          <span class="fk">SD</span><span>calculator, SD mode: read σx</span>
+          <span class="fk">IQR</span><span>`Q₃ − Q₁`<br>(medians of the upper and lower halves)</span>
+          <span class="fk">SD</span><span>calculator, SD mode: read xσn (or σx)</span>
           <span class="fk">Probability</span><span>number of favourable outcomes ÷<br>number of all possible outcomes</span>
         </div>
         </div>
@@ -393,8 +393,8 @@ p.rightline { margin: .3rem 0 0 .9rem; font-size: 1.05rem; }
         <p><strong>Write the given fact with the unknown in it.</strong><br>Use the key facts, then solve.</p>
         <div class="facts">
           <span class="fk">Probability</span><span>the total has the unknown in it</span>
-          <span class="fk">Cumulative</span><span>the one before + this frequency<br>the last one is the total</span>
-          <span class="fk">Median</span><span>number below it &lt; number of all the rest<br>number above it &lt; number of all the rest</span>
+          <span class="fk">Cumulative</span><span>previous cumulative frequency<br>+ this frequency;<br>last cumulative frequency = total</span>
+          <span class="fk">Median</span><span>count below &lt; count of all the rest<br>count above &lt; count of all the rest</span>
         </div>
         </div>
       </details>
@@ -436,9 +436,9 @@ p.rightline { margin: .3rem 0 0 .9rem; font-size: 1.05rem; }
         </div>
         <div class="seg" role="group" aria-label="Question">
           <span class="lab">Question</span>
-          <button type="button" data-ex="2019" aria-pressed="true">pie chart</button>
-          <button type="button" data-ex="2024" aria-pressed="false">probability given</button>
-          <button type="button" data-ex="2016" aria-pressed="false">cumulative</button>
+          <button type="button" data-ex="2019" aria-pressed="true">Pie chart</button>
+          <button type="button" data-ex="2024" aria-pressed="false">Probability given</button>
+          <button type="button" data-ex="2016" aria-pressed="false">Cumulative table</button>
         </div>
         <button type="button" class="btn s2e-hide" data-s2e="hide">I understand now</button>
       </div>
@@ -462,11 +462,11 @@ p.rightline { margin: .3rem 0 0 .9rem; font-size: 1.05rem; }
       <div class="seg" role="group" aria-label="Step" data-for="one">
         <span class="lab">Step</span>
         <button type="button" data-sk="all" aria-pressed="true">All</button>
-        <button type="button" data-sk="read" aria-pressed="false">Read</button>
+        <button type="button" data-sk="read" aria-pressed="false">Read display</button>
         <button type="button" data-sk="mean" aria-pressed="false">Mean</button>
         <button type="button" data-sk="median" aria-pressed="false">Median</button>
         <button type="button" data-sk="mode" aria-pressed="false">Mode</button>
-        <button type="button" data-sk="spread" aria-pressed="false">Spread</button>
+        <button type="button" data-sk="spread" aria-pressed="false">Range, IQR &amp; SD</button>
         <button type="button" data-sk="unknown" aria-pressed="false">Unknown</button>
         <button type="button" data-sk="cum" aria-pressed="false">Cumulative</button>
         <button type="button" data-sk="prob" aria-pressed="false">Probability</button>
@@ -478,13 +478,13 @@ p.rightline { margin: .3rem 0 0 .9rem; font-size: 1.05rem; }
         <button type="button" data-src="real" aria-pressed="false">Real DSE</button>
         <button type="button" data-src="both" aria-pressed="true">Both</button>
       </div>
-      <div class="seg" role="group" aria-label="Family" data-for="q">
-        <span class="lab">Family</span>
+      <div class="seg" role="group" aria-label="Type" data-for="q">
+        <span class="lab">Type</span>
         <button type="button" data-fam="all" aria-pressed="true">All</button>
         <button type="button" data-fam="full" aria-pressed="false">All given</button>
         <button type="button" data-fam="pgiven" aria-pressed="false">Probability given</button>
         <button type="button" data-fam="cum" aria-pressed="false">Cumulative</button>
-        <button type="button" data-fam="mgiven" aria-pressed="false">Measure given</button>
+        <button type="button" data-fam="mgiven" aria-pressed="false">Range / IQR / median</button>
       </div>
     </div>
 

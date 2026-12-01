@@ -24,7 +24,7 @@ const URL = 'file://' + require('path').resolve(__dirname, '../../site/index.htm
   ok('/ moves to the bottom', (await p.$$eval('.fillrow >> nth=3 >> .box', bs => bs.map(x => x.textContent.replace(/\s/g, '')))).join('|') === 'k²+15|5−k');
   await p.keyboard.press('Backspace'); await p.keyboard.type('k');
   await p.keyboard.press('Enter');
-  ok('the last Enter checks: all right', /All right/.test(await p.textContent('#fillmsg')));
+  ok('the last Enter checks: all correct', /All correct/.test(await p.textContent('#fillmsg')));
   console.log(log.join('\n')); console.log('errors', errs);
   await b.close();
   process.exit(log.some(l => l.startsWith('FAIL')) || errs.length ? 1 : 0);

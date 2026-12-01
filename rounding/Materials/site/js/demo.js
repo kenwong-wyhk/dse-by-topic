@@ -80,7 +80,7 @@
     function one(band) {
       return lineSvg({ min: M - 1.5 * u, max: M + 1.5 * u, ticks: [M - u, M - e, M, M + e, M + u], bold: band ? [M - e, M + e] : [M], mark: M,
         bands: band ? [{ lo: M - e, hi: M + e, loIn: true, cls: "b1", label: "rounds to " + M + " " + U }] : [],
-        aria: band ? "From " + (M - e) + " " + U + " up to " + (M + e) + " " + U : M + " " + U });
+        aria: band ? "From " + (M - e) + " " + U + " to just under " + (M + e) + " " + U : M + " " + U });
     }
     var lo = Math.min(T - v, tl - v), hi = Math.max(tl + v, lim + v);
     function r3(t) { return Math.round(t * 1000) / 1000; }
@@ -90,16 +90,16 @@
       var bands = [{ lo: tl, hi: hi, loIn: true, arrow: true, cls: "b1", label: "possible totals", labelX: Math.min(tl + v, hi - v / 2), dim: dimTotal }];
       if (claim) bands.push({ lo: T - v / 2, hi: lim, loIn: true, cls: "b2", label: "rounds to " + item.T + " " + B });
       var ticks = claim ? [r3(T - v / 2), T, lim, tl] : grid.concat(grid.indexOf(tl) < 0 ? [tl] : []);
-      return lineSvg({ min: lo, max: hi, rows: 2, ticks: ticks, bold: claim ? [lim, tl] : [tl], bands: bands, aria: "possible totals from " + tl + " " + B + (claim ? "; the claim from " + r3(T - v / 2) + " up to " + lim + " " + B : "") });
+      return lineSvg({ min: lo, max: hi, rows: 2, ticks: ticks, bold: claim ? [lim, tl] : [tl], bands: bands, aria: "possible totals from " + tl + " " + B + (claim ? "; the claim from " + r3(T - v / 2) + " to just under " + lim + " " + B : "") });
     }
     var A = item.f.a ? "(a) " : "", Bp = item.f.a ? "(b) " : "";
     return [
       { hl: ["m"], part: 0, show: one(false), cap: [A + "The " + item.f.qty + " is measured as `" + M + "` " + U + " to the nearest `" + u + "` " + U + "."] },
-      { hl: ["m"], part: 0, show: one(true), cap: ["Every value from `" + (M - e) + "` " + U + " up to `" + (M + e) + "` " + U + " rounds to `" + M + "` " + U + ".", "The maximum absolute error is half of `" + u + "` " + U + ": `" + e + "` " + U + "."] },
+      { hl: ["m"], part: 0, show: one(true), cap: ["Values from `" + (M - e) + "` " + U + " to just under `" + (M + e) + "` " + U + " round to `" + M + "` " + U + ".", "Max. abs. error = half of `" + u + "` " + U + ": `" + e + "` " + U + "."] },
       { hl: ["m", "a"], part: 0, show: one(true), cap: ["The least possible " + item.f.qty + " is `" + M + " − " + e + " = " + item.vals.least + "` " + U + "."], done: 0 },
       { hl: ["n"], part: 1, show: two(false), cap: [Bp + "Every item can be at its least: `" + item.N + " × " + item.vals.least + "` " + U + ".", "The least possible total is `" + item.vals.totB + "` " + B + "."] },
-      { hl: ["t"], part: 1, show: two(true, true), cap: ["The claim covers `" + r3(T - v / 2) + "` " + B + " up to `" + item.vals.lim + "` " + B + ".", "Its upper limit is `" + item.vals.lim + "` " + B + "."] },
-      { hl: ["k"], part: 1, show: two(true), cap: ["`" + item.vals.totB + "` " + B + " `" + (item.yes ? "<" : ">") + "` `" + item.vals.lim + "` " + B + ": the ranges " + (item.yes ? "meet." : "do not meet."), "So " + (item.yes ? C.ASK[item.f.ask].yes : C.ASK[item.f.ask].no) + "."], done: 1 }
+      { hl: ["t"], part: 1, show: two(true, true), cap: ["The claim covers `" + r3(T - v / 2) + "` " + B + " to just under `" + item.vals.lim + "` " + B + ".", "Its upper limit is `" + item.vals.lim + "` " + B + "."] },
+      { hl: ["k"], part: 1, show: two(true), cap: ["`" + item.vals.totB + "` " + B + " `" + (item.yes ? "<" : ">") + "` `" + item.vals.lim + "` " + B + ": the ranges " + (item.yes ? "overlap." : "do not overlap."), "So " + (item.yes ? C.ASK[item.f.ask].yes : C.ASK[item.f.ask].no) + "."], done: 1 }
     ];
   }
 
