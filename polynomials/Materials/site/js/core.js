@@ -373,7 +373,7 @@
 
   function finish(key, real, nm, Q, stem, extra) {
     var f = FORMS[key];
-    var it = { form: key, paper: f.paper, label: real ? f.paper : "Twin of " + f.paper, real: !!real, family: f.fam, nums: nm,
+    var it = { form: key, paper: f.paper, label: real ? f.paper : "Like DSE " + f.paper, real: !!real, family: f.fam, nums: nm,
       stem: stem, steps: Q.steps, solution: Q.sol, rows: Q.rows, answers: Q.answers, check: Q.check, faster: Q.faster, start: START[f.fam] };
     for (var k in extra || {}) it[k] = extra[k];
     it.stem = it.stem.split("`").map(function (x, i) { return i % 2 ? mh(x) : x; }).join("");   // the stem is HTML with maths between backticks
