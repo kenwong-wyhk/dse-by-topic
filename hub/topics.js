@@ -37,7 +37,8 @@ window.HUB = {
     { sec: "p1a2", name: "Statistics", dir: "statistics-a2", key: "stat2-trainer-v1", prefix: "stat2-",
       way: "Count N, then write conditions as equations" },
     { sec: "p1a2", name: "Lines, circles and locus" },
-    { sec: "p1a2", name: "Polynomials" },
+    { sec: "p1a2", name: "Polynomials", dir: "polynomials", key: "poly-trainer-v1", prefix: "poly-",
+      way: "f(a) is the remainder; then factorize and Δ" },
     { sec: "p1a2", name: "Mensuration" },
     { sec: "p1b", name: "Probability" }
   ]
