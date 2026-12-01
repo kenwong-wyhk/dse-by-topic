@@ -2,7 +2,7 @@
    their twins, the steps of the universal start and their wrong moves. Paper 1 only.
    Two families, named by what part (a) gives:
      lin    divided by a linear expression x − a (a remainder, a factor, "divisible by"): put x = a, f(a) = R;
-     quad   an identity, or divided by a quadratic: write dividend ≡ divisor × quotient + remainder, then put x = a
+     quad   an identity, or divided by a quadratic: write dividend = divisor × quotient + remainder, then put x = a
             for a known root, or compare the coefficients.
    Every question then asks about the roots: factorize with the factor you know, then Δ of the quadratic factor.
    Every number is an exact fraction; every polynomial has integer coefficients.
@@ -30,7 +30,7 @@
       if (/[A-Za-z]/.test(c)) {
         var w = s.slice(i).match(/^[A-Za-z]+/)[0];
         if (w.length > 1 && !/^[a-z]x$/.test(w)) { out += "<span class=\"t\">" + esc(w) + "</span>"; i += w.length - 1; continue; }   // a word inside maths
-        if (FN.indexOf(c) >= 0 && s[i + 1] === "(" && /^\((x|m|[−\d{(])/.test(s.slice(i + 1)) && (i === 0 || !/[A-Za-z0-9)]/.test(s[i - 1]))) out += "<span class=\"fn0\">" + c + "</span>";
+        if (FN.indexOf(c) >= 0 && s[i + 1] === "(" && (i === 0 || !/[A-Za-z0-9)]/.test(s[i - 1]))) out += "<span class=\"fn0\">" + c + "</span>";
         else out += "<i>" + c + "</i>";
       } else out += esc(c);
     }
@@ -146,7 +146,7 @@
     var deg = c.length - 1, out = "", rb = br(r);
     c.forEach(function (a, i) {
       var d = deg - i, pw = d === 0 ? "" : rb + (d > 1 ? "^" + d : "");
-      if (typeof a === "string") { out += (out ? " + " : "") + a + pw; return; }
+      if (typeof a === "string") { out += (out ? " + " : "") + a + (pw ? "\u2062" : "") + pw; return; }   // a constant times a bracket: invisible times keeps h(−2) from reading as a function
       if (!a) return;
       var abs = Math.abs(a), body = d === 0 ? String(abs) : (abs === 1 ? "" : abs) + pw;
       out += out ? (a < 0 ? " − " : " + ") + body : (a < 0 ? "−" : "") + body;
@@ -195,8 +195,8 @@
     inbracket: { name: "Putting the divisor inside the bracket", tip: "x − 3 is a factor means f(3) = 0, not f(x − 3) = 0." },
     movesign:  { name: "Moving a term without changing its sign", tip: "A term changes its sign when it moves to the other side of the equation." },
     power:     { name: "Losing the sign of a power", tip: "(−2)² = 4 and (−2)³ = −8. An even power of a negative number is positive." },
-    swapqr:    { name: "Swapping the quotient and the remainder", tip: "Dividend ≡ divisor × quotient + remainder. The quotient multiplies the divisor." },
-    norem:     { name: "Leaving out the remainder", tip: "Dividend ≡ divisor × quotient + remainder. Keep the remainder when you compare or substitute." },
+    swapqr:    { name: "Swapping the quotient and the remainder", tip: "Dividend = divisor × quotient + remainder. The quotient multiplies the divisor." },
+    norem:     { name: "Leaving out the remainder", tip: "Dividend = divisor × quotient + remainder. Keep the remainder when you compare or substitute." },
     multrem:   { name: "Multiplying by the remainder", tip: "The remainder is added at the end, not multiplied." },
     degree:    { name: "The wrong degree", tip: "Degree of the quotient = degree of the dividend − degree of the divisor." },
     add:       { name: "Adding instead of multiplying", tip: "Two brackets side by side are multiplied." },
@@ -212,7 +212,7 @@
     four:      { name: "Forgetting the 4 in Δ", tip: "Δ = b² − 4ac." },
     discb:     { name: "Not squaring b", tip: "Δ = b² − 4ac. Square b first." },
     decide:    { name: "Right working, wrong conclusion", tip: "Read the claim again. Then answer from what you found." },
-    realrat:   { name: "Taking real roots as rational", tip: "Δ > 0 gives two real roots. They are rational only when Δ is a perfect square." },
+    realrat:   { name: "Taking real roots as rational", tip: "Δ > 0 gives two distinct real roots. They are rational only when Δ is a perfect square." },
     ratint:    { name: "Taking rational roots as integers", tip: "A perfect square Δ gives rational roots, such as 1/2. Integers need the roots themselves." },
     squareonly:{ name: "Calling no real roots irrational", tip: "Δ < 0 gives no real roots. Δ > 0 and not a perfect square gives two irrational roots." },
     onlyone:   { name: "Checking one root only", tip: "“All the roots” means every factor. Check the quadratic factor too." },
@@ -237,12 +237,12 @@
 
   var KINDS = { lin: "Divided by a linear divisor", quad: "An identity, or divided by a quadratic" };
   var KIND_ORDER = ["lin", "quad"];
-  var STEP_KINDS = { rem: "Remainder and factor", ident: "Write the identity", coef: "Compare or substitute", solve: "Solve for the constants", factor: "Factorize", disc: "The discriminant", claim: "Roots: agree?" };
+  var STEP_KINDS = { rem: "Remainder and factor", ident: "Division algorithm", coef: "Compare or substitute", solve: "Solve for the constants", factor: "Factorize", disc: "The discriminant", claim: "Roots: agree?" };
   var STEP_ORDER = ["rem", "ident", "coef", "solve", "factor", "disc", "claim"];
   var ROOTS = "Roots: factorize, then use `Δ` of the quadratic.";
   var START = {
     lin: ["Divided by `x − a`: the remainder is `f(a)`.", "A factor, or divisible: `f(a) = 0`.", "Write one equation per sentence, then solve.", ROOTS],
-    quad: ["Write `f(x) ≡` divisor × quotient + remainder.", "A known root `a`: put `x = a` into it.", "Otherwise compare the coefficients.", ROOTS]
+    quad: ["Division algorithm: `f(x) =` divisor × quotient + remainder.", "A known root `a`: put `x = a` into it.", "Otherwise compare the coefficients.", ROOTS]
   };
 
   /* ---------- Words ---------- */
@@ -367,8 +367,8 @@
   }
   // the identity step for "divided by D(x): quotient and remainder" (or a factor with an unknown quotient)
   function identStep(Q, o) {
-    choose(Q, { kind: "ident", part: o.part, hl: o.hl || [], prompt: o.prompt || "Which identity do you write first?", right: bt(o.right), cands: o.cands.map(function (c) { return { t: bt(c.t), trap: c.trap }; }),
-      move: (o.why || "Dividend ≡ divisor × quotient + remainder.") + "<br>" + bt(o.right), so: "Identity", soR: bt(o.right) });
+    choose(Q, { kind: "ident", part: o.part, hl: o.hl || [], prompt: o.prompt || "Which do you write first?", right: bt(o.right), cands: o.cands.map(function (c) { return { t: bt(c.t), trap: c.trap }; }),
+      move: (o.why || "Dividend = divisor × quotient + remainder.") + "<br>" + bt(o.right), so: "Identity", soR: bt(o.right) });
   }
 
   function finish(key, real, nm, Q, stem, extra) {
@@ -466,7 +466,7 @@
       "<text x=\"16\" y=\"146\">O</text><text x=\"208\" y=\"145\" class=\"vi\">x</text><text x=\"36\" y=\"16\" class=\"vi\">y</text><text x=\"95\" y=\"158\" class=\"cap\">Figure 4</text></svg>";
   }
 
-  // 2013 Q12: f(x) ≡ (x − r)(ax² + bx + c): compare the coefficients; are all the roots real?
+  // 2013 Q12: f(x) = (x − r)(ax² + bx + c): compare the coefficients; are all the roots real?
   function b2013(nm, real) {
     var Q = Ctx(["(a) ", "(b) "]), r = nm.r, qd = nm.qd, f = pmul([1, -r], qd), mixed = [f[0], f[1], "k", f[3]];
     var stem = ql("Let `f(x) = " + P(mixed) + "`, where `k` is a constant. It is given that " + hp("g1", "`f(x) ≡ (" + lin(1, r) + ")(ax^2 + bx + c)`") + ", where `a`, `b` and `c` are constants.") +
@@ -529,7 +529,7 @@
     var nonInt = all.filter(function (x) { return !isInt(x); })[0];
     choose(Q, { kind: "claim", part: 1, prompt: "Do you agree that all the roots are rational?", right: "The roots " + roots3(all) + " are rational. Agree.",
       cands: [{ t: "The roots " + roots3(all) + " are rational. Disagree.", trap: "decide" }, nonInt ? { t: "`" + fm(nonInt) + "` is not an integer. Disagree.", trap: "ratint" } : null,
-        { t: "`Δ = " + sn(d.D) + " > 0`: two real roots, not rational. Disagree.", trap: "realrat" }],
+        { t: "`Δ = " + sn(d.D) + " > 0`: two distinct real roots, not rational. Disagree.", trap: "realrat" }],
       move: "`Δ = " + d.D + " = " + Math.round(Math.sqrt(d.D)) + "^2`, a perfect square.<br>The roots are " + roots3(all) + ": all rational." });
     verdictRow(Q, 1, "Do you agree?", "Agree", "Disagree", "yes");
     eqs(Q, [["f(x)", "=", "0"], [P(f), "=", "0"], ["(" + lin(1, t) + ")(" + P(qd) + ")", "=", "0"]]);
@@ -570,7 +570,7 @@
     return finish("2015", real, nm, Q, stem);
   }
 
-  // 2016 Q14: equal remainders by x + 2 and x − 2; p(x) ≡ (lx² + Bx + C)(2x² + mx + n); how many real roots?
+  // 2016 Q14: equal remainders by x + 2 and x − 2; p(x) = (lx² + Bx + C)(2x² + mx + n); how many real roots?
   function b2016(nm, real) {
     var Q = Ctx(["(a) ", "(b) "]), l = nm.l, B = nm.B, C = nm.C, mm = nm.m, n = nm.n, q1 = [l, B, C], q2 = [2, mm, n], p = pmul(q1, q2);
     var A4 = p[0], A3 = p[1], b = p[3];
@@ -611,10 +611,10 @@
     var cnt = (D1 > 0 ? 2 : D1 === 0 ? 1 : 0) + (D2 > 0 ? 2 : D2 === 0 ? 1 : 0);
     choose(Q, { kind: "claim", part: 1, prompt: "How many real roots does `p(x) = 0` have?", right: cnt + ": `" + sn(D1) + " < 0` gives none, `" + D2 + " > 0` gives two.",
       cands: [{ t: "4: a polynomial of degree `4` has `4` roots.", trap: "degroots" }, { t: "0: one `Δ` is negative, so none.", trap: "onlyone" }, { t: "4: each factor gives two roots.", trap: "degroots" }],
-      move: "`" + P(q1) + " = 0`: `Δ < 0`, no real roots.<br>`" + P(q2) + " = 0`: `Δ > 0`, two real roots." });
+      move: "`" + P(q1) + " = 0`: `Δ < 0`, no real roots.<br>`" + P(q2) + " = 0`: `Δ > 0`, two distinct real roots." });
     numRow(Q, 1, "Number of real roots", cnt, [{ v: F(4), trap: "degroots" }, { v: F(0), trap: "onlyone" }]);
     eqs(Q, [["p(x)", "=", "(" + P(q1) + ")(" + P(q2) + ")"]]);
-    para(Q, ["For `" + P(q1) + " = 0`: `Δ = " + sn(D1) + " < 0`, so no real roots.", "For `" + P(q2) + " = 0`: `Δ = " + D2 + " > 0`, so two real roots.", "Thus, `p(x) = 0` has " + cnt + " real roots."]);
+    para(Q, ["For `" + P(q1) + " = 0`: `Δ = " + sn(D1) + " < 0`, so no real roots.", "For `" + P(q2) + " = 0`: `Δ = " + D2 + " > 0`, so two distinct real roots.", "Thus, `p(x) = 0` has " + cnt + " real roots."]);
     ansLine(Q, 1, cnt + " real roots.");
     return finish("2016", real, nm, Q, stem);
   }
@@ -628,23 +628,23 @@
       qpart(1, "(b) Let `g(x)` be a quadratic polynomial such that " + hp("g2", "when `g(x)` is divided by `" + Ds + "`, the remainder is `bx + c`") + ".<br>(i) Prove that `f(x) − g(x)` is divisible by `" + Ds + "`.") +
       qpart(2, "(ii) Someone claims that all the roots of the equation `f(x) − g(x) = 0` are integers. Do you agree? Explain your answer.");
     sol(Q, { part: "(a)" });
-    identStep(Q, { part: 0, hl: ["g1"], right: "f(x) ≡ (" + Ds + ")(" + P(qt) + ") + bx + c", cands: [{ t: "f(x) ≡ (" + Ds + ")(bx + c) + " + P(qt), trap: "swapqr" }, { t: "f(x) ≡ (" + Ds + ")(" + P(qt) + ")", trap: "norem" }, { t: "f(x) ≡ (" + Ds + ")(" + P(qt) + ")(bx + c)", trap: "multrem" }] });
+    identStep(Q, { part: 0, hl: ["g1"], right: "f(x) = (" + Ds + ")(" + P(qt) + ") + bx + c", cands: [{ t: "f(x) = (" + Ds + ")(bx + c) + " + P(qt), trap: "swapqr" }, { t: "f(x) = (" + Ds + ")(" + P(qt) + ")", trap: "norem" }, { t: "f(x) = (" + Ds + ")(" + P(qt) + ")(bx + c)", trap: "multrem" }] });
     var x2 = D[0] * qt[1], A = f[1];
     choose(Q, { kind: "coef", part: 0, hl: ["g1"], prompt: "Compare the `x^2` terms. What is `a`?", right: "`" + qt[0] + "a + " + x2 + " = " + sn(A) + "`, so `a = " + fm(F(A - x2, qt[0])) + "`",
       cands: [{ t: "`" + qt[0] + "a = " + sn(A) + "`, so `a = " + fm(F(A, qt[0])) + "`", trap: "cross" }, { t: "`" + qt[0] + "a + " + x2 + " = " + sn(A) + "`, so `a = " + fm(F(A + x2, qt[0])) + "`", trap: "movesign" },
         { t: "`" + qt[1] + "a + " + D[2] * qt[0] + " = " + sn(f[2]) + "`, so `a = " + fm(F(f[2] - D[2] * qt[0], qt[1])) + "`", trap: "norem" }],
       move: "`x^2`: `(" + D[0] + "x^2)(" + qt[1] + ") + (ax)(" + qt[0] + "x)`<br>`" + qt[0] + "a + " + x2 + " = " + sn(A) + "`, so `a = " + sn(a) + "`", so: "`a`", soR: "`a = " + sn(a) + "`" });
     numRow(Q, 0, "`a`", a, [{ v: F(A, qt[0]), trap: "cross" }, { v: F(A + x2, qt[0]), trap: "movesign" }]);
-    how(Q, "`f(x) ≡ (" + Ds + ")(" + P(qt) + ") + bx + c`. Compare the coefficients of `x^2`:");
+    how(Q, "`f(x) = (" + Ds + ")(" + P(qt) + ") + bx + c`. Compare the coefficients of `x^2`:");
     eqs(Q, [[qt[0] + "a + " + x2, "=", sn(A)], ["a", "=", sn(a)]]);
     ansLine(Q, 0, "`a = " + sn(a) + "`");
     Q.facts.push("`a = " + sn(a) + "`");
     sol(Q, { part: "(b)(i)" });
-    choose(Q, { kind: "ident", part: 1, hl: ["g1", "g2"], prompt: "Let `g(x) ≡ r(" + Dk + ") + bx + c`. What is `f(x) − g(x)`?", right: "`(" + Dk + ")(" + P(qt) + " − r)`",
+    choose(Q, { kind: "ident", part: 1, hl: ["g1", "g2"], prompt: "Let `g(x) = r(" + Dk + ") + bx + c`. What is `f(x) − g(x)`?", right: "`(" + Dk + ")(" + P(qt) + " − r)`",
       cands: [{ t: "`(" + Dk + ")(" + P(qt) + " + r)`", trap: "subsign" }, { t: "`(" + Dk + ")(" + P(qt) + ")`", trap: "samequot" }, { t: "`(" + Dk + ")(" + P(qt) + " − r) + 2(bx + c)`", trap: "subsign" }],
-      move: "`g(x)` is quadratic, so its quotient is a constant `r`.<br>`f(x) − g(x) ≡ (" + Dk + ")(" + P(qt) + ") − r(" + Dk + ")`", so: "`f(x) − g(x)`", soR: "`(" + Dk + ")(" + P(qt) + " − r)`" });
-    how(Q, "Since `g(x)` is quadratic, let `g(x) ≡ r(" + Dk + ") + bx + c`, where `r` is a constant.");
-    eqs(Q, [["f(x) − g(x)", "≡", "(" + Dk + ")(" + P(qt) + ") + bx + c − r(" + Dk + ") − bx − c"], ["", "≡", "(" + Dk + ")(" + P(qt) + " − r)"]]);
+      move: "`g(x)` is quadratic, so its quotient is a constant `r`.<br>`f(x) − g(x) = (" + Dk + ")(" + P(qt) + ") − r(" + Dk + ")`", so: "`f(x) − g(x)`", soR: "`(" + Dk + ")(" + P(qt) + " − r)`" });
+    how(Q, "Since `g(x)` is quadratic, let `g(x) = r(" + Dk + ") + bx + c`, where `r` is a constant.");
+    eqs(Q, [["f(x) − g(x)", "=", "(" + Dk + ")(" + P(qt) + ") + bx + c − r(" + Dk + ") − bx − c"], ["", "=", "(" + Dk + ")(" + P(qt) + " − r)"]]);
     para(Q, ["Thus, `f(x) − g(x)` is divisible by `" + Dk + "`."]);
     sol(Q, { part: "(b)(ii)" });
     var rr = qroots(D), ni = rr.filter(function (x) { return !isInt(x); })[0], it2 = rr.filter(isInt)[0];
@@ -696,7 +696,7 @@
     return finish("2018", real, nm, Q, stem);
   }
 
-  // 2019 Q11: a cubic divisible by a quadratic: p(x) ≡ D(x)(ax + b); two remainders; how many rational roots?
+  // 2019 Q11: a cubic divisible by a quadratic: p(x) = D(x)(ax + b); two remainders; how many rational roots?
   function b2019(nm, real) {
     var Q = Ctx(["(a) ", "(b) "]), D = nm.D, u = nm.u, v = nm.v, r1 = nm.r1, r2 = nm.r2, p = pmul(D, [u, v]), R1 = pev(p, r1).n, R2 = pev(p, r2).n;
     function at(x, slip) {
@@ -708,9 +708,9 @@
       hp("g2", "When `p(x)` is divided by `" + lin(1, r2) + "`, the remainder is `" + sn(R2) + "`") + ". It is given that " + hp("g3", "`p(x)` is divisible by `" + P(D) + "`") + ".") +
       qpart(0, "(a) Find the quotient when `p(x)` is divided by `" + P(D) + "`.") + qpart(1, "(b) How many rational roots does the equation `p(x) = 0` have? Explain your answer.");
     sol(Q, { part: "(a)" });
-    identStep(Q, { part: 0, hl: ["g3"], prompt: "Let the quotient be `ax + b`. Which identity is right?", why: "Divisible: the remainder is `0`.<br>A cubic ÷ a quadratic: the quotient is linear.", right: "p(x) ≡ (" + P(D) + ")(ax + b)",
-      cands: [{ t: "p(x) ≡ (" + P(D) + ")(ax^2 + bx + c)", trap: "degree" }, { t: "p(x) ≡ (" + P(D) + ") + ax + b", trap: "add" }, { t: "p(x) ≡ (" + P(D) + ")(ax + b) + " + sn(R1), trap: "remzero" }] });
-    how(Q, "Let `p(x) ≡ (" + P(D) + ")(ax + b)`.");
+    identStep(Q, { part: 0, hl: ["g3"], prompt: "Let the quotient be `ax + b`. Which is right?", why: "Divisible: the remainder is `0`.<br>A cubic ÷ a quadratic: the quotient is linear.", right: "p(x) = (" + P(D) + ")(ax + b)",
+      cands: [{ t: "p(x) = (" + P(D) + ")(ax^2 + bx + c)", trap: "degree" }, { t: "p(x) = (" + P(D) + ") + ax + b", trap: "add" }, { t: "p(x) = (" + P(D) + ")(ax + b) + " + sn(R1), trap: "remzero" }] });
+    how(Q, "Let `p(x) = (" + P(D) + ")(ax + b)`.");
     function dist(x, RR) { var dv = pev(D, x); return { e: eqOf(Lin({ a: fmul(dv, F(x)), b: 1 }, 0), RR), trap: "distrib" }; }
     var e1 = remStep(Q, { fn: "p", at: at, p: 1, q: r1, R: R1, vars: ["a", "b"], part: 0, hl: ["g1"], what: lin(1, r1), prompt: "Which equation does the first remainder give?", noSwap: true, extra: [dist(r1, R1)] });
     var e2 = remStep(Q, { fn: "p", at: at, p: 1, q: r2, R: R2, vars: ["a", "b"], part: 0, hl: ["g2"], what: lin(1, r2), prompt: "Which equation does the second remainder give?", noSwap: true, extra: [dist(r2, R2)] });
@@ -741,19 +741,19 @@
       qpart(0, "(a) Find `k`.") +
       qpart(1, "(b) It is given that " + hp("g3", "`" + lin(1, t2) + "` is a factor of `f(x)`") + ". " + hp("g4", "When `f(x)` is divided by `x`, the remainder is `" + R0 + "`") + ". Someone claims that all the roots of the equation `f(x) = 0` are integers. Is the claim correct? Explain your answer.");
     sol(Q, { part: "(a)" });
-    identStep(Q, { part: 0, hl: ["g2"], prompt: "Let `q(x)` be the quotient. Which identity is right?", right: "f(x) ≡ (x^2 − 1)q(x) + kx + " + c0,
-      cands: [{ t: "f(x) ≡ (x^2 − 1)(kx + " + c0 + ")", trap: "norem" }, { t: "f(x) ≡ (x^2 − 1) + kx + " + c0, trap: "add" }, { t: "f(x) ≡ (x^2 − 1)(kx + " + c0 + ") + q(x)", trap: "swapqr" }] });
+    identStep(Q, { part: 0, hl: ["g2"], prompt: "Let `q(x)` be the quotient. Which is right?", right: "f(x) = (x^2 − 1)q(x) + kx + " + c0,
+      cands: [{ t: "f(x) = (x^2 − 1)(kx + " + c0 + ")", trap: "norem" }, { t: "f(x) = (x^2 − 1) + kx + " + c0, trap: "add" }, { t: "f(x) = (x^2 − 1)(kx + " + c0 + ") + q(x)", trap: "swapqr" }] });
     choose(Q, { kind: "coef", part: 0, hl: ["g1", "g2"], prompt: "The quotient is unknown. What gives `k`?", right: "`f(1) = 0`, so `k + " + c0 + " = 0`, `k = " + sn(k) + "`",
       cands: [{ t: "`f(−1) = 0`, so `−k + " + c0 + " = 0`, `k = " + c0 + "`", trap: "sign" }, { t: "Compare the constants: `" + c0 + " = 0`", trap: "compare" }, { t: "`f(1) = 0`, so `k + " + c0 + " = 0`, `k = " + c0 + "`", trap: "movesign" }],
       move: "Put `x = 1` in the identity: `x^2 − 1 = 0`.<br>`f(1) = 0 + k + " + c0 + "`, and `f(1) = 0`.", so: "`k`", soR: "`k = " + sn(k) + "`" });
     numRow(Q, 0, "`k`", k, [{ v: F(c0), trap: "sign" }]);
-    how(Q, "Let `f(x) ≡ (x^2 − 1)q(x) + kx + " + c0 + "`. Since `f(x)` is divisible by `x − 1`, `f(1) = 0`.");
+    how(Q, "Let `f(x) = (x^2 − 1)q(x) + kx + " + c0 + "`. Since `f(x)` is divisible by `x − 1`, `f(1) = 0`.");
     eqs(Q, [["(1 − 1)q(1) + k + " + c0, "=", "0"], ["k", "=", sn(k)]]);
     ansLine(Q, 0, "`k = " + sn(k) + "`");
     Q.facts.push("`k = " + sn(k) + "`");
     sol(Q, { part: "(b)" });
-    identStep(Q, { part: 1, hl: ["g1", "g3"], prompt: "Which form of `f(x)` do you write?", why: "Two linear factors are known.<br>A cubic: the third factor is linear.", right: "f(x) ≡ (x − 1)(" + lin(1, t2) + ")(ax + b)",
-      cands: [{ t: "f(x) ≡ (x + 1)(" + lin(1, -t2) + ")(ax + b)", trap: "sign" }, { t: "f(x) ≡ (x − 1)(" + lin(1, t2) + ")(ax^2 + bx + c)", trap: "degree" }, { t: "f(x) ≡ (x − 1)(" + lin(1, t2) + ") + ax + b", trap: "add" }] });
+    identStep(Q, { part: 1, hl: ["g1", "g3"], prompt: "Which form of `f(x)` do you write?", why: "Two linear factors are known.<br>A cubic: the third factor is linear.", right: "f(x) = (x − 1)(" + lin(1, t2) + ")(ax + b)",
+      cands: [{ t: "f(x) = (x + 1)(" + lin(1, -t2) + ")(ax + b)", trap: "sign" }, { t: "f(x) = (x − 1)(" + lin(1, t2) + ")(ax^2 + bx + c)", trap: "degree" }, { t: "f(x) = (x − 1)(" + lin(1, t2) + ") + ax + b", trap: "add" }] });
     var pr0 = -1 * -t2;   // (0 − 1)(0 − t2)
     choose(Q, { kind: "rem", part: 1, hl: ["g4"], prompt: "Divided by `x`, the remainder is `" + R0 + "`. What is `b`?", right: "`f(0) = " + R0 + "`: `" + sn(pr0) + "b = " + R0 + "`, so `b = " + fm(F(R0, pr0)) + "`",
       cands: [{ t: "`f(0) = " + R0 + "`: `" + sn(-pr0) + "b = " + R0 + "`, so `b = " + fm(F(-R0, pr0)) + "`", trap: "constsign" }, { t: "`f(0) = 0`, so `b = 0`", trap: "remzero" }, { t: "`f(" + R0 + ") = 0`", trap: "swap" }],
@@ -774,7 +774,7 @@
       move: "`f(x) = (x − 1)(" + lin(1, t2) + ")(" + P([u, v]) + ")`<br>The roots `1`, `" + sn(t2) + "`, `" + fm(r3) + "` are all integers." });
     numRow(Q, 1, "The third root", r3, [{ v: F(-u, v), trap: "recip" }, { v: fneg(r3), trap: "rootsign" }]);
     verdictRow(Q, 1, "Is the claim correct?", "Correct", "Incorrect", "yes");
-    how(Q, "Let `f(x) ≡ (x − 1)(" + lin(1, t2) + ")(ax + b)`.");
+    how(Q, "Let `f(x) = (x − 1)(" + lin(1, t2) + ")(ax + b)`.");
     eqs(Q, [["f(0)", "=", String(R0)], ["(−1)(" + sn(-t2) + ")b", "=", String(R0)], ["b", "=", sn(v)]]);
     how(Q, "By (a), `f(−1) = −k + " + c0 + " = " + fm1 + "`.");
     eqs(Q, [["(−2)(" + sn(-1 - t2) + ")(−a " + (v < 0 ? "− " + (-v) : "+ " + v) + ")", "=", String(fm1)], ["a", "=", sn(u)]]);
@@ -784,7 +784,7 @@
     return finish("2020", real, nm, Q, stem);
   }
 
-  // 2021 Q12: p(x) ≡ D(x)Q(x) + cx + c + d, divisible by x − s; prove x − w is a factor; are all the roots real?
+  // 2021 Q12: p(x) = D(x)Q(x) + cx + c + d, divisible by x − s; prove x − w is a factor; are all the roots real?
   function b2021(nm, real) {
     var Q = Ctx(["(a) ", "(b) ", "(c) "]), D = nm.D, qt = nm.qt, dd = nm.d, s = nm.s, w = nm.w, c = nm.c;
     var p = padd(pmul(D, qt), [c, c + dd]), remS = "cx + c " + (dd < 0 ? "− " + (-dd) : "+ " + dd);
@@ -792,7 +792,7 @@
       qpart(0, "(a) Find `c`.") + qpart(1, "(b) Prove that `" + lin(1, w) + "` is a factor of `p(x)`.") +
       qpart(2, "(c) Someone claims that all the roots of the equation `p(x) = 0` are real numbers. Is the claim correct? Explain your answer.");
     sol(Q, { part: "(a)" });
-    identStep(Q, { part: 0, hl: ["g2"], right: "p(x) ≡ (" + P(D) + ")(" + P(qt) + ") + " + remS, cands: [{ t: "p(x) ≡ (" + P(D) + ")(" + remS + ") + " + P(qt), trap: "swapqr" }, { t: "p(x) ≡ (" + P(D) + ")(" + P(qt) + ")", trap: "norem" }, { t: "p(x) ≡ (" + P(D) + ")(" + P(qt) + ")(" + remS + ")", trap: "multrem" }] });
+    identStep(Q, { part: 0, hl: ["g2"], right: "p(x) = (" + P(D) + ")(" + P(qt) + ") + " + remS, cands: [{ t: "p(x) = (" + P(D) + ")(" + remS + ") + " + P(qt), trap: "swapqr" }, { t: "p(x) = (" + P(D) + ")(" + P(qt) + ")", trap: "norem" }, { t: "p(x) = (" + P(D) + ")(" + P(qt) + ")(" + remS + ")", trap: "multrem" }] });
     function eqAt(x) { var k = pev(D, x).n * pev(qt, x).n + dd; return { co: x + 1, k: k, c: F(-k, x + 1), txt: "`" + pev(D, x).n + "(" + sn(pev(qt, x).n) + ") + " + (x + 1 === 1 ? "" : x + 1) + "c " + (dd < 0 ? "− " + (-dd) : "+ " + dd) + " = 0`" }; }
     var E = eqAt(s), Es = eqAt(-s);
     choose(Q, { kind: "coef", part: 0, hl: ["g1", "g2"], prompt: "What gives `c`?", right: "`p(" + s + ") = 0`: " + E.txt.replace("`", "`") + ", so `c = " + fm(E.c) + "`",
@@ -800,7 +800,7 @@
         { t: "Compare the constants: `" + sn(D[2] * qt[2]) + " + c " + (dd < 0 ? "− " + (-dd) : "+ " + dd) + " = 0`, so `c = " + sn(-(D[2] * qt[2]) - dd) + "`", trap: "compare" }],
       move: "Put `x = " + s + "`: `p(" + s + ") = 0`.<br>" + E.txt + ", so `c = " + sn(c) + "`", so: "`c`", soR: "`c = " + sn(c) + "`" });
     numRow(Q, 0, "`c`", c, [{ v: Es.c, trap: "sign" }, { v: fneg(E.c), trap: "movesign" }]);
-    how(Q, "`p(x) ≡ (" + P(D) + ")(" + P(qt) + ") + " + remS + "`. Since `p(x)` is divisible by `" + lin(1, s) + "`, `p(" + s + ") = 0`.");
+    how(Q, "`p(x) = (" + P(D) + ")(" + P(qt) + ") + " + remS + "`. Since `p(x)` is divisible by `" + lin(1, s) + "`, `p(" + s + ") = 0`.");
     eqs(Q, [[SUB(D, s).replace(/^/, "(") + ")(" + SUB(qt, s) + ") + " + (s === 1 ? "" : s) + "c + c " + (dd < 0 ? "− " + (-dd) : "+ " + dd), "=", "0"], ["c", "=", sn(c)]]);
     ansLine(Q, 0, "`c = " + sn(c) + "`");
     Q.facts.push("`c = " + sn(c) + "`");
@@ -838,8 +838,8 @@
       qpart(0, "(a) Find `a` and `b`.") + qpart(1, "(b) Is `" + lin(1, s) + "` a factor of `p(x)`? Explain your answer.") +
       qpart(2, "(c) Someone claims that the equation `p(x) = 0` has two irrational roots. Do you agree? Explain your answer.");
     sol(Q, { part: "(a)" });
-    identStep(Q, { part: 0, hl: ["g1"], prompt: "Let the quotient be `2x + d`. Which identity is right?", right: "p(x) ≡ (" + P(D) + ")(2x + d)" + plusP(rem),
-      cands: [{ t: "p(x) ≡ (" + P(D) + ")(2x^2 + dx + e)" + plusP(rem), trap: "degree" }, { t: "p(x) ≡ (" + P(D) + ")(2x + d)", trap: "norem" }, { t: "p(x) ≡ (" + P(D) + ")(" + P(rem) + ") + 2x + d", trap: "swapqr" }] });
+    identStep(Q, { part: 0, hl: ["g1"], prompt: "Let the quotient be `2x + d`. Which is right?", right: "p(x) = (" + P(D) + ")(2x + d)" + plusP(rem),
+      cands: [{ t: "p(x) = (" + P(D) + ")(2x^2 + dx + e)" + plusP(rem), trap: "degree" }, { t: "p(x) = (" + P(D) + ")(2x + d)", trap: "norem" }, { t: "p(x) = (" + P(D) + ")(" + P(rem) + ") + 2x + d", trap: "swapqr" }] });
     var c0 = D[2], r0 = rem[1];
     choose(Q, { kind: "coef", part: 0, hl: ["g1"], prompt: "Compare the constant terms. What is `d`?", right: "`" + c0 + "d " + (r0 < 0 ? "− " + (-r0) : "+ " + r0) + " = " + sn(K) + "`, so `d = " + sn(dq) + "`",
       cands: [{ t: "`" + c0 + "d = " + sn(K) + "`, so `d = " + fm(F(K, c0)) + "`", trap: "norem" }, { t: "`" + c0 + "d " + (r0 < 0 ? "− " + (-r0) : "+ " + r0) + " = " + sn(K) + "`, so `d = " + fm(F(K + r0, c0)) + "`", trap: "movesign" },
@@ -852,9 +852,9 @@
         { t: "`a = " + sn(dq + D[1]) + "`, `b = " + sn(D[2] + dq * D[1] + rem[0]) + "`", trap: "cross" }],
       move: "`(" + P(D) + ")(" + P([2, dq]) + ") = " + P(full) + "`<br>Add `" + P(rem) + "`: `a = " + sn(a) + "`, `b = " + sn(b) + "`", so: "`a`, `b`", soR: "`a = " + sn(a) + "`, `b = " + sn(b) + "`" });
     numRow(Q, 0, "`a`", a, [{ v: F(dq + D[1]), trap: "cross" }]); numRow(Q, 0, "`b`", b, [{ v: F(full[2]), trap: "norem" }]);
-    how(Q, "Let `p(x) ≡ (" + P(D) + ")(2x + d)" + plusP(rem) + "`, where `d` is a constant. Compare the constant terms:");
+    how(Q, "Let `p(x) = (" + P(D) + ")(2x + d)" + plusP(rem) + "`, where `d` is a constant. Compare the constant terms:");
     eqs(Q, [[c0 + "d " + (r0 < 0 ? "− " + (-r0) : "+ " + r0), "=", sn(K)], ["d", "=", sn(dq)]]);
-    eqs(Q, [["p(x)", "≡", "(" + P(D) + ")(" + P([2, dq]) + ")" + plusP(rem)], ["", "≡", P(p)]]);
+    eqs(Q, [["p(x)", "=", "(" + P(D) + ")(" + P([2, dq]) + ")" + plusP(rem)], ["", "=", P(p)]]);
     para(Q, ["So `a = " + sn(a) + "` and `b = " + sn(b) + "`."]);
     ansLine(Q, 0, "`a = " + sn(a) + "`, `b = " + sn(b) + "`");
     Q.facts.push("`a = " + sn(a) + "`, `b = " + sn(b) + "`");
@@ -882,22 +882,22 @@
     return finish("2022", real, nm, Q, stem);
   }
 
-  // 2023 Q13: h(x) ÷ g(x): the quotient and the remainder are equal, so h(x) ≡ (g(x) + 1)(Ax + d); how many rational roots?
+  // 2023 Q13: h(x) ÷ g(x): the quotient and the remainder are equal, so h(x) = (g(x) + 1)(Ax + d); how many rational roots?
   function b2023(nm, real) {
     var Q = Ctx(["(a) ", "(b) "]), B = nm.B, C = nm.C, A = nm.A, dq = nm.d;
     var g = [1, B, C, -1], g1 = [1, B, C, 0], h = pmul(g1, [A, dq]), x2 = h[2];
     var stem = ql("Define `g(x) = " + P(g) + "`. Let `h(x) = " + P([A, "a", x2, "b", "c"]) + "`, where `a`, `b` and `c` are constants. " + hp("g1", "When `h(x)` is divided by `g(x)`, the quotient and the remainder are equal") + ".") +
       qpart(0, "(a) Find the quotient when `h(x)` is divided by `g(x)`.") + qpart(1, "(b) How many rational roots does the equation `h(x) = 0` have? Explain your answer.");
     sol(Q, { part: "(a)" });
-    identStep(Q, { part: 0, hl: ["g1"], prompt: "Let the quotient be `" + A + "x + d`. Which identity is right?", right: "h(x) ≡ g(x)(" + A + "x + d) + (" + A + "x + d)",
-      cands: [{ t: "h(x) ≡ g(x)(" + A + "x + d)", trap: "norem" }, { t: "h(x) ≡ g(x)(" + A + "x^2 + dx + e) + (" + A + "x^2 + dx + e)", trap: "degree" }, { t: "h(x) ≡ g(x) + (" + A + "x + d)", trap: "add" }] });
-    choose(Q, { kind: "coef", part: 0, hl: ["g1"], prompt: "`h(x) ≡ (g(x) + 1)(" + A + "x + d) = (" + P(g1) + ")(" + A + "x + d)`. Compare the `x^2` terms.", right: "`" + P([B, A * C], "d") + " = " + sn(x2) + "`, so `d = " + sn(dq) + "`",
+    identStep(Q, { part: 0, hl: ["g1"], prompt: "Let the quotient be `" + A + "x + d`. Which is right?", right: "h(x) = g(x)(" + A + "x + d) + (" + A + "x + d)",
+      cands: [{ t: "h(x) = g(x)(" + A + "x + d)", trap: "norem" }, { t: "h(x) = g(x)(" + A + "x^2 + dx + e) + (" + A + "x^2 + dx + e)", trap: "degree" }, { t: "h(x) = g(x) + (" + A + "x + d)", trap: "add" }] });
+    choose(Q, { kind: "coef", part: 0, hl: ["g1"], prompt: "`h(x) = (g(x) + 1)(" + A + "x + d) = (" + P(g1) + ")(" + A + "x + d)`. Compare the `x^2` terms.", right: "`" + P([B, A * C], "d") + " = " + sn(x2) + "`, so `d = " + sn(dq) + "`",
       cands: [{ t: "`" + P([B, 0], "d") + " = " + sn(x2) + "`, so `d = " + fm(F(x2, B)) + "`", trap: "cross" }, { t: "`" + P([B, A * C], "d") + " = " + sn(x2) + "`, so `d = " + fm(F(x2 + A * C, B)) + "`", trap: "movesign" },
         { t: "`" + P([B, -A * C], "d") + " = " + sn(x2) + "`, so `d = " + fm(F(x2 + A * C, B)) + "`", trap: "inspect" }],
       move: "`x^2`: `(" + P([B, 0, 0]) + ")(d) + (" + P([C, 0]) + ")(" + A + "x)`<br>`" + P([B, A * C], "d") + " = " + sn(x2) + "`, so `d = " + sn(dq) + "`", so: "Quotient", soR: "`" + P([A, dq]) + "`" });
     numRow(Q, 0, "The quotient `" + A + "x + d`: `d`", dq, [{ v: F(x2, B), trap: "cross" }, { v: F(x2 + A * C, B), trap: "movesign" }]);
     how(Q, "Let the quotient be `" + A + "x + d`. Then the remainder is also `" + A + "x + d`.");
-    eqs(Q, [["h(x)", "≡", "g(x)(" + A + "x + d) + (" + A + "x + d)"], ["", "≡", "(g(x) + 1)(" + A + "x + d)"], ["", "≡", "(" + P(g1) + ")(" + A + "x + d)"]]);
+    eqs(Q, [["h(x)", "=", "g(x)(" + A + "x + d) + (" + A + "x + d)"], ["", "=", "(g(x) + 1)(" + A + "x + d)"], ["", "=", "(" + P(g1) + ")(" + A + "x + d)"]]);
     how(Q, "Compare the coefficients of `x^2`:");
     eqs(Q, [[P([B, A * C], "d"), "=", sn(x2)], ["d", "=", sn(dq)]]);
     para(Q, ["Thus, the quotient is `" + P([A, dq]) + "`."]);
@@ -989,7 +989,7 @@
     return finish("2025", real, nm, Q, stem);
   }
 
-  // 2026 Q14: g(x) ≡ (x² + Bx + a)(x + E) + b(x − s), divisible by x − s; is there only one b giving two equal roots?
+  // 2026 Q14: g(x) = (x² + Bx + a)(x + E) + b(x − s), divisible by x − s; is there only one b giving two equal roots?
   function b2026(nm, real) {
     var Q = Ctx(["(a) ", "(b) "]), B = nm.B, E = nm.E, s = nm.s, a = -s * s - B * s, Dd = [1, B, "a"], o = [1, s + B];   // x² + Bx + a = (x − s)(x + s + B)
     var S = s + B + E, C0 = (s + B) * E, bD = S * S / 4 - C0, bS = -(s * s + S * s + C0);
@@ -998,14 +998,14 @@
       hp("g2", "`g(x)` is divisible by `" + lin(1, s) + "`") + ".") +
       qpart(0, "(a) Find `a`.") + qpart(1, "(b) Is there only one possible value of `b` such that " + hp("g3", "at least two roots of the equation `g(x) = 0` are equal") + "? Explain your answer.");
     sol(Q, { part: "(a)" });
-    identStep(Q, { part: 0, hl: ["g1"], right: "g(x) ≡ (" + P(Dd) + ")(" + P([1, E]) + ") + b(" + lin(1, s) + ")", cands: [{ t: "g(x) ≡ (" + P(Dd) + ")(b(" + lin(1, s) + ")) + " + P([1, E]), trap: "swapqr" }, { t: "g(x) ≡ (" + P(Dd) + ")(" + P([1, E]) + ")", trap: "norem" }, { t: "g(x) ≡ (" + P(Dd) + ")(" + P([1, E]) + ")b(" + lin(1, s) + ")", trap: "multrem" }] });
+    identStep(Q, { part: 0, hl: ["g1"], right: "g(x) = (" + P(Dd) + ")(" + P([1, E]) + ") + b(" + lin(1, s) + ")", cands: [{ t: "g(x) = (" + P(Dd) + ")(b(" + lin(1, s) + ")) + " + P([1, E]), trap: "swapqr" }, { t: "g(x) = (" + P(Dd) + ")(" + P([1, E]) + ")", trap: "norem" }, { t: "g(x) = (" + P(Dd) + ")(" + P([1, E]) + ")b(" + lin(1, s) + ")", trap: "multrem" }] });
     var sgnA = function (v) { return v < 0 ? "− " + (-v) : "+ " + v; };
     choose(Q, { kind: "coef", part: 0, hl: ["g1", "g2"], prompt: "What gives `a`?", right: "`g(" + s + ") = 0`: `" + Ev + "(" + Dv + " + a) = 0`, so `a = " + sn(a) + "`",
       cands: [{ t: "`g(" + s + ") = 0`: `" + Ev + "(" + Dv + " + a) = 0`, so `a = " + sn(-a) + "`", trap: "movesign" }, { t: "`g(" + sn(-s) + ") = 0`: `" + (E - s) + "(" + (s * s - B * s) + " + a) " + sgnA(-2 * s) + "b = 0`", trap: "sign" },
         { t: "`g(" + s + ") = 0`: `" + Ev + "(" + Dv + " + a) + " + s + "b = 0`", trap: "remat" }],
       move: "Put `x = " + s + "`: the remainder `b(" + lin(1, s) + ")` is `0`.<br>`" + Ev + "(" + Dv + " + a) = 0`, so `a = " + sn(a) + "`", so: "`a`", soR: "`a = " + sn(a) + "`" });
     numRow(Q, 0, "`a`", a, [{ v: F(-a), trap: "movesign" }]);
-    how(Q, "`g(x) ≡ (" + P(Dd) + ")(" + P([1, E]) + ") + b(" + lin(1, s) + ")`. Since `g(x)` is divisible by `" + lin(1, s) + "`, `g(" + s + ") = 0`.");
+    how(Q, "`g(x) = (" + P(Dd) + ")(" + P([1, E]) + ") + b(" + lin(1, s) + ")`. Since `g(x)` is divisible by `" + lin(1, s) + "`, `g(" + s + ") = 0`.");
     eqs(Q, [["(" + SUB([1, B, "a"], s) + ")(" + s + " + " + E + ") + b(" + s + " − " + s + ")", "=", "0"], [Ev + "(" + Dv + " + a)", "=", "0"], ["a", "=", sn(a)]]);
     ansLine(Q, 0, "`a = " + sn(a) + "`");
     Q.facts.push("`a = " + sn(a) + "`");
@@ -1017,20 +1017,20 @@
       move: "`" + P([1, B, a]) + " = (" + lin(1, s) + ")(" + P(o) + ")`.<br>Take `" + lin(1, s) + "` out of both terms.", so: "`g(x)`", soR: "`(" + lin(1, s) + ")(" + quadS + ")`" });
     choose(Q, { kind: "claim", part: 1, hl: ["g3"], prompt: "When are at least two roots of `g(x) = 0` equal?", right: "`Δ = 0` for the quadratic, or `" + s + "` is a root of it.",
       cands: [{ t: "Only when `Δ = 0` for the quadratic.", trap: "onecase" }, { t: "Only when `" + s + "` is a root of the quadratic.", trap: "onecase" }, { t: "When `Δ > 0` for the quadratic.", trap: "strict" }],
-      move: "Two of the roots are equal when:<br>the quadratic has a double root (`Δ = 0`), or a root of it is `" + s + "`." });
+      move: "Two of the roots are equal when:<br>the quadratic equation has two equal roots (`Δ = 0`), or `" + s + "` is a root of it." });
     var ql2 = "x^2 + " + S + "x + " + C0 + " + b";
     ask(Q, { kind: "disc", part: 1, hl: ["g3"], prompt: "`Δ = 0` for `" + quadS + "`. What is `b`?", right: F(bD),
       cands: [{ v: F(-S * S / 4 - C0), trap: "discsign" }, { v: F(-bD), trap: "movesign" }, { v: F(S * S - C0), trap: "four" }],
       move: "`Δ = " + sq(S) + " − 4(" + C0 + " + b) = 0`<br>So `b = " + sn(bD) + "`", so: "`b` (`Δ = 0`)", row: "`b` when `Δ = 0`" });
     ask(Q, { kind: "coef", part: 1, hl: ["g3"], prompt: "`" + s + "` is a root of `" + quadS + " = 0`. What is `b`?", right: F(bS),
       cands: [{ v: F(-(s * s - S * s + C0)), trap: "sign" }, { v: F(-bS), trap: "movesign" }, { v: F(-C0), trap: "nomult" }],
-      move: "Put `x = " + sn(s) + "`: `" + sq(s) + " + " + S + br(s) + " + " + C0 + " + b = 0`<br>So `b = " + sn(bS) + "`", so: "`b` (root `" + s + "`)", row: "`b` when `" + s + "` is a double root" });
+      move: "Put `x = " + sn(s) + "`: `" + sq(s) + " + " + S + br(s) + " + " + C0 + " + b = 0`<br>So `b = " + sn(bS) + "`", so: "`b` (root `" + s + "`)", row: "`b` when `" + s + "` is a root of the quadratic" });
     choose(Q, { kind: "claim", part: 1, prompt: "Is there only one possible value of `b`?", right: "Two values, `" + sn(bD) + "` and `" + sn(bS) + "`. No.",
       cands: [{ t: "Only `b = " + sn(bD) + "`, from `Δ = 0`. Yes.", trap: "onecase" }, { t: "Two values, `" + sn(bD) + "` and `" + sn(bS) + "`. Yes.", trap: "decide" }, { t: "Only `b = " + sn(bS) + "`. Yes.", trap: "onecase" }],
       move: "`b = " + sn(bD) + "` and `b = " + sn(bS) + "` both give two equal roots." });
     verdictRow(Q, 1, "Only one possible value?", "Yes", "No", "no");
     eqs(Q, [["g(x)", "=", "(" + P([1, B, a]) + ")(" + P([1, E]) + ") + b(" + lin(1, s) + ")"], ["", "=", "(" + lin(1, s) + ")(" + P(o) + ")(" + P([1, E]) + ") + b(" + lin(1, s) + ")"], ["", "=", "(" + lin(1, s) + ")(" + quadS + ")"]]);
-    how(Q, "Case 1: `x^2 + " + S + "x + " + C0 + " + b = 0` has equal roots.");
+    how(Q, "Case 1: `x^2 + " + S + "x + " + C0 + " + b = 0` has two equal roots.");
     eqs(Q, [[sq(S) + " − 4(" + C0 + " + b)", "=", "0"], ["b", "=", sn(bD)]]);
     how(Q, "Case 2: `" + s + "` is a root of `x^2 + " + S + "x + " + C0 + " + b = 0`.");
     eqs(Q, [[sq(s) + " + " + S + br(s) + " + " + C0 + " + b", "=", "0"], ["b", "=", sn(bS)]]);

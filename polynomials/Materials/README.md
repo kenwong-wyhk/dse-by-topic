@@ -8,10 +8,10 @@ questions are in this trainer.
 ## site/ (the students' page)
 
 - `index.html`: the page. The left column: a "Key facts" card (remainder theorem, factor theorem, the division
-  identity, the degree of the quotient and the remainder, comparing coefficients, roots and `Δ`), a "What the
+  algorithm, the degree rule, comparing coefficients, roots and `Δ`), a "What the
   question gives" card (the start for each kind of fact), and "Past-paper examples": 2024 Q14, 2023 Q13 and 2026 Q14.
   Then the demo "Move by move", then "Practise":
-  - `#one-step` (1 One step): one move and four plain choices. The Step filter: Remainder, Identity, Compare,
+  - `#one-step` (1 One step): one move and four plain choices. The Step filter: Remainder, Division, Compare,
     Solve, Factorize, Δ, Roots. A step from the middle of a question says what the parts before found.
   - `#step-by-step` (2 Step by step): a whole question, one move at a time, with the sentence the move uses shaded.
   - `#fill-and-solve` (3 Fill and solve): one row per answer of the paper. The tray has a minus key (it switches the
@@ -33,7 +33,7 @@ questions are in this trainer.
 | Family | Universal start | Questions |
 |---|---|---|
 | Divided by a linear divisor | Divided by `x − a`: the remainder is `f(a)`. A factor, or divisible: `f(a) = 0`. Write one equation per sentence, then solve. Roots: factorize, then use `Δ` of the quadratic. | 2012, 2014, 2015, 2018, 2024, 2025, Mock 1 |
-| An identity, or divided by a quadratic | Write `f(x) ≡` divisor × quotient + remainder. A known root `a`: put `x = a` into it. Otherwise compare the coefficients. Roots: factorize, then use `Δ` of the quadratic. | 2013, 2016, 2017, 2019, 2020, 2021, 2022, 2023, 2026 |
+| An identity, or divided by a quadratic | Division algorithm: `f(x) =` divisor × quotient + remainder. A known root `a`: put `x = a` into it. Otherwise compare the coefficients. Roots: factorize, then use `Δ` of the quadratic. | 2013, 2016, 2017, 2019, 2020, 2021, 2022, 2023, 2026 |
 
 Faster routes (synthetic division, inspection) are optional and shown behind a click, never as the start.
 
@@ -56,7 +56,16 @@ Faster routes (synthetic division, inspection) are optional and shown behind a c
 | 2023 Q13 | identity | (a) The quotient 3x + d: d: 4; (b) Δ of x^2 + 5x − 12: 73; (b) Number of rational roots: 2 |
 | 2024 Q14 | linear divisor | (a) p: −4; (b)(i) q: 1; (b)(i) r: 3; (b)(ii) Δ of 6x^2 + x − 4: 97; (b)(ii) Number of irrational roots: 2 |
 | 2025 Q10 | linear divisor | (a) h: −9; (a) k: 4; (b) Δ of x^2 − 2x − 3: 16; (b) Do you agree?: Agree |
-| 2026 Q14 | identity | (a) a: −15; (b) b when Δ = 0: 16; (b) b when 3 is a double root: −128; (b) Only one possible value?: No |
+| 2026 Q14 | identity | (a) a: −15; (b) b when Δ = 0: 16; (b) b when 3 is a root of the quadratic: −128; (b) Only one possible value?: No |
+
+## Wording (owner, 2026-12-01)
+
+The terms follow the HKEAA papers and their solutions: "division algorithm" (dividend = divisor × quotient +
+remainder), "two distinct real roots", "two equal real roots", "no real roots", "Factorize", "the claim is
+disagreed". Function names are upright, `f(x)`, as in the papers. The work a student writes uses `=` ("Let
+`p(x) = (mx + n)(x^2 − 2x + 3) + x + 13`"), as in the HKEAA solutions; `≡` stays only where a paper's question
+prints it (2013 Q12, 2016 Q14). The degree rule is one general rule: deg dividend = deg divisor + deg quotient,
+and deg divisor > deg remainder.
 
 ## tools/
 

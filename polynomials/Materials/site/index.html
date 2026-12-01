@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>DSE Polynomials Trainer</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="Remainder and factor theorems, division identities and the roots of a cubic: HKDSE Paper 1, one move at a time.">
+<meta name="description" content="Remainder and factor theorems, the division algorithm and the roots of a cubic: HKDSE Paper 1, one move at a time.">
 <link rel="stylesheet" href="css/fonts.css">
 <link rel="manifest" href="../../../manifest.webmanifest">
 <meta name="theme-color" content="#004898">
@@ -69,7 +69,7 @@ details.topic:not([open]) .fs { display: inline; }
 .m { font-family: KaTeX_Main, "Times New Roman", serif; font-size: 1.12em; font-weight: 400; font-style: normal; white-space: nowrap; }
 .m i { font-family: KaTeX_Math, "Times New Roman", serif; font-style: italic; }
 .m .t { font-family: var(--text); font-size: .893em; font-weight: 400; }
-.m .fn0 { font-family: KaTeX_Math, "Times New Roman", serif; font-style: italic; padding-right: .05em; }   /* f(x), g(2): the function name */
+.m .fn0 { font-family: KaTeX_Main, "Times New Roman", serif; font-style: normal; }   /* f(x), g(2): the function name is upright, as in the HKEAA papers */
 .eqs .m .t { font-weight: 400; }
 .nw { white-space: nowrap; }
 .note { color: var(--muted); font-size: .88rem; }
@@ -357,11 +357,11 @@ p.rightline { margin: .3rem 0 0 .9rem; font-size: 1.05rem; }
         <div class="facts">
           <span class="fk">Remainder</span><span>`f(x) ÷ (x − a)`: the remainder is `f(a)`<br>`f(x) ÷ (px − q)`: the remainder is `f({q|p})`</span>
           <span class="fk">Factor</span><span>`f(a) = 0`: `x − a` is a factor of `f(x)`<br>“divisible by `x − a`” means the same</span>
-          <span class="fk">Division</span><span>dividend ≡ divisor × quotient + remainder</span>
-          <span class="fk">Degrees</span><span>cubic ÷ linear: the quotient is quadratic<br>cubic ÷ quadratic: the quotient is linear<br>remainder: lower degree than the divisor</span>
-          <span class="fk">Identity</span><span>compare the coefficients of each power of `x`<br>or put in a value of `x` that makes a bracket `0`</span>
+          <span class="fk">Division</span><span>division algorithm:<br>dividend = divisor × quotient + remainder</span>
+          <span class="fk">Degrees</span><span>deg dividend = deg divisor + deg quotient<br>deg divisor &gt; deg remainder</span>
+          <span class="fk">Identity</span><span>compare the coefficients of each power of `x`<br>or substitute an `x` that makes a factor `0`</span>
           <span class="fk">Roots</span><span>factorize, then find `Δ` of the quadratic factor</span>
-          <span class="fk">`Δ = b^2 − 4a⁢c`</span><span>`Δ > 0`: two real roots; `Δ = 0`: equal roots<br>`Δ < 0`: no real roots<br>`Δ` a perfect square: the roots are rational</span>
+          <span class="fk">`Δ = b^2 − 4a⁢c`</span><span>`Δ > 0`: two distinct real roots<br>`Δ = 0`: two equal real roots<br>`Δ < 0`: no real roots<br>`Δ` a perfect square: rational roots</span>
         </div>
         </div>
       </details>
@@ -371,10 +371,10 @@ p.rightline { margin: .3rem 0 0 .9rem; font-size: 1.05rem; }
         <div class="facts">
           <span class="fk">A remainder</span><span>put the root of the divisor into `f(x)`<br>`f(a) =` the remainder</span>
           <span class="fk">A factor</span><span>`f(a) = 0`</span>
-          <span class="fk">A quotient</span><span>write the identity first<br>then compare, or put in the root</span>
+          <span class="fk">A quotient</span><span>use the division algorithm first<br>then compare, or substitute the root</span>
           <span class="fk">Real roots?</span><span>factorize, then check the sign of `Δ`</span>
           <span class="fk">Rational roots?</span><span>is `Δ` a perfect square?</span>
-          <span class="fk">Equal roots</span><span>`Δ = 0`, or the known root is a root again</span>
+          <span class="fk">Equal roots</span><span>`Δ = 0`, or the known root is also<br>a root of the quadratic</span>
         </div>
         </div>
       </details>
@@ -443,7 +443,7 @@ p.rightline { margin: .3rem 0 0 .9rem; font-size: 1.05rem; }
         <span class="lab">Step</span>
         <button type="button" data-sk="all" aria-pressed="true">All</button>
         <button type="button" data-sk="rem" aria-pressed="false">Remainder</button>
-        <button type="button" data-sk="ident" aria-pressed="false">Identity</button>
+        <button type="button" data-sk="ident" aria-pressed="false">Division</button>
         <button type="button" data-sk="coef" aria-pressed="false">Compare</button>
         <button type="button" data-sk="solve" aria-pressed="false">Solve</button>
         <button type="button" data-sk="factor" aria-pressed="false">Factorize</button>
